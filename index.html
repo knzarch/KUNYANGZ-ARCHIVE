@@ -21,7 +21,10 @@ main{padding:36px 0 70px}
 .month-nav{border:0;background:transparent;color:#d78ba6;font:400 26px var(--sans);cursor:pointer;padding:8px 12px;line-height:1}
 .month-nav:hover{color:#b75f80}
 .month-title{text-align:center;min-width:170px}
-.year{font:11px var(--mono);letter-spacing:.18em;color:#d78ba6;margin-bottom:4px}
+.year-row{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:4px}
+.year{font:11px var(--mono);letter-spacing:.18em;color:#d78ba6;margin:0;min-width:42px}
+.year-nav{border:0;background:transparent;color:#d78ba6;font:400 16px var(--sans);cursor:pointer;padding:2px 5px;line-height:1}
+.year-nav:hover{color:#b75f80}
 .month{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:.04em}
 .calendar-shell{border:1px solid #eadde3;background:var(--paper);padding:12px;box-shadow:0 5px 24px rgba(80,40,55,.025)}
 .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -115,7 +118,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 <main class="wrap">
  <div class="calendar-top">
   <button class="month-nav" id="prev" aria-label="Previous month">‹</button>
-  <div class="month-title"><div class="year" id="year"></div><div class="month" id="month"></div></div>
+  <div class="month-title"><div class="year-row"><button class="year-nav" id="prevYear" type="button" aria-label="Previous year">‹</button><div class="year" id="year"></div><button class="year-nav" id="nextYear" type="button" aria-label="Next year">›</button></div><div class="month" id="month"></div></div>
   <button class="month-nav" id="next" aria-label="Next month">›</button>
  </div>
  <section class="calendar-shell" aria-label="Monthly archive calendar">
@@ -297,6 +300,8 @@ function renderText(){
 }
 $('prev').addEventListener('click',()=>{current.setMonth(current.getMonth()-1);renderCalendar()});
 $('next').addEventListener('click',()=>{current.setMonth(current.getMonth()+1);renderCalendar()});
+$('prevYear').addEventListener('click',()=>{current.setFullYear(current.getFullYear()-1);renderCalendar()});
+$('nextYear').addEventListener('click',()=>{current.setFullYear(current.getFullYear()+1);renderCalendar()});
 $('keywordSearch').addEventListener('input',()=>renderSearch());
 $('clearSearch').addEventListener('click',()=>{$('keywordSearch').value='';renderSearch();$('keywordSearch').focus()});
 $('detailClose').addEventListener('click',closeDateDetail);
