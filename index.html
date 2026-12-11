@@ -15,7 +15,7 @@ header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:
 .logo{font-size:clamp(16px,2.5vw,23px);font-weight:800;letter-spacing:.1em;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
 .logo .dot{color:var(--pink)}
 .cat-g{position:relative;display:inline-block}
-.cat-ears{position:absolute;left:44%;bottom:69%;transform:translateX(-50%);width:.76em;height:.28em;fill:currentColor;pointer-events:none;overflow:visible}
+.cat-ears{position:absolute;left:48%;bottom:62%;transform:translateX(-50%);width:.8em;height:.35em;fill:currentColor;pointer-events:none;overflow:visible}
 .languages{display:flex;gap:clamp(9px,2vw,24px);align-items:center}
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
@@ -80,7 +80,12 @@ main{padding:36px 0 70px}
 .board-msg{margin-top:8px;font-size:11px;line-height:1.5;padding:8px 10px;border-radius:4px;display:none}
 .board-msg.error{display:block;background:#fff1f3;border:1px solid #f4c2cc;color:#c24763}
 .board-msg.success{display:block;background:#f4fbf7;border:1px solid #c9ebd7;color:#2f7d54}
-.board-list-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+
+/* Admin-only Board History */
+.board-list-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.board-list-wrap[hidden]{display:none}
+.board-history-head{display:flex;align-items:center;justify-content:space-between;font:600 11px var(--mono);color:#a85e79;margin-bottom:8px}
+.board-history-count{font:10px var(--mono);color:#9b8e97;background:#fff8fa;border:1px solid var(--line);padding:2px 7px;border-radius:999px}
 .board-list{max-height:300px;overflow-y:auto;display:flex;flex-direction:column}
 .board-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
 .board-item:hover{background:#fff7fa}
@@ -143,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 <body>
 <header>
  <div class="wrap head">
-  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 28 10" aria-hidden="true"><polygon points="2,10 5.5,1.5 10.5,10"/><polygon points="17.5,10 22.5,1.5 26,10"/></svg></span>Z ARCHIVE<span class="dot">.</span></a>
+  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 32 14" aria-hidden="true"><polygon points="3,14 4.1,4.6 11.2,10.8"/><polygon points="20.8,10.8 27.9,4.6 29,14"/></svg></span>Z ARCHIVE<span class="dot">.</span></a>
   <div class="languages" aria-label="Select language">
    <button class="lang active" data-lang="ko">KOR</button>
    <button class="lang" data-lang="en">ENG</button>
@@ -213,7 +218,12 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
      <div class="board-msg" id="boardMsg" role="status"></div>
     </form>
 
-    <div class="board-list-wrap">
+    <!-- Admin-only Upload History -->
+    <div class="board-list-wrap" id="boardListWrap" hidden>
+     <div class="board-history-head">
+      <span id="boardHistoryTitle">업로드 히스토리</span>
+      <span class="board-history-count" id="boardHistoryCount">0</span>
+     </div>
      <div class="board-list" id="boardList"></div>
     </div>
    </div>
@@ -247,15 +257,6 @@ if (Array.isArray(window.ARCHIVE_FILES)) {
 }
 </script>
 <script>
-/* =====================================================================
-   [설정 영역]
-   1. FIREBASE_DB_URL:
-      Firebase Realtime Database 주소를 입력하면 모든 방문자가 글을 공유할 수 있습니다.
-      예: "https://kunyangz-archive-default-rtdb.firebaseio.com"
-      (비워두면 현재 브라우저 내 localStorage로 동작합니다.)
-   2. ADMIN_PASSWORD:
-      관리자 모드에서 부적절한 게시글을 삭제할 때 사용할 비밀번호입니다.
-   ===================================================================== */
 const FIREBASE_DB_URL = "";
 const ADMIN_PASSWORD = "kunyangz1234";
 
@@ -285,6 +286,7 @@ const i18n = {
   boardHeading: '쿠냥러 게시판',
   boardSubtitle: '직캠이나 팬싸 후기 등 외부 링크를 올리면 달력 해당 날짜에도 함께 표시돼요.',
   boardFormTitle: '게시글 작성',
+  boardHistoryTitle: '업로드 히스토리',
   postDateLabel: '날짜 선택',
   postTitlePlaceholder: '제목 또는 한줄 설명 (선택)',
   postUrlPlaceholder: '외부 링크를 입력하세요 (X, YouTube, Instagram, TikTok 등)',
@@ -317,6 +319,7 @@ const i18n = {
   boardHeading: 'Kunyangz Board',
   boardSubtitle: 'Share fancams or fansign links—uploaded posts also appear on that date in the calendar.',
   boardFormTitle: 'Write a Post',
+  boardHistoryTitle: 'Upload History',
   postDateLabel: 'Select date',
   postTitlePlaceholder: 'Title or short note (optional)',
   postUrlPlaceholder: 'Paste external link (X, YouTube, Instagram, TikTok, etc.)',
@@ -349,6 +352,7 @@ const i18n = {
   boardHeading: '쿠냥러 留言板',
   boardSubtitle: '上传直拍或签售等外部链接后，也会同步显示在日历对应日期中。',
   boardFormTitle: '发布帖子',
+  boardHistoryTitle: '上传历史记录',
   postDateLabel: '选择日期',
   postTitlePlaceholder: '标题或简短说明（选填）',
   postUrlPlaceholder: '请输入外部链接（X、YouTube、Instagram、TikTok 等）',
@@ -381,6 +385,7 @@ const i18n = {
   boardHeading: 'クニャンロ掲示板',
   boardSubtitle: 'チッケムやサイン会レポなどの外部リンクを投稿すると、カレンダーの該当日の詳細にも一緒に表示されます。',
   boardFormTitle: '投稿を作成',
+  boardHistoryTitle: 'アップロード履歴',
   postDateLabel: '日付を選択',
   postTitlePlaceholder: 'タイトルまたは一言メモ（任意）',
   postUrlPlaceholder: '外部リンクを入力（X, YouTube, Instagram, TikTok など）',
@@ -427,7 +432,6 @@ function isSelfUrl(url){
  }catch(e){ return true; }
 }
 
-/* 중복 링크 판별을 위한 URL 정규화 */
 function normalizeUrlForDedup(rawValue){
  const url = safeUrl(rawValue);
  if(!url || isSelfUrl(url)) return '';
@@ -475,18 +479,13 @@ function isDuplicateUrl(rawUrl){
  return false;
 }
 
-/* SHA-256 해시 유틸 (IP 개인정보 보호 및 번호 매핑용) */
 async function sha256Hex(str){
  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('').slice(0, 24);
 }
 
-/* 방문자 IP 조회 및 쿠냥러 번호 계산 */
 async function detectVisitorIpHash(){
- const endpoints = [
-  'https://api.ipify.org?format=json',
-  'https://api64.ipify.org?format=json'
- ];
+ const endpoints = ['https://api.ipify.org?format=json', 'https://api64.ipify.org?format=json'];
  for(const ep of endpoints){
   try{
    const ctrl = new AbortController();
@@ -495,9 +494,7 @@ async function detectVisitorIpHash(){
    clearTimeout(timer);
    if(res.ok){
     const data = await res.json();
-    if(data && data.ip){
-     return await sha256Hex('ip:' + String(data.ip).trim());
-    }
+    if(data && data.ip) return await sha256Hex('ip:' + String(data.ip).trim());
    }
   }catch(e){}
  }
@@ -510,9 +507,7 @@ async function detectVisitorIpHash(){
 }
 
 function getPreviewAuthorLabel(){
- if(currentIpHash && IP_REGISTRY[currentIpHash]){
-  return `쿠냥러${IP_REGISTRY[currentIpHash]}`;
- }
+ if(currentIpHash && IP_REGISTRY[currentIpHash]) return `쿠냥러${IP_REGISTRY[currentIpHash]}`;
  const nums = Object.values(IP_REGISTRY).map(Number).filter(n => !Number.isNaN(n));
  const nextNum = (nums.length ? Math.max(...nums) : 0) + 1;
  return `쿠냥러${nextNum}`;
@@ -524,7 +519,6 @@ function updateAuthorBadge(){
  if(badge) badge.textContent = currentAuthorLabel;
 }
 
-/* Firebase 또는 localStorage 데이터 동기화 */
 function cleanDbBase(){
  return String(FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
 }
@@ -563,9 +557,7 @@ async function loadCommunityData(){
 }
 
 async function assignAuthorForCurrentIp(){
- if(!currentIpHash){
-  currentIpHash = await detectVisitorIpHash();
- }
+ if(!currentIpHash) currentIpHash = await detectVisitorIpHash();
  const db = cleanDbBase();
  if(db){
   try{
@@ -620,24 +612,17 @@ async function saveNewCommunityPost(post){
 async function deleteCommunityPost(postId){
  const db = cleanDbBase();
  if(db){
-  const res = await fetch(`${db}/posts/${encodeURIComponent(postId)}.json`, {
-   method: 'DELETE'
-  });
+  const res = await fetch(`${db}/posts/${encodeURIComponent(postId)}.json`, {method: 'DELETE'});
   if(!res.ok) throw new Error('DB delete failed');
  }
  COMMUNITY_POSTS = COMMUNITY_POSTS.filter(p => p.id !== postId);
- if(!db){
-  localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(COMMUNITY_POSTS));
- }
+ if(!db) localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(COMMUNITY_POSTS));
  renderBoardList();
  renderCalendar();
  renderSearch();
- if(activeDetailKey){
-  openDateDetail(activeDetailKey);
- }
+ if(activeDetailKey) openDateDetail(activeDetailKey);
 }
 
-/* 날짜별 전체 항목 (공식 아카이브 + 쿠냥러 게시글) */
 function itemsForDate(key){
  const t = i18n[language];
  const official = ARCHIVE_ITEMS.filter(item => item.date === key);
@@ -652,7 +637,6 @@ function itemsForDate(key){
  return [...official, ...fanPosts];
 }
 
-/* X(Twitter) 공식 임베드 스크립트 로더 */
 let twitterScriptPromise = null;
 function loadTwitterWidgets(){
  if(window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
@@ -668,14 +652,11 @@ function loadTwitterWidgets(){
  return twitterScriptPromise;
 }
 
-/* SNS 및 영상 링크 자동 변환기 */
 function resolveMediaSource(rawValue){
  const url = safeUrl(rawValue);
  if(!url || isSelfUrl(url)) return null;
 
- if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){
-  return {type:'video-file', src:url};
- }
+ if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) return {type:'video-file', src:url};
 
  try{
   const u = new URL(url);
@@ -944,13 +925,26 @@ function renderSearch(forcedQuery){
  });
 }
 
+/* 관리자 전용 업로드 히스토리 렌더링 */
 function renderBoardList(){
- const t = i18n[language];
+ const wrap = $('boardListWrap');
  const listEl = $('boardList');
+ if(!isAdmin){
+  wrap.hidden = true;
+  listEl.innerHTML = '';
+  return;
+ }
+
+ wrap.hidden = false;
+ const t = i18n[language];
+ $('boardHistoryTitle').textContent = t.boardHistoryTitle;
+ $('boardHistoryCount').textContent = `${COMMUNITY_POSTS.length}`;
+
  if(!COMMUNITY_POSTS.length){
   listEl.innerHTML = `<div class="search-empty">${t.boardEmpty}</div>`;
   return;
  }
+
  listEl.innerHTML = '';
  COMMUNITY_POSTS.forEach(post => {
   const row = document.createElement('div');
@@ -995,7 +989,7 @@ function renderBoardList(){
    }
   });
 
-  if(isAdmin && post.id){
+  if(post.id){
    const delBtn = document.createElement('button');
    delBtn.type = 'button';
    delBtn.className = 'board-del-btn';
@@ -1044,7 +1038,6 @@ function renderText(){
  renderBoardList();
 }
 
-/* 게시글 작성 폼 제출 처리 */
 $('boardForm').addEventListener('submit', async e => {
  e.preventDefault();
  clearBoardMessage();
@@ -1106,7 +1099,6 @@ $('boardForm').addEventListener('submit', async e => {
  }
 });
 
-/* 관리자 모드 토글 */
 function syncAdminButton(){
  const btn = $('adminToggle');
  btn.classList.toggle('active', isAdmin);
@@ -1156,7 +1148,6 @@ document.querySelectorAll('.lang').forEach(btn => btn.addEventListener('click', 
  if(activeDetailKey) openDateDetail(activeDetailKey);
 }));
 
-/* 초기화 */
 (async function init(){
  syncAdminButton();
  const todayStr = dateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
