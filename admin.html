@@ -55,7 +55,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <div class="field"><label for="imageFile">IMAGE FILE UPLOAD</label><input id="imageFile" type="file" accept="image/*"><img id="imagePreview" class="preview" alt="이미지 미리보기"></div>
   <div class="field"><label for="imageUrl">OR IMAGE URL</label><input id="imageUrl" type="url" placeholder="https://..."><p class="note">파일 업로드와 URL 중 하나를 선택하세요. 파일 업로드가 우선 적용됩니다.</p></div>
   <div class="field wide"><label for="video">VIDEO URL (MP4 / WEBM / YOUTUBE)</label><input id="video" type="url" placeholder="https://..."></div>
-  <div class="field wide"><label for="videoEmbed">VIDEO EMBED URL (OPTIONAL)</label><input id="videoEmbed" type="url" placeholder="https://..."></div>
+  <div class="field wide"><label for="videoEmbed">VIDEO EMBED URL (AUTO)</label><input id="videoEmbed" type="url" placeholder="YouTube 링크를 입력하면 자동 생성됩니다" readonly><p class="note">YouTube 공유 링크를 VIDEO URL에 붙여넣으면 임베드 주소가 자동으로 만들어집니다.</p></div>
 </div>
 <div class="actions">
   <button class="primary" id="saveBtn">목록에 추가</button>
@@ -112,13 +112,30 @@ $('imageFile').addEventListener('change',async()=>{
  $('imageUrl').value='';
 });
 $('imageUrl').addEventListener('input',()=>{if($('imageUrl').value){$('imageFile').value='';selectedImageData='';selectedImageName='';$('imagePreview').style.display='none'}});
+function youtubeEmbedUrl(value){
+ try{
+  const u=new URL(value);const host=u.hostname.toLowerCase().replace(/^www\./,'');let id='';
+  if(host==='youtu.be') id=u.pathname.split('/').filter(Boolean)[0]||'';
+  else if(host==='youtube.com'||host==='m.youtube.com'||host==='music.youtube.com'){
+   if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+   else {const parts=u.pathname.split('/').filter(Boolean);if(['embed','shorts','live','v'].includes(parts[0]))id=parts[1]||'';}
+  }
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return '';
+  return 'https://www.youtube.com/embed/'+id;
+ }catch{return ''}
+}
+function syncVideoEmbed(){
+ const video=$('video').value.trim();
+ $('videoEmbed').value=youtubeEmbedUrl(video);
+}
+$('video').addEventListener('input',syncVideoEmbed);
 function collect(){
  const date=$('date').value,title=$('title').value.trim();
  if(!date||!title){setStatus('날짜와 제목은 필수 입력 항목입니다.');return null}
  return {date,title,category:$('category').value.trim(),platform:$('platform').value.trim(),
  description:$('description').value.trim(),keywords:$('keywords').value.split(',').map(s=>s.trim()).filter(Boolean),
  url:$('url').value.trim(),image:selectedImageData?'':$('imageUrl').value.trim(),
- video:$('video').value.trim(),videoEmbed:$('videoEmbed').value.trim(),
+ video:$('video').value.trim(),videoEmbed:youtubeEmbedUrl($('video').value.trim()),
  _imageData:selectedImageData,_imageName:selectedImageName};
 }
 function render(){
@@ -141,7 +158,7 @@ function render(){
 }
 function editItem(i){
  const x=items[i];editing=i;
- ['date','title','category','platform','description','url','video','videoEmbed'].forEach(k=>$(k).value=x[k]||'');
+ ['date','title','category','platform','description','url','video'].forEach(k=>$(k).value=x[k]||'');syncVideoEmbed();
  $('keywords').value=(x.keywords||[]).join(', ');
  $('imageUrl').value=x.image||'';selectedImageData=x._imageData||'';selectedImageName=x._imageName||'';
  $('imageFile').value='';
@@ -193,7 +210,7 @@ $('exportBtn').onclick=async()=>{
   for(const [rel,records] of grouped){
    zip.file('data/'+rel,'// '+rel+'\nwindow.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat('+JSON.stringify(records,null,2)+');\n');
   }
-  zip.file('README.txt','KUNYANGZ ARCHIVE - DATE-BASED UPDATE\n\n1. Unzip this package.\n2. Upload the entire data folder to the repository root. It contains data/manifest.js and data/YYYY/MM/DD.js files.\n3. Upload the images folder too, if included. It is organized as images/YYYY/MM/DD/.\n4. Existing files for other dates are not included in this ZIP and should remain untouched. If a date already exists, replace only that date\'s JS file with the new one.\n5. Commit changes in GitHub. The main page and admin page will read the manifest and load all listed dates.\n\nLegacy archive-data.js is used only until the first date-based manifest is published. After that, the manifest controls the archive data.\n');
+  zip.file('README.txt','KUNYANGZ ARCHIVE - DATE-BASED UPDATE\n\n1. Unzip this package.\n2. Upload the entire data folder to the repository root.\n3. Date files are organized as data/YYYY/MM/DD.js. Dates in the same year and month share the same YYYY/MM folder. Multiple entries on the same date are stored together in one DD.js file.\n4. Upload the images folder too, if included. It is organized as images/YYYY/MM/DD/.\n5. Before exporting new content, use “GitHub에 게시된 데이터 다시 불러오기” so the ZIP manifest includes all currently published dates. Add or edit content, then export.\n6. Upload the data folder and images folder (if included) to the repository root, replacing matching files. Do not delete other existing date files.\n7. Commit changes in GitHub.\n\nThe VIDEO URL field accepts YouTube share links (youtu.be, watch?v=, shorts, live, or embed). VIDEO EMBED URL is generated automatically.\n\nLegacy archive-data.js is used only until the first date-based manifest is published. After that, the manifest controls the archive data.\n');
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a'),url=URL.createObjectURL(blob);
   a.href=url;a.download='KUNYANGZ-ARCHIVE-DATE-UPDATE.zip';a.click();URL.revokeObjectURL(url);
   setStatus('날짜별 ZIP 다운로드가 시작됐어요. 압축을 풀고 data 폴더 전체와 images 폴더(있는 경우)를 GitHub 저장소 최상위에 업로드하세요. 기존 다른 날짜 파일은 삭제하지 마세요.');
