@@ -55,7 +55,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <div class="field"><label for="imageFile">IMAGE FILE UPLOAD</label><input id="imageFile" type="file" accept="image/*"><img id="imagePreview" class="preview" alt="이미지 미리보기"></div>
   <div class="field"><label for="imageUrl">OR IMAGE URL</label><input id="imageUrl" type="url" placeholder="https://..."><p class="note">파일 업로드와 URL 중 하나를 선택하세요. 파일 업로드가 우선 적용됩니다.</p></div>
   <div class="field wide"><label for="video">VIDEO URL (MP4 / WEBM / YOUTUBE)</label><input id="video" type="url" placeholder="https://..."></div>
-  <div class="field wide"><label for="videoEmbed">VIDEO EMBED URL (AUTO)</label><input id="videoEmbed" type="url" placeholder="YouTube 링크를 입력하면 자동 생성됩니다" readonly><p class="note">YouTube 공유 링크를 VIDEO URL에 붙여넣으면 임베드 주소가 자동으로 만들어집니다.</p></div>
+  <div class="field wide"><label for="videoEmbed">VIDEO EMBED URL (OPTIONAL)</label><input id="videoEmbed" type="url" placeholder="https://..."></div>
 </div>
 <div class="actions">
   <button class="primary" id="saveBtn">목록에 추가</button>
@@ -91,7 +91,11 @@ if (Array.isArray(window.ARCHIVE_FILES)) {
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let items=(Array.isArray(window.ARCHIVE_ITEMS)?window.ARCHIVE_ITEMS:[]).map(x=>({...x}));
+function archiveId(x,i){return x._archiveId||'pub-'+[x.date||'',x.title||'',x.url||'',x.platform||'',i].join('|');}
+let items=(Array.isArray(window.ARCHIVE_ITEMS)?window.ARCHIVE_ITEMS:[]).map((x,i)=>({...x,_archiveId:archiveId(x,i)}));
+// Keep a snapshot of everything already published. Removing an item from the editor
+// must not silently remove it from the public archive on the next ZIP export.
+let publishedItems=items.map(x=>({...x}));
 let editing=-1, selectedImageData='', selectedImageName='';
 const esc=s=>String(s??'');
 function setStatus(s){$('status').textContent=s}
@@ -112,30 +116,26 @@ $('imageFile').addEventListener('change',async()=>{
  $('imageUrl').value='';
 });
 $('imageUrl').addEventListener('input',()=>{if($('imageUrl').value){$('imageFile').value='';selectedImageData='';selectedImageName='';$('imagePreview').style.display='none'}});
-function youtubeEmbedUrl(value){
+function youtubeEmbedFromUrl(value){
  try{
-  const u=new URL(value);const host=u.hostname.toLowerCase().replace(/^www\./,'');let id='';
-  if(host==='youtu.be') id=u.pathname.split('/').filter(Boolean)[0]||'';
-  else if(host==='youtube.com'||host==='m.youtube.com'||host==='music.youtube.com'){
-   if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
-   else {const parts=u.pathname.split('/').filter(Boolean);if(['embed','shorts','live','v'].includes(parts[0]))id=parts[1]||'';}
+  const u=new URL(value);let id='';
+  if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))id=u.pathname.split('/').filter(Boolean)[0]||'';
+  else if(u.hostname.includes('youtube.com')){
+   if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
+   else {const m=u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/);if(m)id=m[1];}
   }
-  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return '';
-  return 'https://www.youtube.com/embed/'+id;
- }catch{return ''}
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?'https://www.youtube.com/embed/'+id:'';
+ }catch{return '';}
 }
-function syncVideoEmbed(){
- const video=$('video').value.trim();
- $('videoEmbed').value=youtubeEmbedUrl(video);
-}
-$('video').addEventListener('input',syncVideoEmbed);
+$('video').addEventListener('input',()=>{const embed=youtubeEmbedFromUrl($('video').value.trim());if(embed)$('videoEmbed').value=embed;});
 function collect(){
  const date=$('date').value,title=$('title').value.trim();
  if(!date||!title){setStatus('날짜와 제목은 필수 입력 항목입니다.');return null}
  return {date,title,category:$('category').value.trim(),platform:$('platform').value.trim(),
  description:$('description').value.trim(),keywords:$('keywords').value.split(',').map(s=>s.trim()).filter(Boolean),
  url:$('url').value.trim(),image:selectedImageData?'':$('imageUrl').value.trim(),
- video:$('video').value.trim(),videoEmbed:youtubeEmbedUrl($('video').value.trim()),
+ video:$('video').value.trim(),videoEmbed:$('videoEmbed').value.trim(),
+ _archiveId:editing>=0?items[editing]._archiveId:'new-'+Date.now()+'-'+Math.random().toString(36).slice(2),
  _imageData:selectedImageData,_imageName:selectedImageName};
 }
 function render(){
@@ -158,7 +158,7 @@ function render(){
 }
 function editItem(i){
  const x=items[i];editing=i;
- ['date','title','category','platform','description','url','video'].forEach(k=>$(k).value=x[k]||'');syncVideoEmbed();
+ ['date','title','category','platform','description','url','video','videoEmbed'].forEach(k=>$(k).value=x[k]||'');
  $('keywords').value=(x.keywords||[]).join(', ');
  $('imageUrl').value=x.image||'';selectedImageData=x._imageData||'';selectedImageName=x._imageName||'';
  $('imageFile').value='';
@@ -174,18 +174,24 @@ $('saveBtn').onclick=()=>{
 $('resetBtn').onclick=resetForm;$('cancelEditBtn').onclick=resetForm;
 $('clearDraftBtn').onclick=()=>{if(confirm('현재 관리자 목록을 모두 비울까요? GitHub에 이미 게시된 파일은 변경되지 않습니다.')){items=[];resetForm();render();setStatus('현재 목록을 비웠습니다.')}};
 $('loadPublishedBtn').onclick=()=>{
- items=(Array.isArray(window.ARCHIVE_ITEMS)?window.ARCHIVE_ITEMS:[]).map(x=>({...x}));
- resetForm();render();setStatus('현재 페이지가 불러온 GitHub 게시 데이터를 다시 목록에 반영했습니다.');
+ items=(Array.isArray(window.ARCHIVE_ITEMS)?window.ARCHIVE_ITEMS:[]).map((x,i)=>({...x,_archiveId:archiveId(x,i)}));
+ publishedItems=items.map(x=>({...x}));
+ resetForm();render();setStatus('GitHub에 게시된 데이터를 불러왔습니다. 이후 목록에서 삭제해도 기존 게시 콘텐츠는 ZIP에 유지됩니다.');
 };
 function safeFileName(name){return (name||'image').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'image'}
 function dataUrlToBlob(dataUrl){const [meta,data]=dataUrl.split(',');const mime=(meta.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';const bin=atob(data);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
 $('exportBtn').onclick=async()=>{
  if(!items.length){setStatus('내보낼 콘텐츠가 없습니다.');return}
  if(typeof JSZip==='undefined'){setStatus('ZIP 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.');return}
- $('exportBtn').disabled=true;setStatus('날짜별 JS 파일과 이미지 ZIP을 만들고 있어요...');
+ $('exportBtn').disabled=true;setStatus('기존 게시 콘텐츠를 유지하고 새 콘텐츠를 합쳐 ZIP을 만들고 있어요...');
  try{
   const zip=new JSZip(), used=new Set(), grouped=new Map();
-  const sorted=[...items].sort((a,b)=>a.date.localeCompare(b.date));
+  // Merge published records with the current editor list. Current edits override
+  // their published originals; deleted published records are retained.
+  const merged=new Map(publishedItems.map(x=>[x._archiveId,{...x}]));
+  items.forEach(x=>merged.set(x._archiveId,{...x}));
+  const exportItems=[...merged.values()];
+  const sorted=exportItems.sort((a,b)=>a.date.localeCompare(b.date));
   for(let i=0;i<sorted.length;i++){
    const x=sorted[i];
    if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date)){throw new Error('날짜 형식이 올바르지 않습니다: '+x.date)}
@@ -210,10 +216,10 @@ $('exportBtn').onclick=async()=>{
   for(const [rel,records] of grouped){
    zip.file('data/'+rel,'// '+rel+'\nwindow.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat('+JSON.stringify(records,null,2)+');\n');
   }
-  zip.file('README.txt','KUNYANGZ ARCHIVE - DATE-BASED UPDATE\n\n1. Unzip this package.\n2. Upload the entire data folder to the repository root.\n3. Date files are organized as data/YYYY/MM/DD.js. Dates in the same year and month share the same YYYY/MM folder. Multiple entries on the same date are stored together in one DD.js file.\n4. Upload the images folder too, if included. It is organized as images/YYYY/MM/DD/.\n5. Before exporting new content, use “GitHub에 게시된 데이터 다시 불러오기” so the ZIP manifest includes all currently published dates. Add or edit content, then export.\n6. Upload the data folder and images folder (if included) to the repository root, replacing matching files. Do not delete other existing date files.\n7. Commit changes in GitHub.\n\nThe VIDEO URL field accepts YouTube share links (youtu.be, watch?v=, shorts, live, or embed). VIDEO EMBED URL is generated automatically.\n\nLegacy archive-data.js is used only until the first date-based manifest is published. After that, the manifest controls the archive data.\n');
+  zip.file('README.txt','KUNYANGZ ARCHIVE - MERGED DATE-BASED UPDATE\n\n1. Unzip this package.\n2. Upload the entire data folder to the repository root and allow GitHub to replace the existing data folder/files.\n3. Upload the images folder too, if included. Existing image files referenced by old records are retained; new uploads are added under images/YYYY/MM/DD/.\n4. This ZIP contains the previously published records plus the current editor records. The manifest lists every date, so older dates remain visible.\n5. Deleting an already-published item from the admin list does NOT delete it from the public archive. This is intentional to prevent accidental data loss.\n6. Commit changes in GitHub.\n\nLegacy archive-data.js is read when no date-based manifest exists. The first merged export creates the date-based manifest.\n');
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a'),url=URL.createObjectURL(blob);
   a.href=url;a.download='KUNYANGZ-ARCHIVE-DATE-UPDATE.zip';a.click();URL.revokeObjectURL(url);
-  setStatus('날짜별 ZIP 다운로드가 시작됐어요. 압축을 풀고 data 폴더 전체와 images 폴더(있는 경우)를 GitHub 저장소 최상위에 업로드하세요. 기존 다른 날짜 파일은 삭제하지 마세요.');
+  setStatus('기존 게시 콘텐츠와 새 콘텐츠를 모두 포함한 ZIP 다운로드가 시작됐어요. 압축을 풀고 data 폴더 전체와 images 폴더(있는 경우)를 GitHub 저장소 최상위에 업로드하세요. 관리자 목록에서 삭제한 기존 콘텐츠도 공개 아카이브에는 유지됩니다.');
  }catch(e){setStatus('ZIP 생성 중 오류가 발생했어요: '+e.message)}
  finally{$('exportBtn').disabled=false}
 };

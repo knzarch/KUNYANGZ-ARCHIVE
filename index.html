@@ -63,11 +63,13 @@ main{padding:36px 0 70px}
 /* Date detail page */
 .detail-backdrop{position:fixed;inset:0;background:rgba(45,30,39,.42);display:none;align-items:stretch;justify-content:center;padding:24px 14px;overflow:hidden;z-index:30}
 .detail-backdrop.show{display:flex}
-.detail-page{width:min(820px,100%);height:100%;min-height:0;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 60px rgba(50,20,35,.18);margin:0;display:flex;flex-direction:column;overflow:hidden}
+/* 상세창이 열리면 배경 페이지 요소를 숨겨 등록 콘텐츠만 보이게 합니다. */
+body.detail-open>header,body.detail-open>main,body.detail-open>footer{visibility:hidden}
+.detail-page{position:relative;isolation:isolate;width:min(820px,100%);height:100%;min-height:0;background:#fffafb;border:1px solid var(--line);box-shadow:0 18px 60px rgba(50,20,35,.18);margin:0;display:flex;flex-direction:column;overflow:hidden}
 .detail-header{position:sticky;top:0;background:rgba(255,250,251,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .detail-date{font:11px var(--mono);color:#c77d98;letter-spacing:.12em}
 .detail-close{border:0;background:none;font-size:25px;color:#9b8e97;cursor:pointer}
-.detail-body{padding:24px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.detail-body{padding:24px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fffafb}
 .detail-item{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:16px}
 .detail-item h3{font-size:18px;margin:0 0 8px}
 .detail-meta{font:10px var(--mono);color:#c77d98;margin-bottom:12px}
@@ -151,7 +153,6 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
    <div class="search-empty" id="searchEmpty">검색어를 입력해 주세요.</div>
   </div>
  </section>
- <p class="note" id="note">관리자는 admin.html에서 콘텐츠를 등록한 뒤 GitHub에 게시할 수 있습니다.</p>
 </main>
 <div class="detail-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-label="Archive detail">
  <section class="detail-page">
@@ -188,10 +189,10 @@ if (Array.isArray(window.ARCHIVE_FILES)) {
 const ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
 
 const i18n={
- ko:{months:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],days:['일','월','화','수','목','금','토'],note:'관리자는 admin.html에서 콘텐츠를 등록한 뒤 GitHub에 게시할 수 있습니다.',search:'키워드 검색',sub:'키워드를 검색하면 관련 콘텐츠와 날짜를 최신순으로 보여줘요.',placeholder:'검색어를 입력하세요...',clear:'초기화',empty:'검색어를 입력해 주세요.',none:'검색 결과가 없습니다.'},
- en:{months:['January','February','March','April','May','June','July','August','September','October','November','December'],days:['SUN','MON','TUE','WED','THU','FRI','SAT'],note:'Administrators can add entries in admin.html and publish them to GitHub.',search:'Keyword search',sub:'Search for a keyword to see matching content, newest first.',placeholder:'Enter a keyword...',clear:'Clear',empty:'Enter a keyword to search.',none:'No matching entries.'},
- zh:{months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],days:['日','一','二','三','四','五','六'],note:'管理员可以在 admin.html 中添加内容并发布到 GitHub。',search:'关键词搜索',sub:'搜索关键词即可按最新日期查看相关内容。',placeholder:'请输入关键词...',clear:'清除',empty:'请输入关键词。',none:'没有找到相关内容。'},
- ja:{months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],days:['日','月','火','水','木','金','土'],note:'管理者は admin.html からコンテンツを登録し、GitHubに公開できます。',search:'キーワード検索',sub:'キーワードに一致するコンテンツを新しい日付順に表示します。',placeholder:'キーワードを入力...',clear:'クリア',empty:'キーワードを入力してください。',none:'該当するコンテンツはありません。'}
+ ko:{months:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],days:['일','월','화','수','목','금','토'],search:'키워드 검색',sub:'키워드를 검색하면 관련 콘텐츠와 날짜를 최신순으로 보여줘요.',placeholder:'검색어를 입력하세요...',clear:'초기화',empty:'검색어를 입력해 주세요.',none:'검색 결과가 없습니다.'},
+ en:{months:['January','February','March','April','May','June','July','August','September','October','November','December'],days:['SUN','MON','TUE','WED','THU','FRI','SAT'],search:'Keyword search',sub:'Search for a keyword to see matching content, newest first.',placeholder:'Enter a keyword...',clear:'Clear',empty:'Enter a keyword to search.',none:'No matching entries.'},
+ zh:{months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],days:['日','一','二','三','四','五','六'],search:'关键词搜索',sub:'搜索关键词即可按最新日期查看相关内容。',placeholder:'请输入关键词...',clear:'清除',empty:'请输入关键词。',none:'没有找到相关内容。'},
+ ja:{months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],days:['日','月','火','水','木','金','土'],search:'キーワード検索',sub:'キーワードに一致するコンテンツを新しい日付順に表示します。',placeholder:'キーワードを入力...',clear:'クリア',empty:'キーワードを入力してください。',none:'該当するコンテンツはありません。'}
 };
 let current=new Date();current.setDate(1);
 let language='ko';
@@ -240,9 +241,9 @@ function openDateDetail(key){
    if(!media.children.length && !link){const p=document.createElement('p');p.className='detail-description';p.textContent='등록된 이미지나 영상, 외부 링크가 없습니다.';media.appendChild(p)}
   });
  }
- $('detailBackdrop').classList.add('show');document.body.style.overflow='hidden';
+ document.body.classList.add('detail-open');$('detailBackdrop').classList.add('show');document.body.style.overflow='hidden';
 }
-function closeDateDetail(){$('detailBackdrop').classList.remove('show');document.body.style.overflow=''}
+function closeDateDetail(){$('detailBackdrop').classList.remove('show');document.body.classList.remove('detail-open');document.body.style.overflow=''}
 function renderCalendar(){
  const t=i18n[language],y=current.getFullYear(),m=current.getMonth();
  $('year').textContent=y;$('month').textContent=t.months[m];
@@ -293,7 +294,7 @@ function renderSearch(forcedQuery){
  });
 }
 function renderText(){
- const t=i18n[language];$('note').textContent=t.note;$('searchHeading').textContent=t.search;
+ const t=i18n[language];$('searchHeading').textContent=t.search;
  $('searchSubtitle').textContent=t.sub;$('keywordSearch').placeholder=t.placeholder;
  $('keywordSearch').setAttribute('aria-label',t.search);$('clearSearch').textContent=t.clear;
  renderSearch();
