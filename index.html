@@ -63,7 +63,6 @@ main{padding:36px 0 70px}
 /* Date detail page */
 .detail-backdrop{position:fixed;inset:0;background:#fffafb;display:none;align-items:stretch;justify-content:center;padding:0;overflow:hidden;z-index:99999;isolation:isolate}
 .detail-backdrop.show{display:flex}
-/* 상세창이 열리면 배경 페이지 전체를 숨겨 업로드한 콘텐츠만 보이게 합니다. */
 body.detail-open > *:not(.detail-backdrop){display:none!important;visibility:hidden!important;pointer-events:none!important}
 .detail-page{position:relative;isolation:isolate;width:min(820px,100%);height:100%;min-height:0;background:#fffafb;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
 .detail-header{position:sticky;top:0;background:rgba(255,250,251,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;z-index:2}
@@ -76,24 +75,18 @@ body.detail-open > *:not(.detail-backdrop){display:none!important;visibility:hid
 .detail-description{font-size:12px;line-height:1.9;color:#786c74;white-space:pre-wrap;margin:0 0 15px}
 .detail-image{display:block;width:100%;max-height:72vh;object-fit:contain;background:#fff7fa;margin:12px 0}
 .detail-video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#171217;margin:12px 0}
+.detail-embed-vertical{display:block;width:100%;max-width:440px;height:620px;border:1px solid var(--line);background:#fff;margin:12px auto}
+.detail-embed-tiktok{display:block;width:100%;max-width:360px;height:660px;border:1px solid var(--line);background:#000;margin:12px auto}
+.detail-tweet-wrap{width:100%;max-width:550px;margin:12px auto;min-height:80px}
+.detail-embed-status{font-size:11px;color:var(--muted);text-align:center;padding:24px 12px;border:1px dashed var(--line);background:#fffcfd}
 .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .detail-link{display:inline-block;padding:9px 13px;background:var(--soft);border:1px solid #efdce4;color:#a85e79;font-size:10px;text-decoration:none}
 .detail-empty{color:var(--muted);font-size:12px;text-align:center;padding:30px}
 footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9px var(--mono);letter-spacing:.12em;text-align:center}
-.modal-backdrop{position:fixed;inset:0;background:rgba(45,30,39,.25);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-.modal-backdrop.show{display:flex}
-.modal{width:min(420px,100%);background:#fff;border:1px solid var(--line);padding:23px;box-shadow:0 15px 50px rgba(50,20,35,.12)}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.modal-title{font-size:16px;font-weight:700}.close{border:0;background:none;color:#9b8e97;font-size:22px;cursor:pointer}
-.modal-label{display:block;color:#a78f9b;font:10px var(--mono);letter-spacing:.12em;margin:12px 0 7px}
-#eventText{width:100%;min-height:125px;resize:vertical;border:1px solid var(--line);padding:11px;font:12px/1.7 var(--sans);color:var(--ink);outline:none}
-#eventText:focus{border-color:#e7a9bf}
-.hint{font-size:10px;color:#aa9aa2;line-height:1.6;margin:8px 0 15px}
-.actions{display:flex;justify-content:flex-end;gap:8px}
-.action{border:1px solid var(--line);background:#fff;padding:9px 14px;font:11px var(--sans);cursor:pointer;color:#867680}
-.action.primary{background:var(--soft);border-color:#e9b3c6;color:#b96685}
 @media(max-width:650px){
  .detail-body{padding:14px}
+ .detail-embed-vertical{height:540px}
+ .detail-embed-tiktok{height:580px}
  .wrap{width:calc(100% - 28px)}header{height:66px}.languages{gap:9px}.lang{font-size:10px}
  main{padding:25px 0 50px}.calendar-shell{padding:5px}.weekday{font-size:10px;padding:11px 1px}
  .day{min-height:clamp(75px,18vw,105px);padding:6px 3px}.date-num{width:21px;height:21px;font-size:10px}
@@ -127,7 +120,6 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
   <div class="days" id="days"></div>
  </section>
  <div class="socials" aria-label="External channels">
-  <!-- 아래 href를 각 채널의 실제 주소로 바꿔주세요. -->
   <a class="social" href="https://x.com/rikusakuarchive" target="_blank" rel="noopener" aria-label="X">
    <svg viewBox="0 0 24 24"><path d="M5 4l14 16M19 4L5 20M5 4h4l10 16h-4"/></svg>
   </a>
@@ -163,14 +155,12 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 
 <script src="data/manifest.js"></script>
 <script>
-// 날짜별 데이터 파일을 먼저 불러온 뒤 달력 기능을 실행합니다.
 if (Array.isArray(window.ARCHIVE_FILES)) {
   window.ARCHIVE_FILES.forEach(path => {
     const safePath = String(path).split('/').map(encodeURIComponent).join('/');
     document.write('<script src="data/' + safePath + '"><\/script>');
   });
 } else {
-  // 기존 archive-data.js를 사용하는 저장소도 자동으로 호환합니다.
   document.write('<script src="archive-data.js"><\/script>');
 }
 </script>
@@ -180,7 +170,7 @@ const ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS
 const i18n={
  ko:{months:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],days:['일','월','화','수','목','금','토'],search:'키워드 검색',sub:'키워드를 검색하면 관련 콘텐츠와 날짜를 최신순으로 보여줘요.',placeholder:'검색어를 입력하세요...',clear:'초기화',empty:'검색어를 입력해 주세요.',none:'검색 결과가 없습니다.'},
  en:{months:['January','February','March','April','May','June','July','August','September','October','November','December'],days:['SUN','MON','TUE','WED','THU','FRI','SAT'],search:'Keyword search',sub:'Search for a keyword to see matching content, newest first.',placeholder:'Enter a keyword...',clear:'Clear',empty:'Enter a keyword to search.',none:'No matching entries.'},
- zh:{months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],days:['日','一','二','三','四','五','六'],search:'关键词搜索',sub:'搜索关键词即可按最新日期查看相关内容。',placeholder:'请输入关键词...',clear:'清除',empty:'请输入关键词。',none:'没有找到相关内容。'},
+ zh:{months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12월'],days:['日','一','二','三','四','五','六'],search:'关键词搜索',sub:'搜索关键词即可按最新日期查看相关内容。',placeholder:'请输入关键词...',clear:'清除',empty:'请输入关键词。',none:'没有找到相关内容。'},
  ja:{months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],days:['日','月','火','水','木','金','土'],search:'キーワード検索',sub:'キーワードに一致するコンテンツを新しい日付順に表示します。',placeholder:'キーワードを入力...',clear:'クリア',empty:'キーワードを入力してください。',none:'該当するコンテンツはありません。'}
 };
 let current=new Date();current.setDate(1);
@@ -189,18 +179,7 @@ const $=id=>document.getElementById(id);
 function parseDate(value){const [y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d)}
 function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
 function itemsForDate(key){return ARCHIVE_ITEMS.filter(item=>item.date===key)}
-function youtubeEmbed(value){
- const raw=String(value??'').trim();
- if(!raw)return '';
- try{
-  const u=new URL(raw);let id='';
-  if(u.hostname==='youtu.be')id=u.pathname.slice(1).split('/')[0];
-  else if(u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')){
-   id=u.searchParams.get('v')||((u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)||[])[1]);
-  }
-  return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`:'';
- }catch(e){return ''}
-}
+
 function safeUrl(value){
  const raw=String(value??'').trim();
  if(!raw||raw.startsWith('#'))return '';
@@ -213,10 +192,139 @@ function isSelfUrl(url){
   return u.origin===cur.origin && norm(u.pathname)===norm(cur.pathname);
  }catch(e){return true}
 }
-function safeEmbedUrl(value){
- const url=safeUrl(value);
- return url && !isSelfUrl(url)?url:'';
+
+/* X(Twitter) 공식 임베드 스크립트 로더 */
+let twitterScriptPromise=null;
+function loadTwitterWidgets(){
+ if(window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
+ if(twitterScriptPromise) return twitterScriptPromise;
+ twitterScriptPromise=new Promise((resolve,reject)=>{
+  const s=document.createElement('script');
+  s.src='https://platform.twitter.com/widgets.js';
+  s.async=true;
+  s.onload=()=>window.twttr&&window.twttr.ready?window.twttr.ready(resolve):resolve(window.twttr);
+  s.onerror=reject;
+  document.head.appendChild(s);
+ });
+ return twitterScriptPromise;
 }
+
+/* SNS 및 영상 링크 자동 변환기 */
+function resolveMediaSource(rawValue){
+ const url=safeUrl(rawValue);
+ if(!url || isSelfUrl(url)) return null;
+
+ // 1. 직접 재생 가능한 영상 파일 (MP4, WebM, OGG)
+ if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){
+  return {type:'video-file',src:url};
+ }
+
+ try{
+  const u=new URL(url);
+  const host=u.hostname.replace(/^www\./,'').toLowerCase();
+
+  // 2. X / Twitter (x.com, twitter.com)
+  if(host==='x.com'||host==='twitter.com'||host==='mobile.twitter.com'||host==='mobile.x.com'){
+   const m=u.pathname.match(/\/status\/(\d+)/);
+   if(m) return {type:'twitter',id:m[1]};
+  }
+
+  // 3. YouTube (일반, 쇼츠, 라이브, youtu.be)
+  if(host==='youtu.be'||host==='youtube.com'||host.endsWith('.youtube.com')){
+   let id='';
+   if(host==='youtu.be') id=u.pathname.slice(1).split('/')[0];
+   else id=u.searchParams.get('v')||((u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)||[])[1]);
+   if(id) return {type:'iframe',style:'landscape',src:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`};
+  }
+
+  // 4. Instagram (게시물 /p/, 릴스 /reel/, /reels/, /tv/)
+  if(host==='instagram.com'||host.endsWith('.instagram.com')){
+   const m=u.pathname.match(/\/(p|reel|reels|tv)\/([^/?#]+)/i);
+   if(m){
+    const kind=m[1].toLowerCase()==='reels'?'reel':m[1].toLowerCase();
+    return {type:'iframe',style:'vertical',src:`https://www.instagram.com/${kind}/${encodeURIComponent(m[2])}/embed/`};
+   }
+  }
+
+  // 5. TikTok (tiktok.com/@user/video/1234567890)
+  if(host==='tiktok.com'||host.endsWith('.tiktok.com')){
+   const m=u.pathname.match(/\/video\/(\d+)/);
+   if(m) return {type:'iframe',style:'tiktok',src:`https://www.tiktok.com/embed/v2/${encodeURIComponent(m[1])}`};
+  }
+
+  // 6. Bilibili (bilibili.com/video/BV... 또는 av...)
+  if(host==='bilibili.com'||host.endsWith('.bilibili.com')){
+   const bv=u.pathname.match(/\/video\/(BV[a-zA-Z0-9]+)/i);
+   if(bv) return {type:'iframe',style:'landscape',src:`https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bv[1])}&high_quality=1&danmaku=0&autoplay=0`};
+   const av=u.pathname.match(/\/video\/av(\d+)/i);
+   if(av) return {type:'iframe',style:'landscape',src:`https://player.bilibili.com/player.html?aid=${encodeURIComponent(av[1])}&high_quality=1&danmaku=0&autoplay=0`};
+  }
+
+  // 7. Vimeo
+  if(host==='vimeo.com'||host==='player.vimeo.com'){
+   const m=u.pathname.match(/\/(?:video\/)?(\d+)/);
+   if(m) return {type:'iframe',style:'landscape',src:`https://player.vimeo.com/video/${encodeURIComponent(m[1])}`};
+  }
+
+  // 8. Dailymotion
+  if(host==='dailymotion.com'||host.endsWith('.dailymotion.com')||host==='dai.ly'){
+   const m=host==='dai.ly'?u.pathname.match(/^\/([^/?#]+)/):u.pathname.match(/\/video\/([^_/?#]+)/);
+   if(m) return {type:'iframe',style:'landscape',src:`https://www.dailymotion.com/embed/video/${encodeURIComponent(m[1])}`};
+  }
+ }catch(e){}
+
+ return null;
+}
+
+function renderEmbeddedMedia(container, resolved, title){
+ if(!resolved) return;
+
+ if(resolved.type==='video-file'){
+  const video=document.createElement('video');
+  video.className='detail-video';
+  video.controls=true;
+  video.playsInline=true;
+  video.src=resolved.src;
+  container.appendChild(video);
+  return;
+ }
+
+ if(resolved.type==='twitter'){
+  const wrap=document.createElement('div');
+  wrap.className='detail-tweet-wrap';
+  const status=document.createElement('div');
+  status.className='detail-embed-status';
+  status.textContent='X(트위터) 게시물을 불러오는 중...';
+  wrap.appendChild(status);
+  container.appendChild(wrap);
+
+  loadTwitterWidgets().then(twttr=>{
+   if(!twttr||!twttr.widgets) throw new Error('widgets unavailable');
+   return twttr.widgets.createTweet(resolved.id, wrap, {align:'center',dnt:true});
+  }).then(el=>{
+   if(el) status.remove();
+   else status.textContent='게시물을 표시할 수 없습니다. 아래 원본 콘텐츠 열기 버튼을 이용해 주세요.';
+  }).catch(()=>{
+   status.textContent='브라우저 차단 설정으로 X 플레이어를 불러오지 못했습니다. 아래 원본 콘텐츠 열기 버튼을 이용해 주세요.';
+  });
+  return;
+ }
+
+ if(resolved.type==='iframe'){
+  const frame=document.createElement('iframe');
+  if(resolved.style==='vertical') frame.className='detail-embed-vertical';
+  else if(resolved.style==='tiktok') frame.className='detail-embed-tiktok';
+  else frame.className='detail-video';
+
+  frame.src=resolved.src;
+  frame.title=title||'Embedded media';
+  frame.loading='lazy';
+  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+  frame.allowFullscreen=true;
+  container.appendChild(frame);
+ }
+}
+
 function openDateDetail(key){
  const [yy,mm,dd]=key.split('-');$('detailDate').textContent=`${yy}.${mm}.${dd}`;
  const items=itemsForDate(key);
@@ -245,13 +353,15 @@ function openDateDetail(key){
     const img=document.createElement('img');img.className='detail-image';img.src=src;img.alt=item.title||'Archive image';img.loading='lazy';media.appendChild(img);
    });
 
-   const videoUrl=safeUrl(item.video||'');
-   const embedUrl=safeEmbedUrl(item.videoEmbed||'')||youtubeEmbed((item.video||'').trim()||(item.url||'').trim());
-   if(videoUrl && !isSelfUrl(videoUrl) && /\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl)){
-    const video=document.createElement('video');video.className='detail-video';video.controls=true;video.playsInline=true;video.src=videoUrl;media.appendChild(video);
-   }else if(embedUrl){
-    const frame=document.createElement('iframe');frame.className='detail-video';frame.src=embedUrl;frame.title=item.title||'Embedded video';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;media.appendChild(frame);
+   // videoEmbed -> video -> url 순서로 재생 가능한 SNS/영상 링크 탐색
+   const explicitEmbed=safeUrl(item.videoEmbed||'');
+   let resolved=null;
+   if(explicitEmbed && !isSelfUrl(explicitEmbed)){
+    resolved={type:'iframe',style:'landscape',src:explicitEmbed};
+   }else{
+    resolved=resolveMediaSource(item.video||'') || resolveMediaSource(item.url||'');
    }
+   renderEmbeddedMedia(media, resolved, item.title);
 
    const actions=card.querySelector('.detail-actions'),link=safeUrl(item.url||'');
    if(link && !isSelfUrl(link)){
