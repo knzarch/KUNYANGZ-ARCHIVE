@@ -15,7 +15,7 @@ header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:
 .logo{font-size:clamp(16px,2.5vw,23px);font-weight:800;letter-spacing:.1em;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
 .logo .dot{color:var(--pink)}
 .cat-g{position:relative;display:inline-block}
-.cat-ears{position:absolute;left:46%;bottom:84%;transform:translateX(-50%);width:.96em;height:.38em;fill:currentColor;pointer-events:none;overflow:visible}
+.cat-ears{position:absolute;left:44%;bottom:69%;transform:translateX(-50%);width:.76em;height:.28em;fill:currentColor;pointer-events:none;overflow:visible}
 .languages{display:flex;gap:clamp(9px,2vw,24px);align-items:center}
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
@@ -48,7 +48,7 @@ main{padding:36px 0 70px}
 .social:hover{background:var(--soft);border-color:#e8b4c7;color:#c66f90}
 .social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* Bottom 2-column area: Left = Keyword Search, Right = Community Board */
+/* Bottom 2-column area: Left = Keyword Search, Right = Kunyangz Board */
 .bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin:42px 0 0;padding-top:28px;border-top:1px solid var(--line);align-items:start}
 .section-heading{font-size:18px;font-weight:700;margin:0 0 7px}
 .section-subtitle{font-size:10px;color:var(--muted);margin:0 0 16px;line-height:1.6}
@@ -64,7 +64,7 @@ main{padding:36px 0 70px}
 .result-meta{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6}
 .search-empty{padding:22px 8px;color:var(--muted);font-size:11px;text-align:center}
 
-/* Fan Community Board (Bottom Right) */
+/* Kunyangz Community Board (Bottom Right) */
 .board-card{background:#fff;border:1px solid #eadde3;padding:18px;box-shadow:0 5px 24px rgba(80,40,55,.02)}
 .board-form-title{font-size:13px;font-weight:700;color:#a85e79;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
 .board-author-badge{font:10px var(--mono);background:var(--soft);color:#b96685;padding:3px 8px;border-radius:999px;border:1px solid #efdce4}
@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 <body>
 <header>
  <div class="wrap head">
-  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 28 11" aria-hidden="true"><polygon points="1,11 4.5,1 10.5,11"/><polygon points="17.5,11 23.5,1 27,11"/></svg></span>Z ARCHIVE<span class="dot">.</span></a>
+  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 28 10" aria-hidden="true"><polygon points="2,10 5.5,1.5 10.5,10"/><polygon points="17.5,10 22.5,1.5 26,10"/></svg></span>Z ARCHIVE<span class="dot">.</span></a>
   <div class="languages" aria-label="Select language">
    <button class="lang active" data-lang="ko">KOR</button>
    <button class="lang" data-lang="en">ENG</button>
@@ -191,9 +191,9 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
    </div>
   </section>
 
-  <!-- Bottom Right: External Fan Archive Board -->
-  <section class="board-section" aria-label="Fan community archive board">
-   <h2 class="section-heading" id="boardHeading">팬 떡밥 게시판</h2>
+  <!-- Bottom Right: Kunyangz Community Board -->
+  <section class="board-section" aria-label="Kunyangz community board">
+   <h2 class="section-heading" id="boardHeading">쿠냥러 게시판</h2>
    <p class="section-subtitle" id="boardSubtitle">직캠이나 팬싸 후기 등 외부 링크를 올리면 달력 해당 날짜에도 함께 표시돼요.</p>
    <div class="board-card">
     <div class="board-form-title">
@@ -203,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
     <form class="board-inputs" id="boardForm" novalidate>
      <div class="board-input-row">
       <input class="board-input" id="postDate" type="date" required aria-label="날짜">
-      <input class="board-input" id="postTitle" type="text" maxlength="80" placeholder="제목 또는 간단한 설명 (선택)" aria-label="제목">
+      <input class="board-input" id="postTitle" type="text" maxlength="80" placeholder="제목 또는 한줄 설명 (선택)" aria-label="제목">
      </div>
      <div class="board-submit-row">
       <input class="board-input" id="postUrl" type="url" required placeholder="외부 링크를 입력하세요 (X, YouTube, Instagram, TikTok 등)" aria-label="외부 링크">
@@ -282,7 +282,7 @@ const i18n = {
   clear: '초기화',
   empty: '검색어를 입력해 주세요.',
   none: '검색 결과가 없습니다.',
-  boardHeading: '팬 떡밥 게시판',
+  boardHeading: '쿠냥러 게시판',
   boardSubtitle: '직캠이나 팬싸 후기 등 외부 링크를 올리면 달력 해당 날짜에도 함께 표시돼요.',
   boardFormTitle: '게시글 작성',
   postDateLabel: '날짜 선택',
@@ -291,7 +291,7 @@ const i18n = {
   postSubmit: '등록',
   postSubmitting: '등록 중...',
   boardWarning: '※ 주제와 무관하거나 부적절한 게시물·스팸 링크는 관리자에 의해 사전 통보 없이 삭제될 수 있습니다.',
-  boardEmpty: '아직 등록된 팬 제보 게시글이 없습니다.',
+  boardEmpty: '아직 등록된 쿠냥러 게시글이 없습니다.',
   errDate: '날짜를 선택해 주세요.',
   errUrl: '올바른 외부 링크(http:// 또는 https://)를 입력해 주세요.',
   errDuplicate: '이미 등록된 중복 링크입니다. 업로드할 수 없습니다.',
@@ -302,8 +302,8 @@ const i18n = {
   adminPrompt: '관리자 비밀번호를 입력하세요:',
   adminWrong: '비밀번호가 일치하지 않습니다.',
   adminOffConfirm: '관리자 모드를 해제할까요?',
-  fanCategory: '팬 제보',
-  defaultPostTitle: '팬 제보 링크'
+  fanCategory: '쿠냥러 제보',
+  defaultPostTitle: '쿠냥러 공유 링크'
  },
  en: {
   months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -314,7 +314,7 @@ const i18n = {
   clear: 'Clear',
   empty: 'Enter a keyword to search.',
   none: 'No matching entries.',
-  boardHeading: 'Fan Archive Board',
+  boardHeading: 'Kunyangz Board',
   boardSubtitle: 'Share fancams or fansign links—uploaded posts also appear on that date in the calendar.',
   boardFormTitle: 'Write a Post',
   postDateLabel: 'Select date',
@@ -323,7 +323,7 @@ const i18n = {
   postSubmit: 'Post',
   postSubmitting: 'Posting...',
   boardWarning: '※ Off-topic, inappropriate posts, or spam links may be removed by the admin without prior notice.',
-  boardEmpty: 'No fan posts yet.',
+  boardEmpty: 'No posts yet.',
   errDate: 'Please select a date.',
   errUrl: 'Please enter a valid external URL (http:// or https://).',
   errDuplicate: 'This link has already been uploaded. Duplicate links are not allowed.',
@@ -334,8 +334,8 @@ const i18n = {
   adminPrompt: 'Enter admin password:',
   adminWrong: 'Incorrect password.',
   adminOffConfirm: 'Exit admin mode?',
-  fanCategory: 'Fan Post',
-  defaultPostTitle: 'Fan Shared Link'
+  fanCategory: 'Kunyangz Post',
+  defaultPostTitle: 'Shared Link'
  },
  zh: {
   months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -346,7 +346,7 @@ const i18n = {
   clear: '清除',
   empty: '请输入关键词。',
   none: '没有找到相关内容。',
-  boardHeading: '粉丝动态投稿板',
+  boardHeading: '쿠냥러 留言板',
   boardSubtitle: '上传直拍或签售等外部链接后，也会同步显示在日历对应日期中。',
   boardFormTitle: '发布帖子',
   postDateLabel: '选择日期',
@@ -355,7 +355,7 @@ const i18n = {
   postSubmit: '发布',
   postSubmitting: '发布中...',
   boardWarning: '※ 与主题无关或不当的内容及垃圾链接可能会被管理员在不事先通知的情况下删除。',
-  boardEmpty: '暂无粉丝投稿内容。',
+  boardEmpty: '暂无投稿内容。',
   errDate: '请选择日期。',
   errUrl: '请输入有效的外部链接（http:// 或 https://）。',
   errDuplicate: '该链接已存在，无法重复上传。',
@@ -366,8 +366,8 @@ const i18n = {
   adminPrompt: '请输入管理员密码：',
   adminWrong: '密码不正确。',
   adminOffConfirm: '要退出管理员模式吗？',
-  fanCategory: '粉丝投稿',
-  defaultPostTitle: '粉丝分享链接'
+  fanCategory: '쿠냥러 投稿',
+  defaultPostTitle: '分享链接'
  },
  ja: {
   months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -378,7 +378,7 @@ const i18n = {
   clear: 'クリア',
   empty: 'キーワードを入力してください。',
   none: '該当するコンテンツはありません。',
-  boardHeading: 'ファン投稿掲示板',
+  boardHeading: 'クニャンロ掲示板',
   boardSubtitle: 'チッケムやサイン会レポなどの外部リンクを投稿すると、カレンダーの該当日の詳細にも一緒に表示されます。',
   boardFormTitle: '投稿を作成',
   postDateLabel: '日付を選択',
@@ -398,8 +398,8 @@ const i18n = {
   adminPrompt: '管理者パスワードを入力してください：',
   adminWrong: 'パスワードが正しくありません。',
   adminOffConfirm: '管理者モードを解除しますか？',
-  fanCategory: 'ファン投稿',
-  defaultPostTitle: 'ファン共有リンク'
+  fanCategory: 'クニャンロ投稿',
+  defaultPostTitle: '共有リンク'
  }
 };
 
@@ -436,7 +436,6 @@ function normalizeUrlForDedup(rawValue){
   let host = u.hostname.replace(/^(www\.|m\.|mobile\.)/i, '').toLowerCase();
   if(host === 'twitter.com') host = 'x.com';
 
-  // YouTube 동일 영상 ID 통합
   if(host === 'youtu.be'){
    const id = u.pathname.slice(1).split('/')[0];
    if(id) return `youtube:${id}`;
@@ -445,14 +444,11 @@ function normalizeUrlForDedup(rawValue){
    const id = u.searchParams.get('v') || ((u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/) || [])[1]);
    if(id) return `youtube:${id}`;
   }
-
-  // TikTok 동일 영상 ID 통합
   if(host === 'tiktok.com'){
    const m = u.pathname.match(/\/video\/(\d+)/);
    if(m) return `tiktok:${m[1]}`;
   }
 
-  // 공유 추적 파라미터 제거
   const dropParams = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','s','t','si','igsh','igshid','feature','is_from_webapp','sender_device'];
   dropParams.forEach(p => u.searchParams.delete(p));
   const path = u.pathname.replace(/\/+$/, '') || '/';
@@ -467,14 +463,12 @@ function isDuplicateUrl(rawUrl){
  const targetNorm = normalizeUrlForDedup(rawUrl);
  if(!targetNorm) return false;
 
- // 1. 기존 관리자 아카이브 항목 검사
  for(const item of ARCHIVE_ITEMS){
   const candidates = [item.url, item.video, item.videoEmbed];
   for(const c of candidates){
    if(c && normalizeUrlForDedup(c) === targetNorm) return true;
   }
  }
- // 2. 팬 떡밥 게시판 기존 게시글 검사
  for(const post of COMMUNITY_POSTS){
   if(post.url && normalizeUrlForDedup(post.url) === targetNorm) return true;
  }
@@ -507,7 +501,6 @@ async function detectVisitorIpHash(){
    }
   }catch(e){}
  }
- // IP 조회 차단 브라우저용 대체 식별자
  let fallbackId = localStorage.getItem(STORAGE_DEVICE_KEY);
  if(!fallbackId){
   fallbackId = 'dev_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -556,7 +549,6 @@ async function loadCommunityData(){
   }catch(e){}
  }
 
- // Fallback: localStorage
  try{
   const rawPosts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
   COMMUNITY_POSTS = Array.isArray(rawPosts) ? rawPosts : [];
@@ -645,7 +637,7 @@ async function deleteCommunityPost(postId){
  }
 }
 
-/* 날짜별 전체 항목 (공식 아카이브 + 팬 떡밥 게시글) */
+/* 날짜별 전체 항목 (공식 아카이브 + 쿠냥러 게시글) */
 function itemsForDate(key){
  const t = i18n[language];
  const official = ARCHIVE_ITEMS.filter(item => item.date === key);
@@ -801,7 +793,6 @@ function openDateDetail(key){
    if(metaText) metaSpan.textContent = metaText;
    else if(!item.isCommunity || !isAdmin) metaEl.remove();
 
-   // 관리자 모드일 때 팬 제보 게시글 삭제 버튼 표시
    if(item.isCommunity && isAdmin && item.id){
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
@@ -1076,7 +1067,6 @@ $('boardForm').addEventListener('submit', async e => {
   return;
  }
 
- // 최신 목록 기준으로 중복 링크 재확인
  await loadCommunityData();
  if(isDuplicateUrl(validUrl)){
   showBoardMessage('error', t.errDuplicate);
