@@ -156,7 +156,19 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 </div>
 <footer>KUNYANGZ ARCHIVE · FAN-MADE / UNOFFICIAL</footer>
 
-<script src="archive-data.js"></script>
+<script src="data/manifest.js"></script>
+<script>
+// 날짜별 데이터 파일을 먼저 불러온 뒤 달력 기능을 실행합니다.
+if (Array.isArray(window.ARCHIVE_FILES)) {
+  window.ARCHIVE_FILES.forEach(path => {
+    const safePath = String(path).split('/').map(encodeURIComponent).join('/');
+    document.write('<script src="data/' + safePath + '"><\/script>');
+  });
+} else {
+  // 기존 archive-data.js를 사용하는 저장소도 자동으로 호환합니다.
+  document.write('<script src="archive-data.js"><\/script>');
+}
+</script>
 <script>
 /*
   관리자 콘텐츠 관리 방법:
