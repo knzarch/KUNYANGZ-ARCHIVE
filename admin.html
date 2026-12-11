@@ -62,60 +62,201 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <button id="resetBtn">입력 초기화</button>
   <button id="cancelEditBtn" hidden>수정 취소</button>
 </div>
-<div class="note" style="margin-top:12px">* 업로드한 이미지는 images/연도/월/날짜/ 폴더에 저장됩니다. URL로 등록한 이미지는 주소 그대로 사용합니다.</div>
+<div class="note" style="margin-top:12px">* 업로드한 이미지는 images/연도/월/날짜/ 폴더에 저장됩니다. 같은 내용의 콘텐츠나 동일 이미지가 다시 들어오면 중복 생성되지 않고 덮어씁니다.</div>
 </section>
 
 <section class="panel">
 <h2>등록된 콘텐츠 <span id="count" class="sub"></span></h2>
-<div id="entries" class="list"><p class="note">등록된 콘텐츠가 없습니다.</p></div>
+<div id="entries" class="list"><p class="note">데이터를 불러오는 중입니다...</p></div>
 <div class="actions">
   <button class="primary" id="exportBtn">전체 콘텐츠 + 이미지 ZIP 다운로드</button>
   <button id="loadPublishedBtn">GitHub에 게시된 데이터 다시 불러오기</button>
+  <button id="importZipBtn">기존 ZIP 불러와 합치기</button>
+  <input id="importZipInput" type="file" accept=".zip" hidden>
   <button class="danger" id="clearDraftBtn">현재 목록 비우기</button>
 </div>
-<div id="status" class="status">안내: 이 페이지에서 등록한 내용은 ZIP으로 내보낸 뒤 GitHub에 업로드해야 메인 페이지에 반영됩니다.</div>
+<div id="status" class="status">안내: 관리자 목록에서 항목을 삭제하더라도 기존에 GitHub에 업로드된 콘텐츠는 유지되며, 새로 추가한 콘텐츠만 합쳐서 ZIP으로 내보냅니다.</div>
 </section>
 <p class="note" style="margin-top:18px">주의: 이 페이지는 정적 GitHub Pages용 관리 도구입니다. 로그인이나 서버 저장 기능은 포함되어 있지 않습니다. 관리자 주소가 공개되더라도 ZIP을 생성할 뿐, GitHub 저장소에 직접 변경을 가하지 않습니다.</p>
 </div>
-<script src="data/manifest.js"></script>
-<script>
-if (Array.isArray(window.ARCHIVE_FILES)) {
-  window.ARCHIVE_FILES.forEach(path => {
-    const safePath = String(path).split('/').map(encodeURIComponent).join('/');
-    document.write('<script src="data/' + safePath + '"><\/script>');
-  });
-} else {
-  document.write('<script src="archive-data.js"><\/script>');
-}
-</script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-function archiveId(x,i){return x._archiveId||'pub-'+[x.date||'',x.title||'',x.url||'',x.platform||'',i].join('|');}
-let items=(Array.isArray(window.ARCHIVE_ITEMS)?window.ARCHIVE_ITEMS:[]).map((x,i)=>({...x,_archiveId:archiveId(x,i)}));
-// Keep a snapshot of everything already published. Removing an item from the editor
-// must not silently remove it from the public archive on the next ZIP export.
-let publishedItems=items.map(x=>({...x}));
-let editing=-1, selectedImageData='', selectedImageName='';
-const esc=s=>String(s??'');
+const STORAGE_KEY='kunyangz_archive_published_v1';
+
+let items=[];
+let publishedItems=[];
+let editing=-1, selectedImageData='', selectedImageName='', selectedImageHash='';
+
 function setStatus(s){$('status').textContent=s}
+
+function normStr(v){return String(v??'').trim().toLowerCase().replace(/\s+/g,' ')}
+function normUrl(v){return String(v??'').trim().replace(/\/+$/,'').toLowerCase()}
+
+// 동일 콘텐츠 판별 키 (같은 내용이면 중복 대신 덮어쓰기)
+function getContentKey(item){
+ const date=normStr(item.date);
+ const title=normStr(item.title);
+ const url=normUrl(item.url);
+ const video=normUrl(item.video);
+ const platform=normStr(item.platform);
+ const desc=normStr(item.description);
+ const imgSig=item._imageHash||normUrl(item.image)||normStr(item._imageName);
+
+ if(url) return `url|${date}|${title}|${url}`;
+ if(video) return `vid|${date}|${title}|${video}`;
+ if(desc) return `desc|${date}|${title}|${platform}|${desc}`;
+ if(imgSig) return `img|${date}|${title}|${platform}|${imgSig}`;
+ return `txt|${date}|${title}|${platform}`;
+}
+
+function archiveId(x,i){
+ return x._archiveId||('item-'+getContentKey(x)+'-'+i);
+}
+
+// 이미지 바이너리 해시 계산 (동일 이미지 파일 중복 저장 방지)
+async function computeBytesHash(uint8){
+ try{
+  if(window.crypto&&crypto.subtle){
+   const buf=await crypto.subtle.digest('SHA-256',uint8);
+   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+ }catch{}
+ let h1=0x811c9dc5,h2=0x01000193;
+ for(let i=0;i<uint8.length;i++){
+  h1^=uint8[i];h1=Math.imul(h1,0x01000193);
+  h2^=uint8[uint8.length-1-i];h2=Math.imul(h2,0x85ebca6b);
+ }
+ return (h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0')+'-'+uint8.length;
+}
+
+function dataUrlToUint8(dataUrl){
+ const data=(dataUrl.split(',')[1])||'';
+ const bin=atob(data);
+ const arr=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ return arr;
+}
+
+async function computeDataUrlHash(dataUrl){
+ if(!dataUrl)return '';
+ return computeBytesHash(dataUrlToUint8(dataUrl));
+}
+
+function saveLocalBackup(list){
+ try{
+  const slim=list.map(x=>{
+   const copy={...x};
+   delete copy._imageData; // localStorage 용량 초과 방지
+   return copy;
+  });
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(slim));
+ }catch{}
+}
+
+function loadLocalBackup(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return [];
+  const parsed=JSON.parse(raw);
+  return Array.isArray(parsed)?parsed:[];
+ }catch{return []}
+}
+
+// baseList에 incomingList를 병합 (같은 콘텐츠/ID면 incomingList로 덮어쓰기)
+function mergeRecords(baseList,incomingList){
+ const byId=new Map();
+ const keyToId=new Map();
+
+ const upsert=(raw,idx)=>{
+  const item={...raw,_archiveId:archiveId(raw,idx)};
+  const key=getContentKey(item);
+  const existingIdByKey=keyToId.get(key);
+
+  if(byId.has(item._archiveId)){
+   const prev=byId.get(item._archiveId);
+   const prevKey=getContentKey(prev);
+   if(prevKey!==key)keyToId.delete(prevKey);
+   if(existingIdByKey&&existingIdByKey!==item._archiveId){
+    byId.delete(existingIdByKey);
+   }
+   byId.set(item._archiveId,item);
+   keyToId.set(key,item._archiveId);
+  }else if(existingIdByKey&&byId.has(existingIdByKey)){
+   // 동일한 내용의 기존 항목을 새 항목으로 덮어씀
+   const preservedId=existingIdByKey;
+   byId.set(preservedId,{...item,_archiveId:preservedId});
+   keyToId.set(key,preservedId);
+  }else{
+   byId.set(item._archiveId,item);
+   keyToId.set(key,item._archiveId);
+  }
+ };
+
+ baseList.forEach((x,i)=>upsert(x,i));
+ incomingList.forEach((x,i)=>upsert(x,baseList.length+i));
+ return [...byId.values()];
+}
+
+function loadScript(src){
+ return new Promise(resolve=>{
+  const s=document.createElement('script');
+  const sep=src.includes('?')?'&':'?';
+  s.src=src+sep+'t='+Date.now()+'-'+Math.random().toString(36).slice(2,6);
+  s.async=false;
+  s.onload=()=>{s.remove();resolve(true)};
+  s.onerror=()=>{s.remove();resolve(false)};
+  document.head.appendChild(s);
+ });
+}
+
+// 캐시를 우회하여 GitHub Pages에 게시된 최신 데이터 불러오기
+async function fetchPublishedFromServer(){
+ window.ARCHIVE_FILES=undefined;
+ window.ARCHIVE_ITEMS=[];
+ const okManifest=await loadScript('data/manifest.js');
+ if(okManifest&&Array.isArray(window.ARCHIVE_FILES)){
+  for(const path of window.ARCHIVE_FILES){
+   const safePath=String(path).split('/').map(encodeURIComponent).join('/');
+   await loadScript('data/'+safePath);
+  }
+  return {loaded:true,records:Array.isArray(window.ARCHIVE_ITEMS)?window.ARCHIVE_ITEMS:[]};
+ }
+ const okLegacy=await loadScript('archive-data.js');
+ if(okLegacy&&Array.isArray(window.ARCHIVE_ITEMS)){
+  return {loaded:true,records:window.ARCHIVE_ITEMS};
+ }
+ return {loaded:false,records:[]};
+}
+
 function resetForm(){
  ['date','category','title','platform','description','keywords','url','imageUrl','video','videoEmbed'].forEach(id=>$(id).value='');
  $('imageFile').value='';$('imagePreview').style.display='none';$('imagePreview').src='';
- selectedImageData='';selectedImageName='';editing=-1;
+ selectedImageData='';selectedImageName='';selectedImageHash='';editing=-1;
  $('formHeading').textContent='콘텐츠 등록';$('saveBtn').textContent='목록에 추가';$('cancelEditBtn').hidden=true;
 }
+
 function readFile(file){
  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
 }
+
 $('imageFile').addEventListener('change',async()=>{
  const f=$('imageFile').files[0];if(!f)return;
  if(!f.type.startsWith('image/')){setStatus('이미지 파일만 업로드할 수 있습니다.');return}
- selectedImageData=await readFile(f);selectedImageName=f.name;
+ selectedImageData=await readFile(f);
+ selectedImageName=f.name;
+ selectedImageHash=await computeDataUrlHash(selectedImageData);
  $('imagePreview').src=selectedImageData;$('imagePreview').style.display='block';
  $('imageUrl').value='';
 });
-$('imageUrl').addEventListener('input',()=>{if($('imageUrl').value){$('imageFile').value='';selectedImageData='';selectedImageName='';$('imagePreview').style.display='none'}});
+
+$('imageUrl').addEventListener('input',()=>{
+ if($('imageUrl').value){
+  $('imageFile').value='';selectedImageData='';selectedImageName='';selectedImageHash='';
+  $('imagePreview').style.display='none';
+ }
+});
+
 function youtubeEmbedFromUrl(value){
  try{
   const u=new URL(value);let id='';
@@ -128,19 +269,30 @@ function youtubeEmbedFromUrl(value){
  }catch{return '';}
 }
 $('video').addEventListener('input',()=>{const embed=youtubeEmbedFromUrl($('video').value.trim());if(embed)$('videoEmbed').value=embed;});
+
 function collect(){
  const date=$('date').value,title=$('title').value.trim();
  if(!date||!title){setStatus('날짜와 제목은 필수 입력 항목입니다.');return null}
- return {date,title,category:$('category').value.trim(),platform:$('platform').value.trim(),
- description:$('description').value.trim(),keywords:$('keywords').value.split(',').map(s=>s.trim()).filter(Boolean),
- url:$('url').value.trim(),image:selectedImageData?'':$('imageUrl').value.trim(),
- video:$('video').value.trim(),videoEmbed:$('videoEmbed').value.trim(),
- _archiveId:editing>=0?items[editing]._archiveId:'new-'+Date.now()+'-'+Math.random().toString(36).slice(2),
- _imageData:selectedImageData,_imageName:selectedImageName};
+ return {
+  date,title,
+  category:$('category').value.trim(),
+  platform:$('platform').value.trim(),
+  description:$('description').value.trim(),
+  keywords:$('keywords').value.split(',').map(s=>s.trim()).filter(Boolean),
+  url:$('url').value.trim(),
+  image:selectedImageData?'':$('imageUrl').value.trim(),
+  video:$('video').value.trim(),
+  videoEmbed:$('videoEmbed').value.trim(),
+  _archiveId:editing>=0?items[editing]._archiveId:'new-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+  _imageData:selectedImageData,
+  _imageName:selectedImageName,
+  _imageHash:selectedImageHash
+ };
 }
+
 function render(){
- $('count').textContent='('+items.length+'개)';
- if(!items.length){$('entries').innerHTML='<p class="note">등록된 콘텐츠가 없습니다.</p>';return}
+ $('count').textContent='('+items.length+'개 · 기존 게시 보관 '+publishedItems.length+'개)';
+ if(!items.length){$('entries').innerHTML='<p class="note">현재 편집 목록에 표시된 콘텐츠가 없습니다. (기존에 GitHub에 업로드된 '+publishedItems.length+'개 콘텐츠는 ZIP 다운로드 시 그대로 유지됩니다.)</p>';return}
  $('entries').innerHTML='';
  items.map((item,i)=>({item,i})).sort((a,b)=>b.item.date.localeCompare(a.item.date)).forEach(({item,i})=>{
   const row=document.createElement('div');row.className='entry';
@@ -152,45 +304,189 @@ function render(){
   main.append(title,meta);
   const actions=document.createElement('div');actions.className='entry-actions';
   const edit=document.createElement('button');edit.textContent='수정';edit.onclick=()=>editItem(i);
-  const del=document.createElement('button');del.textContent='삭제';del.className='danger';del.onclick=()=>{if(confirm('이 콘텐츠를 삭제할까요?')){items.splice(i,1);render()}};
+  const del=document.createElement('button');del.textContent='삭제';del.className='danger';
+  del.onclick=()=>{
+   if(confirm('현재 관리자 목록에서 이 콘텐츠를 삭제할까요?\n(기존에 GitHub에 업로드된 콘텐츠는 삭제되지 않고 유지됩니다)')){
+    items.splice(i,1);
+    render();
+    setStatus('현재 목록에서 제외했습니다. ZIP 다운로드 시 기존 GitHub 게시 콘텐츠는 그대로 유지됩니다.');
+   }
+  };
   actions.append(edit,del);row.append(img,main,actions);$('entries').append(row);
  });
 }
+
 function editItem(i){
  const x=items[i];editing=i;
  ['date','title','category','platform','description','url','video','videoEmbed'].forEach(k=>$(k).value=x[k]||'');
  $('keywords').value=(x.keywords||[]).join(', ');
- $('imageUrl').value=x.image||'';selectedImageData=x._imageData||'';selectedImageName=x._imageName||'';
+ $('imageUrl').value=x.image||'';
+ selectedImageData=x._imageData||'';
+ selectedImageName=x._imageName||'';
+ selectedImageHash=x._imageHash||'';
  $('imageFile').value='';
  if(selectedImageData){$('imagePreview').src=selectedImageData;$('imagePreview').style.display='block'}else{$('imagePreview').style.display='none'}
  $('formHeading').textContent='콘텐츠 수정';$('saveBtn').textContent='수정 내용 저장';$('cancelEditBtn').hidden=false;
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 $('saveBtn').onclick=()=>{
  const x=collect();if(!x)return;
- if(editing>=0)items[editing]=x;else items.push(x);
- resetForm();render();setStatus('목록에 반영했어요. ZIP 다운로드 후 GitHub에 업로드해야 메인 페이지에 게시됩니다.');
+ const newKey=getContentKey(x);
+ let overwritten=false;
+
+ if(editing>=0){
+  items[editing]=x;
+  // 수정 결과 다른 항목과 같은 내용이 된 경우 중복 제거
+  for(let idx=items.length-1;idx>=0;idx--){
+   if(idx!==editing&&getContentKey(items[idx])===newKey){
+    items.splice(idx,1);
+    overwritten=true;
+   }
+  }
+ }else{
+  // 현재 목록에 동일 콘텐츠가 있으면 덮어쓰기
+  const dupIdx=items.findIndex(it=>getContentKey(it)===newKey);
+  if(dupIdx>=0){
+   x._archiveId=items[dupIdx]._archiveId;
+   items[dupIdx]=x;
+   overwritten=true;
+  }else{
+   // 기존 게시 데이터(publishedItems)에 동일 콘텐츠가 있으면 해당 ID를 이어받아 덮어쓰기
+   const pubMatch=publishedItems.find(it=>getContentKey(it)===newKey);
+   if(pubMatch){
+    x._archiveId=pubMatch._archiveId;
+    overwritten=true;
+   }
+   items.push(x);
+  }
+ }
+
+ resetForm();
+ render();
+ setStatus(
+  overwritten
+   ?'같은 내용의 콘텐츠가 이미 있어 새 내용으로 덮어썼습니다. (중복 방지 완료)'
+   :'목록에 추가했습니다. ZIP 다운로드 후 GitHub에 업로드하면 기존 콘텐츠에 추가됩니다.'
+ );
 };
+
 $('resetBtn').onclick=resetForm;$('cancelEditBtn').onclick=resetForm;
-$('clearDraftBtn').onclick=()=>{if(confirm('현재 관리자 목록을 모두 비울까요? GitHub에 이미 게시된 파일은 변경되지 않습니다.')){items=[];resetForm();render();setStatus('현재 목록을 비웠습니다.')}};
-$('loadPublishedBtn').onclick=()=>{
- items=(Array.isArray(window.ARCHIVE_ITEMS)?window.ARCHIVE_ITEMS:[]).map((x,i)=>({...x,_archiveId:archiveId(x,i)}));
- publishedItems=items.map(x=>({...x}));
- resetForm();render();setStatus('GitHub에 게시된 데이터를 불러왔습니다. 이후 목록에서 삭제해도 기존 게시 콘텐츠는 ZIP에 유지됩니다.');
+
+$('clearDraftBtn').onclick=()=>{
+ if(confirm('현재 관리자 목록 화면을 비울까요?\n기존에 GitHub에 업로드된 콘텐츠는 유지됩니다.')){
+  items=[];resetForm();render();
+  setStatus('현재 편집 목록을 비웠습니다. 기존 게시 콘텐츠는 그대로 유지됩니다.');
+ }
 };
-function safeFileName(name){return (name||'image').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'image'}
-function dataUrlToBlob(dataUrl){const [meta,data]=dataUrl.split(',');const mime=(meta.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';const bin=atob(data);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
-$('exportBtn').onclick=async()=>{
- if(!items.length){setStatus('내보낼 콘텐츠가 없습니다.');return}
- if(typeof JSZip==='undefined'){setStatus('ZIP 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.');return}
- $('exportBtn').disabled=true;setStatus('기존 게시 콘텐츠를 유지하고 새 콘텐츠를 합쳐 ZIP을 만들고 있어요...');
+
+$('loadPublishedBtn').onclick=async()=>{
+ setStatus('GitHub에 게시된 최신 데이터를 불러오는 중...');
+ const res=await fetchPublishedFromServer();
+ const source=res.loaded?res.records:loadLocalBackup();
+ publishedItems=mergeRecords([],source);
+ items=mergeRecords(publishedItems,items);
+ saveLocalBackup(publishedItems);
+ resetForm();render();
+ setStatus(`게시된 데이터 ${publishedItems.length}개를 불러와 현재 목록과 합쳤습니다. (중복 자동 제거됨)`);
+};
+
+// 기존 ZIP 파일을 선택해 현재 데이터와 병합
+$('importZipBtn').onclick=()=>$('importZipInput').click();
+$('importZipInput').addEventListener('change',async()=>{
+ const file=$('importZipInput').files[0];
+ $('importZipInput').value='';
+ if(!file)return;
+ if(typeof JSZip==='undefined'){setStatus('ZIP 기능을 불러오지 못했습니다.');return}
  try{
-  const zip=new JSZip(), used=new Set(), grouped=new Map();
-  // Merge published records with the current editor list. Current edits override
-  // their published originals; deleted published records are retained.
-  const merged=new Map(publishedItems.map(x=>[x._archiveId,{...x}]));
-  items.forEach(x=>merged.set(x._archiveId,{...x}));
-  const exportItems=[...merged.values()];
+  setStatus('기존 ZIP 파일의 콘텐츠와 이미지를 읽어 합치는 중...');
+  const zip=await JSZip.loadAsync(file);
+  const importedRecords=[];
+  const imageMap=new Map();
+
+  for(const [path,entry] of Object.entries(zip.files)){
+   if(entry.dir)continue;
+   if(/^images\//i.test(path)){
+    const u8=await entry.async('uint8array');
+    const ext=(path.split('.').pop()||'jpg').toLowerCase();
+    const mime=ext==='png'?'image/png':ext==='webp'?'image/webp':ext==='gif'?'image/gif':'image/jpeg';
+    let bin='';for(let i=0;i<u8.length;i++)bin+=String.fromCharCode(u8[i]);
+    const dataUrl=`data:${mime};base64,${btoa(bin)}`;
+    const hash=await computeBytesHash(u8);
+    imageMap.set(path,{dataUrl,name:path.split('/').pop(),hash});
+   }
+  }
+
+  for(const [path,entry] of Object.entries(zip.files)){
+   if(entry.dir)continue;
+   if(/^data\/.+\.js$/i.test(path)&&!/manifest\.js$/i.test(path)){
+    const text=await entry.async('string');
+    const prev=window.ARCHIVE_ITEMS;
+    window.ARCHIVE_ITEMS=[];
+    try{new Function(text)();}catch{}
+    if(Array.isArray(window.ARCHIVE_ITEMS)){
+     window.ARCHIVE_ITEMS.forEach(rec=>{
+      const item={...rec};
+      if(item.image&&imageMap.has(item.image)){
+       const imgInfo=imageMap.get(item.image);
+       item._imageData=imgInfo.dataUrl;
+       item._imageName=imgInfo.name;
+       item._imageHash=imgInfo.hash;
+      }
+      importedRecords.push(item);
+     });
+    }
+    window.ARCHIVE_ITEMS=prev;
+   }
+  }
+
+  publishedItems=mergeRecords(publishedItems,importedRecords);
+  items=mergeRecords(items,importedRecords);
+  saveLocalBackup(publishedItems);
+  render();
+  setStatus(`ZIP에서 ${importedRecords.length}개 콘텐츠를 불러와 중복 없이 합쳤습니다.`);
+ }catch(e){
+  setStatus('ZIP 파일을 읽는 중 오류가 발생했습니다: '+e.message);
+ }
+});
+
+function safeFileName(name){
+ return (name||'image').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'image';
+}
+
+function dataUrlToBlob(dataUrl){
+ const [meta,data]=dataUrl.split(',');
+ const mime=(meta.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';
+ return new Blob([dataUrlToUint8(dataUrl)],{type:mime});
+}
+
+$('exportBtn').onclick=async()=>{
+ if(typeof JSZip==='undefined'){setStatus('ZIP 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.');return}
+ $('exportBtn').disabled=true;
+ setStatus('GitHub의 기존 게시 콘텐츠를 확인하고 새 콘텐츠와 중복 없이 합치는 중...');
+
+ try{
+  // 1. 내보내기 직전 서버의 최신 게시 데이터 재확인 (캐시 우회)
+  const live=await fetchPublishedFromServer();
+  if(live.loaded&&live.records.length){
+   publishedItems=mergeRecords(publishedItems,live.records);
+  }else if(!publishedItems.length){
+   publishedItems=mergeRecords([],loadLocalBackup());
+  }
+
+  // 2. 기존 게시 콘텐츠 + 현재 관리자 목록 병합 (동일 콘텐츠는 최신 항목으로 덮어쓰기)
+  const exportItems=mergeRecords(publishedItems,items);
+  if(!exportItems.length){
+   setStatus('내보낼 콘텐츠가 없습니다.');
+   return;
+  }
+
+  const zip=new JSZip();
+  const usedPaths=new Set();
+  const hashToPath=new Map(); // 동일 이미지 파일 중복 방지
+  const grouped=new Map();
+  const seenExactRecords=new Set();
+
   const sorted=exportItems.sort((a,b)=>a.date.localeCompare(b.date));
   for(let i=0;i<sorted.length;i++){
    const x=sorted[i];
@@ -198,32 +494,78 @@ $('exportBtn').onclick=async()=>{
    const [year,month,day]=x.date.split('-');
    const rel=`${year}/${month}/${day}.js`;
    const y={date:x.date,title:x.title};
-   ['category','platform','description','keywords','url','video','videoEmbed'].forEach(k=>{if(x[k]!==undefined&&x[k]!==''&&(!Array.isArray(x[k])||x[k].length))y[k]=x[k]});
+   ['category','platform','description','keywords','url','video','videoEmbed'].forEach(k=>{
+    if(x[k]!==undefined&&x[k]!==''&&(!Array.isArray(x[k])||x[k].length))y[k]=x[k];
+   });
+
    if(x._imageData){
     const folder=`images/${year}/${month}/${day}`;
-    let name=safeFileName(x._imageName||('archive-image-'+(i+1)+'.jpg'));
-    const dot=name.lastIndexOf('.'),stem=dot>0?name.slice(0,dot):name,ext=dot>0?name.slice(dot):'.jpg';
-    let final=name,n=2;while(used.has(folder+'/'+final.toLowerCase()))final=stem+'-'+(n++)+ext;
-    used.add(folder+'/'+final.toLowerCase());
-    zip.folder(folder).file(final,dataUrlToBlob(x._imageData));
-    y.image=folder+'/'+final;
-   }else if(x.image)y.image=x.image;
+    const imgHash=x._imageHash||await computeDataUrlHash(x._imageData);
+
+    // 같은 날짜 폴더에 동일한 이미지 파일이 이미 있으면 중복 저장하지 않고 기존 경로 사용
+    const hashKey=folder+'|'+imgHash;
+    if(imgHash&&hashToPath.has(hashKey)){
+     y.image=hashToPath.get(hashKey);
+    }else{
+     let name=safeFileName(x._imageName||('archive-image-'+(i+1)+'.jpg'));
+     const dot=name.lastIndexOf('.'),stem=dot>0?name.slice(0,dot):name,ext=dot>0?name.slice(dot):'.jpg';
+     let final=name,n=2;
+     while(usedPaths.has((folder+'/'+final).toLowerCase()))final=stem+'-'+(n++)+ext;
+     const fullPath=folder+'/'+final;
+     usedPaths.add(fullPath.toLowerCase());
+     if(imgHash)hashToPath.set(hashKey,fullPath);
+     zip.folder(folder).file(final,dataUrlToBlob(x._imageData));
+     y.image=fullPath;
+    }
+   }else if(x.image){
+    y.image=x.image;
+   }
+
+   // 최종 직렬화 기준 완전 동일 레코드 2차 중복 차단
+   const exactSig=JSON.stringify(y);
+   if(seenExactRecords.has(exactSig))continue;
+   seenExactRecords.add(exactSig);
+
    if(!grouped.has(rel))grouped.set(rel,[]);
    grouped.get(rel).push(y);
   }
+
   const files=[...grouped.keys()].sort();
   zip.file('data/manifest.js','// KUNYANGZ ARCHIVE data manifest\nwindow.ARCHIVE_FILES = '+JSON.stringify(files,null,2)+';\n');
   for(const [rel,records] of grouped){
    zip.file('data/'+rel,'// '+rel+'\nwindow.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat('+JSON.stringify(records,null,2)+');\n');
   }
-  zip.file('README.txt','KUNYANGZ ARCHIVE - MERGED DATE-BASED UPDATE\n\n1. Unzip this package.\n2. Upload the entire data folder to the repository root and allow GitHub to replace the existing data folder/files.\n3. Upload the images folder too, if included. Existing image files referenced by old records are retained; new uploads are added under images/YYYY/MM/DD/.\n4. This ZIP contains the previously published records plus the current editor records. The manifest lists every date, so older dates remain visible.\n5. Deleting an already-published item from the admin list does NOT delete it from the public archive. This is intentional to prevent accidental data loss.\n6. Commit changes in GitHub.\n\nLegacy archive-data.js is read when no date-based manifest exists. The first merged export creates the date-based manifest.\n');
+  zip.file('README.txt','KUNYANGZ ARCHIVE - MERGED DATE-BASED UPDATE\n\n1. 압축을 풉니다.\n2. data 폴더 전체와 images 폴더(있는 경우)를 GitHub 저장소 최상위에 업로드합니다.\n3. 기존에 업로드된 콘텐츠는 유지되고 새로 추가된 콘텐츠가 합쳐지며, 같은 내용/동일 이미지는 중복 없이 덮어써집니다.\n');
+
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a'),url=URL.createObjectURL(blob);
   a.href=url;a.download='KUNYANGZ-ARCHIVE-DATE-UPDATE.zip';a.click();URL.revokeObjectURL(url);
-  setStatus('기존 게시 콘텐츠와 새 콘텐츠를 모두 포함한 ZIP 다운로드가 시작됐어요. 압축을 풀고 data 폴더 전체와 images 폴더(있는 경우)를 GitHub 저장소 최상위에 업로드하세요. 관리자 목록에서 삭제한 기존 콘텐츠도 공개 아카이브에는 유지됩니다.');
- }catch(e){setStatus('ZIP 생성 중 오류가 발생했어요: '+e.message)}
- finally{$('exportBtn').disabled=false}
+
+  // 내보낸 최신 상태를 게시 기준 데이터 및 로컬 백업에도 반영
+  publishedItems=mergeRecords(publishedItems,items);
+  saveLocalBackup(publishedItems);
+  render();
+
+  setStatus(`기존 게시 콘텐츠를 유지하고 새 콘텐츠를 합쳐 총 ${seenExactRecords.size}개(중복 제거 완료)의 ZIP 다운로드를 시작했습니다.\n압축을 푼 뒤 data 폴더 전체와 images 폴더(있는 경우)를 GitHub 저장소 최상위에 업로드하세요.`);
+ }catch(e){
+  setStatus('ZIP 생성 중 오류가 발생했어요: '+e.message);
+ }finally{
+  $('exportBtn').disabled=false;
+ }
 };
-render();
+
+// 초기 로딩
+(async function init(){
+ const res=await fetchPublishedFromServer();
+ const backup=loadLocalBackup();
+ if(res.loaded){
+  publishedItems=mergeRecords([],res.records);
+ }else{
+  publishedItems=mergeRecords([],backup);
+ }
+ items=publishedItems.map(x=>({...x}));
+ saveLocalBackup(publishedItems);
+ render();
+})();
 </script>
 </body>
 </html>
