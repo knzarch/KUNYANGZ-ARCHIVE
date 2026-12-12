@@ -12,9 +12,9 @@
 .wrap{width:min(1100px,calc(100% - 48px));margin:auto}
 header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:rgba(255,250,251,.94)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:.09em;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
-.cat-g{position:relative;display:inline-block}
-.cat-ears{position:absolute;left:49%;bottom:0;transform:translateX(-50%);width:.78em;height:.78em;fill:currentColor;pointer-events:none;overflow:visible}
+.logo{font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:.09em;line-height:1;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
+.cat-g{position:relative;display:inline-block;letter-spacing:0;margin-right:.09em}
+.cat-ears{position:absolute;left:48.5%;bottom:.65em;transform:translateX(-50%);width:.74em;height:.37em;fill:currentColor;pointer-events:none;overflow:visible}
 .languages{display:flex;gap:clamp(9px,2vw,24px);align-items:center}
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
@@ -25,9 +25,9 @@ main{padding:36px 0 70px}
 .year-nav{border:0;background:transparent;color:#d78ba6;font:400 16px var(--sans);cursor:pointer;padding:2px 5px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .year-nav:hover{color:#b75f80}
 .month-row{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px)}
-.month-nav{border:0;background:transparent;color:#d78ba6;font:400 28px var(--sans);cursor:pointer;padding:4px 12px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-0.04em)}
-.month-nav:hover{color:#b75f80}
-.month{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:.04em;line-height:1;min-width:130px;text-align:center}
+.month-nav{border:0;background:transparent;color:#c97595;font:400 28px var(--sans);cursor:pointer;padding:4px 12px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-0.04em)}
+.month-nav:hover{color:#a85373}
+.month{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:.04em;line-height:1;color:#c26a8b;min-width:130px;text-align:center}
 .calendar-shell{border:1px solid #eadde3;background:var(--paper);padding:12px;box-shadow:0 5px 24px rgba(80,40,55,.025)}
 .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .weekday{text-align:center;padding:14px 4px 12px;font-size:12px;color:#9d8993;border-bottom:1px solid var(--line)}
@@ -251,7 +251,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 <body>
 <header>
  <div class="wrap head">
-  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 100 100" aria-hidden="true"><path d="M 11,38 Q 5,22 3,6 Q 19,10 35,15 L 24,28 Z"/><path d="M 65,15 Q 81,10 97,6 Q 95,22 89,37 L 76,27 Z"/></svg></span>Z</a>
+  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 100 50" aria-hidden="true"><path d="M 10,44 Q 5,22 9,6 Q 26,12 39,32 Q 24,35 10,44 Z"/><path d="M 61,32 Q 74,12 91,6 Q 95,22 90,44 Q 76,35 61,32 Z"/></svg></span>Z</a>
   <div class="languages" aria-label="Select language">
    <button class="lang active" data-lang="ko">KOR</button>
    <button class="lang" data-lang="en">ENG</button>
@@ -288,7 +288,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
   </a>
   <a class="social" href="https://xhslink.com/m/2s0KTnSrwJD" target="_blank" rel="noopener" aria-label="Rednote">
-   <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14M8 4v16M16 4v16"/></svg>
+   <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke-width:1.55"><path d="M4.6 6.8v9.8l-1.2-1.1M2.6 9.8 2 13.4M6.6 9.8l.7 3.6M10.4 6.8 8.9 10.1h2.2M11.1 9.4l-2.1 3.6h2.3M8.8 16.2l2.6-1.1M12.1 8.1h3M13.6 8.1v7.7M11.8 15.8h3.5M16.9 8.8h4.2v2.8M16.4 11.6h5.7l-.5 3.9-1.3-.9M19 6.7v10.5M20.6 7l.8.8"/></svg>
   </a>
  </div>
 
@@ -561,12 +561,10 @@ function getCommunityRandomEmoji(post){
 
 function resolveItemPrefixEmoji(item){
  if(!item) return '';
- // 게시판에서 게시된 것은 다른 키워드가 포함되어 있더라도 무조건 ❤️ or 🩷만 사용
  if(item.isCommunity){
   return getCommunityRandomEmoji(item);
  }
 
- // 1) keywords 배열에 등록된 순서대로 가장 처음 매칭되는 키워드의 이모티콘 반환
  if(Array.isArray(item.keywords)){
   for(const kw of item.keywords){
    const found = findFirstKeywordMatchInText(kw);
@@ -574,7 +572,6 @@ function resolveItemPrefixEmoji(item){
   }
  }
 
- // 2) keywords 배열에 없는 경우 제목/카테고리/설명에서 가장 처음 사용된 키워드 탐색
  const fallbackText = [item.title, item.category, item.description].filter(Boolean).join(' ');
  return findFirstKeywordMatchInText(fallbackText) || '';
 }
