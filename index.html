@@ -4,31 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffafb">
-<title>KUNYANGZ ARCHIVE</title>
+<title>KUNYANGZ</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 :root{--bg:#fffafb;--paper:#fff;--ink:#292329;--muted:#9b8e97;--pink:#ed9db8;--line:#f1e4e9;--soft:#fff0f5;--sans:'Manrope','Noto Sans KR',sans-serif;--mono:'DM Mono',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
 .wrap{width:min(1100px,calc(100% - 48px));margin:auto}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:rgba(255,250,251,.94)}
+header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:rgba(255,250,251,.94)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:clamp(16px,2.5vw,23px);font-weight:800;letter-spacing:.1em;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
-.logo .dot{color:var(--pink)}
+.logo{font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:.09em;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
 .cat-g{position:relative;display:inline-block}
-.cat-ears{position:absolute;left:48%;bottom:62%;transform:translateX(-50%);width:.8em;height:.35em;fill:currentColor;pointer-events:none;overflow:visible}
+.cat-ears{position:absolute;left:48%;bottom:46%;transform:translateX(-50%);width:.92em;height:.51em;fill:currentColor;pointer-events:none;overflow:visible}
 .languages{display:flex;gap:clamp(9px,2vw,24px);align-items:center}
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
 main{padding:36px 0 70px}
-.calendar-top{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);margin:14px 0 25px}
-.month-nav{border:0;background:transparent;color:#d78ba6;font:400 26px var(--sans);cursor:pointer;padding:8px 12px;line-height:1}
-.month-nav:hover{color:#b75f80}
-.month-title{text-align:center;min-width:170px}
-.year-row{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:4px}
-.year{font:11px var(--mono);letter-spacing:.18em;color:#d78ba6;margin:0;min-width:42px}
-.year-nav{border:0;background:transparent;color:#d78ba6;font:400 16px var(--sans);cursor:pointer;padding:2px 5px;line-height:1}
+.calendar-top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:14px 0 25px}
+.year-row{display:flex;align-items:center;justify-content:center;gap:9px}
+.year{font:11px var(--mono);letter-spacing:.18em;color:#d78ba6;margin:0;min-width:42px;text-align:center}
+.year-nav{border:0;background:transparent;color:#d78ba6;font:400 16px var(--sans);cursor:pointer;padding:2px 5px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .year-nav:hover{color:#b75f80}
-.month{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:.04em}
+.month-row{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px)}
+.month-nav{border:0;background:transparent;color:#d78ba6;font:400 28px var(--sans);cursor:pointer;padding:4px 12px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-0.04em)}
+.month-nav:hover{color:#b75f80}
+.month{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:.04em;line-height:1;min-width:130px;text-align:center}
 .calendar-shell{border:1px solid #eadde3;background:var(--paper);padding:12px;box-shadow:0 5px 24px rgba(80,40,55,.025)}
 .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .weekday{text-align:center;padding:14px 4px 12px;font-size:12px;color:#9d8993;border-bottom:1px solid var(--line)}
@@ -134,11 +133,11 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
  .detail-body{padding:14px}
  .detail-embed-vertical{height:540px}
  .detail-embed-tiktok{height:580px}
- .wrap{width:calc(100% - 28px)}header{height:66px}.languages{gap:9px}.lang{font-size:10px}
+ .wrap{width:calc(100% - 28px)}header{height:70px}.languages{gap:9px}.lang{font-size:10px}
  main{padding:25px 0 50px}.calendar-shell{padding:5px}.weekday{font-size:10px;padding:11px 1px}
  .day{min-height:clamp(75px,18vw,105px);padding:6px 3px}.date-num{width:21px;height:21px;font-size:10px}
  .event-list{gap:3px;margin-top:4px}.event{font-size:8px;padding:3px 3px;line-height:1.3}
- .calendar-top{margin:10px 0 18px}.month-nav{font-size:23px;padding:5px}
+ .calendar-top{margin:10px 0 18px}.month-nav{font-size:24px;padding:4px 6px}
  .search-result{grid-template-columns:85px 1fr;gap:8px;padding:13px 5px}
  .search-row{gap:5px}#clearSearch{padding:0 10px}
  .board-input-row{grid-template-columns:1fr}
@@ -148,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 <body>
 <header>
  <div class="wrap head">
-  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 32 14" aria-hidden="true"><polygon points="3,14 4.1,4.6 11.2,10.8"/><polygon points="20.8,10.8 27.9,4.6 29,14"/></svg></span>Z ARCHIVE<span class="dot">.</span></a>
+  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 39 22" aria-hidden="true"><polygon points="6.8,16.5 4.2,4.2 14.2,11.2"/><polygon points="24.8,11.2 34.8,4.2 32.2,16.5"/></svg></span>Z</a>
   <div class="languages" aria-label="Select language">
    <button class="lang active" data-lang="ko">KOR</button>
    <button class="lang" data-lang="en">ENG</button>
@@ -159,9 +158,16 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 </header>
 <main class="wrap">
  <div class="calendar-top">
-  <button class="month-nav" id="prev" aria-label="Previous month">‹</button>
-  <div class="month-title"><div class="year-row"><button class="year-nav" id="prevYear" type="button" aria-label="Previous year">‹</button><div class="year" id="year"></div><button class="year-nav" id="nextYear" type="button" aria-label="Next year">›</button></div><div class="month" id="month"></div></div>
-  <button class="month-nav" id="next" aria-label="Next month">›</button>
+  <div class="year-row">
+   <button class="year-nav" id="prevYear" type="button" aria-label="Previous year">‹</button>
+   <div class="year" id="year"></div>
+   <button class="year-nav" id="nextYear" type="button" aria-label="Next year">›</button>
+  </div>
+  <div class="month-row">
+   <button class="month-nav" id="prev" type="button" aria-label="Previous month">‹</button>
+   <div class="month" id="month"></div>
+   <button class="month-nav" id="next" type="button" aria-label="Next month">›</button>
+  </div>
  </div>
  <section class="calendar-shell" aria-label="Monthly archive calendar">
   <div class="weekdays" id="weekdays"></div>
@@ -341,7 +347,7 @@ const i18n = {
   defaultPostTitle: 'Shared Link'
  },
  zh: {
-  months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+  months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12월'],
   days: ['日','一','二','三','四','五','六'],
   search: '关键词搜索',
   sub: '搜索关键词即可按最新日期查看相关内容。',
