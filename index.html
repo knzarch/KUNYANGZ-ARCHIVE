@@ -41,14 +41,13 @@ main{padding:36px 0 70px}
 .event-list{display:flex;flex-direction:column;gap:4px;margin-top:7px}
 .event{font-size:10px;line-height:1.45;padding:4px 6px;border-radius:3px;background:#fff0f5;color:#a85e79;overflow-wrap:anywhere;white-space:pre-wrap}
 .event:nth-child(2){background:#f8f1f6;color:#887187}.event:nth-child(3){background:#f2f3f8;color:#72758e}
-/* Community board posts: distinct rose-pink tone separate from admin pastel pink */
 .event.community,.event.community:nth-child(2),.event.community:nth-child(3){background:#ffdce8;color:#b53864;border-left:2.5px solid #e86f9a;font-weight:600}
 .socials{display:flex;gap:11px;align-items:center;margin-top:20px}
 .social{width:37px;height:37px;border:1px solid #eadde3;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:#897985;transition:.2s}
 .social:hover{background:var(--soft);border-color:#e8b4c7;color:#c66f90}
 .social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* Bottom 2-column area: Left = Keyword Search, Right = Kunyangz Board */
+/* Bottom 2-column area */
 .bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin:42px 0 0;padding-top:28px;border-top:1px solid var(--line);align-items:start}
 .section-heading{font-size:18px;font-weight:700;margin:0 0 7px}
 .section-subtitle{font-size:10px;color:var(--muted);margin:0 0 16px;line-height:1.6}
@@ -64,7 +63,7 @@ main{padding:36px 0 70px}
 .result-meta{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6}
 .search-empty{padding:22px 8px;color:var(--muted);font-size:11px;text-align:center}
 
-/* Kunyangz Community Board (Bottom Right) */
+/* Kunyangz Community Board */
 .board-card{background:#fff;border:1px solid #eadde3;padding:18px;box-shadow:0 5px 24px rgba(80,40,55,.02)}
 .board-form-title{font-size:13px;font-weight:700;color:#a85e79;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
 .board-author-badge{font:600 10px var(--mono);background:#ffe4ee;color:#b53864;padding:3px 9px;border-radius:999px;border:1px solid #f7c3d6}
@@ -83,25 +82,53 @@ main{padding:36px 0 70px}
 .board-msg.error{display:block;background:#fff1f3;border:1px solid #f4c2cc;color:#c24763}
 .board-msg.success{display:block;background:#f4fbf7;border:1px solid #c9ebd7;color:#2f7d54}
 
-/* Admin-only Board History & Edit Controls */
-.board-list-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+/* Admin-only Board History, Bulk Delete & IP Ban Controls */
+.board-list-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .board-list-wrap[hidden]{display:none}
-.board-history-head{display:flex;align-items:center;justify-content:space-between;font:600 11px var(--mono);color:#a85e79;margin-bottom:8px}
+.board-history-head{display:flex;align-items:center;justify-content:space-between;font:600 11px var(--mono);color:#a85e79;margin-bottom:10px}
 .board-history-count{font:10px var(--mono);color:#9b8e97;background:#fff8fa;border:1px solid var(--line);padding:2px 7px;border-radius:999px}
+
+.admin-user-ban-bar{display:flex;gap:6px;align-items:center;background:#fff8fb;border:1px solid #f2dce4;padding:8px;border-radius:4px;margin-bottom:8px}
+.admin-user-select{flex:1;min-width:0;height:30px;border:1px solid #eadde3;background:#fff;padding:0 8px;font:11px var(--sans);color:var(--ink);outline:none}
+.admin-ban-btn{height:30px;border:1px solid #e0a6b8;background:#fff0f4;color:#b83758;font:600 10px var(--sans);padding:0 10px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.admin-ban-btn:hover{background:#ffe0e9}
+.admin-ban-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.blocked-users-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff5f7;border:1px dashed #f0c4d0;padding:7px 9px;border-radius:4px;margin-bottom:8px;font-size:10px}
+.blocked-users-box[hidden]{display:none}
+.blocked-box-label{font-weight:700;color:#b83758;margin-right:2px}
+.blocked-chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #f0c4d0;color:#a63653;padding:2px 7px;border-radius:999px;font:10px var(--mono)}
+.blocked-unban-btn{border:0;background:#ffe4ec;color:#b83758;font:600 9px var(--sans);padding:1px 5px;border-radius:3px;cursor:pointer}
+.blocked-unban-btn:hover{background:#ffc9d8}
+
+.board-bulk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;background:#fffafb;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.board-bulk-left{display:flex;align-items:center;gap:7px;font-size:11px;color:#7a6a73;cursor:pointer;user-select:none}
+.board-check{width:14px;height:14px;accent-color:#e86f9a;cursor:pointer;margin:0;flex-shrink:0}
+.board-bulk-count{font:10px var(--mono);color:#c77d98}
+.board-bulk-del{border:1px solid #f2c4ce;background:#fff3f5;color:#c64b66;font:600 10px var(--sans);padding:4px 10px;border-radius:3px;cursor:pointer}
+.board-bulk-del:hover:not(:disabled){background:#ffe3e8}
+.board-bulk-del:disabled{opacity:.42;cursor:not-allowed}
+
 .board-list{max-height:340px;overflow-y:auto;display:flex;flex-direction:column}
-.board-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+.board-item{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
 .board-item:hover{background:#fff7fa}
+.board-item.selected{background:#fff1f6}
 .board-item.editing{background:#fff9fb;cursor:default}
+.board-item-checkwrap{padding-top:2px;display:flex;align-items:center}
 .board-item-main{min-width:0;flex:1}
-.board-item-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.board-item-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
 .board-nick{font:600 10px var(--mono);color:#b53864;background:#ffe4ee;border:1px solid #f7c3d6;padding:2px 7px;border-radius:3px}
+.board-nick.is-blocked{background:#fbe3e8;color:#9e2a47;border-color:#e9a5b6;text-decoration:line-through}
+.board-blocked-tag{font:600 9px var(--mono);color:#b83758;background:#ffe6ec;padding:1px 5px;border-radius:3px}
 .board-date{font:10px var(--mono);color:#c77d98}
 .board-item-title{font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board-item-url{font:10px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-.board-item-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.board-edit-btn{border:1px solid #e7c6d4;background:#fff8fb;color:#a85e79;font:500 10px var(--sans);padding:4px 8px;border-radius:3px;cursor:pointer}
+.board-item-actions{display:flex;align-items:center;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.board-edit-btn{border:1px solid #e7c6d4;background:#fff8fb;color:#a85e79;font:500 10px var(--sans);padding:4px 7px;border-radius:3px;cursor:pointer}
 .board-edit-btn:hover{background:#ffedf4}
-.board-del-btn{border:1px solid #f2c4ce;background:#fff3f5;color:#c64b66;font:500 10px var(--sans);padding:4px 8px;border-radius:3px;cursor:pointer}
+.board-block-btn{border:1px solid #e8b3c3;background:#fff5f8;color:#b83758;font:500 10px var(--sans);padding:4px 7px;border-radius:3px;cursor:pointer}
+.board-block-btn:hover{background:#ffe3ec}
+.board-del-btn{border:1px solid #f2c4ce;background:#fff3f5;color:#c64b66;font:500 10px var(--sans);padding:4px 7px;border-radius:3px;cursor:pointer}
 .board-del-btn:hover{background:#ffe3e8}
 .edit-panel{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .edit-panel-row{display:grid;grid-template-columns:138px 1fr;gap:7px}
@@ -124,7 +151,7 @@ body.detail-open > *:not(.detail-backdrop){display:none!important;visibility:hid
 .detail-item.community-card{border-left:3.5px solid #e86f9a;background:#fff9fb}
 .detail-item.community-card .detail-meta{color:#c44572}
 .detail-item h3{font-size:18px;margin:0 0 8px}
-.detail-meta{font:10px var(--mono);color:#c77d98;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.detail-meta{font:10px var(--mono);color:#c77d98;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .detail-description{font-size:12px;line-height:1.9;color:#786c74;white-space:pre-wrap;margin:0 0 15px}
 .detail-image{display:block;width:100%;max-height:72vh;object-fit:contain;background:#fff7fa;margin:12px 0}
 .detail-video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#171217;margin:12px 0}
@@ -135,6 +162,17 @@ body.detail-open > *:not(.detail-backdrop){display:none!important;visibility:hid
 .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
 .detail-link{display:inline-block;padding:9px 13px;background:var(--soft);border:1px solid #efdce4;color:#a85e79;font-size:10px;text-decoration:none}
 .detail-empty{color:var(--muted);font-size:12px;text-align:center;padding:30px}
+
+/* Full-screen IP Blocked Overlay */
+.blocked-screen{position:fixed;inset:0;background:#fffafb;z-index:2147483647;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+body.ip-blocked > *:not(.blocked-screen){display:none!important}
+body.ip-blocked .blocked-screen{display:flex}
+.blocked-card{max-width:420px;width:100%;background:#fff;border:1px solid #f0cfd9;padding:34px 26px;box-shadow:0 8px 30px rgba(180,60,95,.05)}
+.blocked-icon{font:700 22px var(--mono);color:#d85c84;margin-bottom:10px}
+.blocked-title{font-size:18px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.blocked-desc{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.blocked-admin-btn{position:fixed;bottom:14px;right:14px;border:1px solid var(--line);background:#fff;color:#cbbac2;font:9px var(--mono);padding:3px 7px;border-radius:3px;cursor:pointer;opacity:.55}
+.blocked-admin-btn:hover{opacity:1;color:#b96685}
 
 footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9px var(--mono);letter-spacing:.12em;text-align:center}
 .footer-inner{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -240,12 +278,32 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
      <div class="board-msg" id="boardMsg" role="status"></div>
     </form>
 
-    <!-- Admin-only Upload History -->
+    <!-- Admin-only Upload History & Moderation -->
     <div class="board-list-wrap" id="boardListWrap" hidden>
      <div class="board-history-head">
       <span id="boardHistoryTitle">업로드 히스토리</span>
       <span class="board-history-count" id="boardHistoryCount">0</span>
      </div>
+
+     <!-- User IP Ban Bar -->
+     <div class="admin-user-ban-bar">
+      <select class="admin-user-select" id="adminUserSelect" aria-label="차단할 사용자 선택"></select>
+      <button class="admin-ban-btn" id="adminBanUserBtn" type="button">IP 차단</button>
+     </div>
+
+     <!-- Currently Blocked Users List -->
+     <div class="blocked-users-box" id="blockedUsersBox" hidden></div>
+
+     <!-- Bulk Select & Delete Bar -->
+     <div class="board-bulk-bar" id="boardBulkBar">
+      <label class="board-bulk-left">
+       <input type="checkbox" class="board-check" id="selectAllPosts">
+       <span id="selectAllLabel">전체 선택</span>
+       <span class="board-bulk-count" id="selectedCountLabel"></span>
+      </label>
+      <button type="button" class="board-bulk-del" id="bulkDeleteBtn" disabled>선택 삭제</button>
+     </div>
+
      <div class="board-list" id="boardList"></div>
     </div>
    </div>
@@ -258,6 +316,16 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
   <div class="detail-header"><div class="detail-date" id="detailDate"></div><button class="detail-close" id="detailClose" aria-label="Close">×</button></div>
   <div class="detail-body" id="detailBody"></div>
  </section>
+</div>
+
+<!-- IP Blocked Full-Screen Overlay -->
+<div class="blocked-screen" id="blockedScreen" role="alertdialog" aria-modal="true">
+ <div class="blocked-card">
+  <div class="blocked-icon">ACCESS DENIED</div>
+  <h2 class="blocked-title" id="blockedScreenTitle">접근이 제한되었습니다</h2>
+  <p class="blocked-desc" id="blockedScreenDesc">관리자에 의해 차단된 IP 주소이므로 이 사이트를 이용할 수 없습니다.</p>
+ </div>
+ <button class="blocked-admin-btn" id="blockedAdminBtn" type="button">ADMIN</button>
 </div>
 
 <footer>
@@ -285,16 +353,19 @@ const ADMIN_PASSWORD = "rksk2818";
 const ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
 const STORAGE_POSTS_KEY = "kunyangz_community_posts_v1";
 const STORAGE_IPMAP_KEY = "kunyangz_ip_registry_v1";
+const STORAGE_BLOCKED_KEY = "kunyangz_blocked_ips_v1";
 const STORAGE_DEVICE_KEY = "kunyangz_device_fallback_v1";
 const SESSION_ADMIN_KEY = "kunyangz_admin_authed_v1";
 
 let COMMUNITY_POSTS = [];
 let IP_REGISTRY = {};
+let BLOCKED_IPS = {};
 let currentIpHash = "";
 let isAdmin = sessionStorage.getItem(SESSION_ADMIN_KEY) === "1";
 let activeDetailKey = null;
 let editingBoardId = null;
 let editingDetailId = null;
+const selectedPostIds = new Set();
 
 const i18n = {
  ko: {
@@ -328,6 +399,20 @@ const i18n = {
   cancelBtn: '취소',
   deleteBtn: '삭제',
   deleteConfirm: '이 게시글을 삭제하시겠습니까?',
+  selectAll: '전체 선택',
+  selectedCount: n => n > 0 ? `(${n}개 선택됨)` : '',
+  bulkDeleteBtn: '선택 삭제',
+  bulkDeleteConfirm: n => `선택한 ${n}개의 게시글을 삭제하시겠습니까?`,
+  userSelectPlaceholder: '차단할 사용자 선택...',
+  blockBtn: 'IP 차단',
+  blockedBadge: '차단됨',
+  unblockBtn: '해제',
+  blockedListTitle: '차단된 사용자:',
+  blockConfirm: name => `${name}의 IP를 차단하시겠습니까?\n차단된 사용자는 사이트에 접근할 수 없습니다.`,
+  unblockConfirm: name => `${name}의 IP 차단을 해제하시겠습니까?`,
+  errNoUserIp: '해당 사용자의 IP 식별 정보가 없어 차단할 수 없습니다.',
+  blockedScreenTitle: '접근이 제한되었습니다',
+  blockedScreenDesc: '관리자에 의해 차단된 IP 주소이므로 이 사이트를 이용할 수 없습니다.',
   adminPrompt: '관리자 비밀번호를 입력하세요:',
   adminWrong: '비밀번호가 일치하지 않습니다.',
   adminOffConfirm: '관리자 모드를 해제할까요?',
@@ -365,6 +450,20 @@ const i18n = {
   cancelBtn: 'Cancel',
   deleteBtn: 'Delete',
   deleteConfirm: 'Delete this post?',
+  selectAll: 'Select All',
+  selectedCount: n => n > 0 ? `(${n} selected)` : '',
+  bulkDeleteBtn: 'Delete Selected',
+  bulkDeleteConfirm: n => `Delete ${n} selected post(s)?`,
+  userSelectPlaceholder: 'Select user to block...',
+  blockBtn: 'Block IP',
+  blockedBadge: 'Blocked',
+  unblockBtn: 'Unblock',
+  blockedListTitle: 'Blocked Users:',
+  blockConfirm: name => `Block IP for ${name}?\nBlocked users will no longer be able to access this site.`,
+  unblockConfirm: name => `Unblock IP for ${name}?`,
+  errNoUserIp: 'Cannot block this user because no IP identifier was recorded.',
+  blockedScreenTitle: 'Access Denied',
+  blockedScreenDesc: 'Your IP address has been blocked by the administrator. You cannot access this site.',
   adminPrompt: 'Enter admin password:',
   adminWrong: 'Incorrect password.',
   adminOffConfirm: 'Exit admin mode?',
@@ -402,6 +501,20 @@ const i18n = {
   cancelBtn: '取消',
   deleteBtn: '删除',
   deleteConfirm: '确定要删除这条帖子吗？',
+  selectAll: '全选',
+  selectedCount: n => n > 0 ? `(已选 ${n} 项)` : '',
+  bulkDeleteBtn: '批量删除',
+  bulkDeleteConfirm: n => `确定要删除选中的 ${n} 条帖子吗？`,
+  userSelectPlaceholder: '选择要封禁的用户...',
+  blockBtn: '封禁IP',
+  blockedBadge: '已封禁',
+  unblockBtn: '解封',
+  blockedListTitle: '已封禁用户：',
+  blockConfirm: name => `确定要封禁 ${name} 的IP吗？\n被封禁的用户将无法访问此网站。`,
+  unblockConfirm: name => `确定要解除 ${name} 的IP封禁吗？`,
+  errNoUserIp: '未记录该用户的IP标识，无法执行封禁。',
+  blockedScreenTitle: '访问受限',
+  blockedScreenDesc: '您的IP地址已被管理员封禁，无法访问此网站。',
   adminPrompt: '请输入管理员密码：',
   adminWrong: '密码不正确。',
   adminOffConfirm: '要退出管理员模式吗？',
@@ -439,6 +552,20 @@ const i18n = {
   cancelBtn: 'キャンセル',
   deleteBtn: '削除',
   deleteConfirm: 'この投稿を削除しますか？',
+  selectAll: 'すべて選択',
+  selectedCount: n => n > 0 ? `(${n}件選択中)` : '',
+  bulkDeleteBtn: '選択削除',
+  bulkDeleteConfirm: n => `選択した${n}件の投稿を削除しますか？`,
+  userSelectPlaceholder: 'ブロックするユーザーを選択...',
+  blockBtn: 'IPブロック',
+  blockedBadge: 'ブロック済',
+  unblockBtn: '解除',
+  blockedListTitle: 'ブロック済みユーザー:',
+  blockConfirm: name => `${name}のIPをブロックしますか？\nブロックされたユーザーはこのサイトにアクセスできなくなります。`,
+  unblockConfirm: name => `${name}のIPブロックを解除しますか？`,
+  errNoUserIp: 'このユーザーのIP識別情報がないためブロックできません。',
+  blockedScreenTitle: 'アクセスが制限されています',
+  blockedScreenDesc: '管理者によりブロックされたIPアドレスのため、このサイトをご利用いただけません。',
   adminPrompt: '管理者パスワードを入力してください：',
   adminWrong: 'パスワードが正しくありません。',
   adminOffConfirm: '管理者モードを解除しますか？',
@@ -462,10 +589,40 @@ function extractAuthorNumber(post){
  return m ? Number(m[1]) : null;
 }
 
-function formatAuthorLabel(post, lang = language){
+function formatAuthorByNum(num, fallback = '', lang = language){
  const prefix = (i18n[lang] && i18n[lang].authorPrefix) || '쿠냥러';
+ return num !== null && num !== undefined && !Number.isNaN(Number(num)) ? `${prefix}${num}` : (fallback || prefix);
+}
+
+function formatAuthorLabel(post, lang = language){
  const num = extractAuthorNumber(post);
- return num !== null ? `${prefix}${num}` : (post && post.author ? post.author : prefix);
+ return formatAuthorByNum(num, post && post.author ? post.author : '', lang);
+}
+
+function resolveIpHashForPost(post){
+ if(post && post.ipHash) return post.ipHash;
+ const num = extractAuthorNumber(post);
+ if(num !== null){
+  const found = Object.entries(IP_REGISTRY).find(([, val]) => Number(val) === num);
+  if(found) return found[0];
+ }
+ return '';
+}
+
+function isIpBlocked(ipHash){
+ return Boolean(ipHash && BLOCKED_IPS && BLOCKED_IPS[ipHash]);
+}
+
+function applyIpBlockState(){
+ const t = i18n[language];
+ $('blockedScreenTitle').textContent = t.blockedScreenTitle;
+ $('blockedScreenDesc').textContent = t.blockedScreenDesc;
+
+ const shouldLock = !isAdmin && isIpBlocked(currentIpHash);
+ document.body.classList.toggle('ip-blocked', shouldLock);
+ if(shouldLock && activeDetailKey){
+  closeDateDetail();
+ }
 }
 
 function safeUrl(value){
@@ -566,10 +723,9 @@ function getPreviewAuthorNumber(){
 }
 
 function updateAuthorBadge(){
- const prefix = (i18n[language] && i18n[language].authorPrefix) || '쿠냥러';
  const num = getPreviewAuthorNumber();
  const badge = $('myAuthorBadge');
- if(badge) badge.textContent = `${prefix}${num}`;
+ if(badge) badge.textContent = formatAuthorByNum(num);
 }
 
 function cleanDbBase(){
@@ -580,18 +736,22 @@ async function loadCommunityData(){
  const db = cleanDbBase();
  if(db){
   try{
-   const [postsRes, ipRes] = await Promise.all([
+   const [postsRes, ipRes, blockedRes] = await Promise.all([
     fetch(`${db}/posts.json`),
-    fetch(`${db}/ipRegistry.json`)
+    fetch(`${db}/ipRegistry.json`),
+    fetch(`${db}/blockedIps.json`)
    ]);
    const postsObj = postsRes.ok ? await postsRes.json() : null;
    const ipObj = ipRes.ok ? await ipRes.json() : null;
+   const blockedObj = blockedRes.ok ? await blockedRes.json() : null;
    COMMUNITY_POSTS = postsObj
     ? Object.entries(postsObj).map(([id, val]) => ({id, ...val})).filter(p => p && p.date && p.url)
     : [];
    IP_REGISTRY = (ipObj && typeof ipObj === 'object') ? ipObj : {};
+   BLOCKED_IPS = (blockedObj && typeof blockedObj === 'object') ? blockedObj : {};
    COMMUNITY_POSTS.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
    updateAuthorBadge();
+   applyIpBlockState();
    return;
   }catch(e){}
  }
@@ -601,12 +761,16 @@ async function loadCommunityData(){
   COMMUNITY_POSTS = Array.isArray(rawPosts) ? rawPosts : [];
   const rawIp = JSON.parse(localStorage.getItem(STORAGE_IPMAP_KEY) || '{}');
   IP_REGISTRY = (rawIp && typeof rawIp === 'object') ? rawIp : {};
+  const rawBlocked = JSON.parse(localStorage.getItem(STORAGE_BLOCKED_KEY) || '{}');
+  BLOCKED_IPS = (rawBlocked && typeof rawBlocked === 'object') ? rawBlocked : {};
  }catch(e){
   COMMUNITY_POSTS = [];
   IP_REGISTRY = {};
+  BLOCKED_IPS = {};
  }
  COMMUNITY_POSTS.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
  updateAuthorBadge();
+ applyIpBlockState();
 }
 
 async function assignAuthorNumberForCurrentIp(){
@@ -681,19 +845,81 @@ async function updateCommunityPost(postId, updates){
  }
 }
 
-async function deleteCommunityPost(postId){
+async function deleteCommunityPosts(postIds){
+ const ids = Array.from(new Set(postIds.filter(Boolean)));
+ if(!ids.length) return;
  const db = cleanDbBase();
  if(db){
-  const res = await fetch(`${db}/posts/${encodeURIComponent(postId)}.json`, {method: 'DELETE'});
-  if(!res.ok) throw new Error('DB delete failed');
+  const patchPayload = {};
+  ids.forEach(id => { patchPayload[id] = null; });
+  const res = await fetch(`${db}/posts.json`, {
+   method: 'PATCH',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify(patchPayload)
+  });
+  if(!res.ok) throw new Error('DB bulk delete failed');
  }
- COMMUNITY_POSTS = COMMUNITY_POSTS.filter(p => p.id !== postId);
- if(editingBoardId === postId) editingBoardId = null;
- if(editingDetailId === postId) editingDetailId = null;
+ const idSet = new Set(ids);
+ COMMUNITY_POSTS = COMMUNITY_POSTS.filter(p => !idSet.has(p.id));
+ ids.forEach(id => {
+  selectedPostIds.delete(id);
+  if(editingBoardId === id) editingBoardId = null;
+  if(editingDetailId === id) editingDetailId = null;
+ });
  if(!db) localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(COMMUNITY_POSTS));
  renderBoardList();
  renderCalendar();
  renderSearch();
+ if(activeDetailKey) openDateDetail(activeDetailKey);
+}
+
+async function blockUserIp(ipHash, authorNum){
+ const t = i18n[language];
+ if(!ipHash){
+  alert(t.errNoUserIp);
+  return;
+ }
+ const displayName = formatAuthorByNum(authorNum);
+ if(!confirm(t.blockConfirm(displayName))) return;
+
+ const entry = {
+  authorNum: authorNum !== null && authorNum !== undefined ? Number(authorNum) : null,
+  blockedAt: Date.now()
+ };
+ const db = cleanDbBase();
+ if(db){
+  const res = await fetch(`${db}/blockedIps/${encodeURIComponent(ipHash)}.json`, {
+   method: 'PUT',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify(entry)
+  });
+  if(!res.ok) throw new Error('DB block failed');
+ }
+ BLOCKED_IPS[ipHash] = entry;
+ if(!db) localStorage.setItem(STORAGE_BLOCKED_KEY, JSON.stringify(BLOCKED_IPS));
+
+ renderBoardList();
+ if(activeDetailKey) openDateDetail(activeDetailKey);
+}
+
+async function unblockUserIp(ipHash){
+ const t = i18n[language];
+ const info = BLOCKED_IPS[ipHash] || {};
+ const displayName = formatAuthorByNum(info.authorNum);
+ if(!confirm(t.unblockConfirm(displayName))) return;
+
+ const db = cleanDbBase();
+ if(db){
+  const res = await fetch(`${db}/blockedIps/${encodeURIComponent(ipHash)}.json`, {
+   method: 'DELETE'
+  });
+  if(!res.ok) throw new Error('DB unblock failed');
+ }
+ delete BLOCKED_IPS[ipHash];
+ if(!db) localStorage.setItem(STORAGE_BLOCKED_KEY, JSON.stringify(BLOCKED_IPS));
+
+ applyIpBlockState();
+ renderBoardList();
  if(activeDetailKey) openDateDetail(activeDetailKey);
 }
 
@@ -951,7 +1177,6 @@ function openDateDetail(key){
    if(metaText) metaSpan.textContent = metaText;
    else if(!item.isCommunity || !isAdmin) metaEl.remove();
 
-   // 관리자 모드일 때 커뮤니티 게시글 수정/삭제 버튼 표시
    if(item.isCommunity && isAdmin && item.id){
     const adminBtns = document.createElement('div');
     adminBtns.className = 'board-item-actions';
@@ -965,15 +1190,27 @@ function openDateDetail(key){
      openDateDetail(key);
     });
 
+    const postIp = resolveIpHashForPost(item);
+    const alreadyBlocked = isIpBlocked(postIp);
+    const blockBtn = document.createElement('button');
+    blockBtn.type = 'button';
+    blockBtn.className = 'board-block-btn';
+    blockBtn.textContent = alreadyBlocked ? t.blockedBadge : t.blockBtn;
+    blockBtn.disabled = !postIp || alreadyBlocked;
+    blockBtn.addEventListener('click', () => {
+     blockUserIp(postIp, extractAuthorNumber(item));
+    });
+
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'board-del-btn';
     delBtn.textContent = t.deleteBtn;
     delBtn.addEventListener('click', () => {
-     if(confirm(t.deleteConfirm)) deleteCommunityPost(item.id);
+     if(confirm(t.deleteConfirm)) deleteCommunityPosts([item.id]);
     });
 
     adminBtns.appendChild(editBtn);
+    adminBtns.appendChild(blockBtn);
     adminBtns.appendChild(delBtn);
     metaEl.appendChild(adminBtns);
    }
@@ -984,7 +1221,6 @@ function openDateDetail(key){
    const descEl = card.querySelector('.detail-description');
    if(item.description) descEl.textContent = item.description; else descEl.remove();
 
-   // 상세 모달 내 인라인 수정 폼
    if(item.isCommunity && isAdmin && item.id && editingDetailId === item.id){
     const editForm = buildEditFormElement(
      item,
@@ -1143,7 +1379,101 @@ function renderSearch(forcedQuery){
  });
 }
 
-/* 관리자 전용 업로드 히스토리 렌더링 (수정 + 삭제 지원) */
+/* 관리자 전용: 사용자 선택 드롭다운 & 차단된 사용자 목록 렌더링 */
+function renderAdminUserControls(){
+ const t = i18n[language];
+ const selectEl = $('adminUserSelect');
+ const banBtn = $('adminBanUserBtn');
+ const blockedBox = $('blockedUsersBox');
+
+ // IP_REGISTRY 및 COMMUNITY_POSTS에서 고유 사용자 수집
+ const userMap = new Map();
+ Object.entries(IP_REGISTRY).forEach(([ipHash, num]) => {
+  userMap.set(ipHash, {ipHash, authorNum: Number(num)});
+ });
+ COMMUNITY_POSTS.forEach(post => {
+  const ipHash = resolveIpHashForPost(post);
+  if(ipHash && !userMap.has(ipHash)){
+   userMap.set(ipHash, {ipHash, authorNum: extractAuthorNumber(post)});
+  }
+ });
+
+ const users = Array.from(userMap.values()).sort((a,b) => (a.authorNum || 999999) - (b.authorNum || 999999));
+
+ selectEl.innerHTML = '';
+ const defaultOpt = document.createElement('option');
+ defaultOpt.value = '';
+ defaultOpt.textContent = t.userSelectPlaceholder;
+ selectEl.appendChild(defaultOpt);
+
+ users.forEach(u => {
+  const opt = document.createElement('option');
+  opt.value = u.ipHash;
+  const label = formatAuthorByNum(u.authorNum);
+  const blocked = isIpBlocked(u.ipHash);
+  opt.textContent = blocked ? `${label} (${t.blockedBadge})` : label;
+  opt.disabled = blocked;
+  selectEl.appendChild(opt);
+ });
+
+ banBtn.textContent = t.blockBtn;
+ banBtn.disabled = !selectEl.value;
+
+ // 차단된 사용자 칩 표시
+ const blockedEntries = Object.entries(BLOCKED_IPS || {});
+ if(!blockedEntries.length){
+  blockedBox.hidden = true;
+  blockedBox.innerHTML = '';
+ }else{
+  blockedBox.hidden = false;
+  blockedBox.innerHTML = '';
+  const lbl = document.createElement('span');
+  lbl.className = 'blocked-box-label';
+  lbl.textContent = t.blockedListTitle;
+  blockedBox.appendChild(lbl);
+
+  blockedEntries.forEach(([ipHash, info]) => {
+   const chip = document.createElement('span');
+   chip.className = 'blocked-chip';
+   const num = info && info.authorNum !== undefined ? info.authorNum : IP_REGISTRY[ipHash];
+   const nameSpan = document.createElement('span');
+   nameSpan.textContent = formatAuthorByNum(num);
+
+   const unbanBtn = document.createElement('button');
+   unbanBtn.type = 'button';
+   unbanBtn.className = 'blocked-unban-btn';
+   unbanBtn.textContent = t.unblockBtn;
+   unbanBtn.addEventListener('click', () => unblockUserIp(ipHash));
+
+   chip.appendChild(nameSpan);
+   chip.appendChild(unbanBtn);
+   blockedBox.appendChild(chip);
+  });
+ }
+}
+
+function updateBulkSelectionUI(){
+ const t = i18n[language];
+ const validIds = new Set(COMMUNITY_POSTS.map(p => p.id).filter(Boolean));
+ Array.from(selectedPostIds).forEach(id => {
+  if(!validIds.has(id)) selectedPostIds.delete(id);
+ });
+
+ const total = validIds.size;
+ const count = selectedPostIds.size;
+ const allCb = $('selectAllPosts');
+ allCb.disabled = total === 0;
+ allCb.checked = total > 0 && count === total;
+ allCb.indeterminate = count > 0 && count < total;
+
+ $('selectAllLabel').textContent = t.selectAll;
+ $('selectedCountLabel').textContent = t.selectedCount(count);
+ const bulkBtn = $('bulkDeleteBtn');
+ bulkBtn.textContent = t.bulkDeleteBtn;
+ bulkBtn.disabled = count === 0;
+}
+
+/* 관리자 전용 업로드 히스토리 렌더링 (일괄 삭제 + 수정 + IP 차단) */
 function renderBoardList(){
  const wrap = $('boardListWrap');
  const listEl = $('boardList');
@@ -1158,6 +1488,9 @@ function renderBoardList(){
  $('boardHistoryTitle').textContent = t.boardHistoryTitle;
  $('boardHistoryCount').textContent = `${COMMUNITY_POSTS.length}`;
 
+ renderAdminUserControls();
+ updateBulkSelectionUI();
+
  if(!COMMUNITY_POSTS.length){
   listEl.innerHTML = `<div class="search-empty">${t.boardEmpty}</div>`;
   return;
@@ -1166,8 +1499,30 @@ function renderBoardList(){
  listEl.innerHTML = '';
  COMMUNITY_POSTS.forEach(post => {
   const isEditing = editingBoardId === post.id;
+  const isSelected = Boolean(post.id && selectedPostIds.has(post.id));
+  const postIp = resolveIpHashForPost(post);
+  const blocked = isIpBlocked(postIp);
+
   const row = document.createElement('div');
-  row.className = 'board-item' + (isEditing ? ' editing' : '');
+  row.className = 'board-item' + (isEditing ? ' editing' : '') + (isSelected ? ' selected' : '');
+
+  if(post.id && !isEditing){
+   const checkWrap = document.createElement('div');
+   checkWrap.className = 'board-item-checkwrap';
+   const cb = document.createElement('input');
+   cb.type = 'checkbox';
+   cb.className = 'board-check';
+   cb.checked = isSelected;
+   cb.addEventListener('click', e => e.stopPropagation());
+   cb.addEventListener('change', () => {
+    if(cb.checked) selectedPostIds.add(post.id);
+    else selectedPostIds.delete(post.id);
+    row.classList.toggle('selected', cb.checked);
+    updateBulkSelectionUI();
+   });
+   checkWrap.appendChild(cb);
+   row.appendChild(checkWrap);
+  }
 
   const main = document.createElement('div');
   main.className = 'board-item-main';
@@ -1176,15 +1531,22 @@ function renderBoardList(){
   top.className = 'board-item-top';
 
   const nick = document.createElement('span');
-  nick.className = 'board-nick';
+  nick.className = 'board-nick' + (blocked ? ' is-blocked' : '');
   nick.textContent = formatAuthorLabel(post);
+  top.appendChild(nick);
+
+  if(blocked){
+   const bTag = document.createElement('span');
+   bTag.className = 'board-blocked-tag';
+   bTag.textContent = t.blockedBadge;
+   top.appendChild(bTag);
+  }
 
   const dateSpan = document.createElement('span');
   dateSpan.className = 'board-date';
   dateSpan.textContent = (post.date || '').replaceAll('-', '.');
-
-  top.appendChild(nick);
   top.appendChild(dateSpan);
+
   main.appendChild(top);
 
   if(isEditing){
@@ -1245,16 +1607,27 @@ function renderBoardList(){
     renderBoardList();
    });
 
+   const blockBtn = document.createElement('button');
+   blockBtn.type = 'button';
+   blockBtn.className = 'board-block-btn';
+   blockBtn.textContent = blocked ? t.blockedBadge : t.blockBtn;
+   blockBtn.disabled = !postIp || blocked;
+   blockBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    blockUserIp(postIp, extractAuthorNumber(post));
+   });
+
    const delBtn = document.createElement('button');
    delBtn.type = 'button';
    delBtn.className = 'board-del-btn';
    delBtn.textContent = t.deleteBtn;
    delBtn.addEventListener('click', e => {
     e.stopPropagation();
-    if(confirm(t.deleteConfirm)) deleteCommunityPost(post.id);
+    if(confirm(t.deleteConfirm)) deleteCommunityPosts([post.id]);
    });
 
    actions.appendChild(editBtn);
+   actions.appendChild(blockBtn);
    actions.appendChild(delBtn);
    row.appendChild(actions);
   }
@@ -1293,9 +1666,41 @@ function renderText(){
  $('boardWarning').textContent = t.boardWarning;
 
  updateAuthorBadge();
+ applyIpBlockState();
  renderSearch();
  renderBoardList();
 }
+
+/* 일괄 선택 & 일괄 삭제 이벤트 */
+$('selectAllPosts').addEventListener('change', e => {
+ if(e.target.checked){
+  COMMUNITY_POSTS.forEach(p => { if(p.id) selectedPostIds.add(p.id); });
+ }else{
+  selectedPostIds.clear();
+ }
+ renderBoardList();
+});
+
+$('bulkDeleteBtn').addEventListener('click', async () => {
+ const t = i18n[language];
+ const ids = Array.from(selectedPostIds);
+ if(!ids.length) return;
+ if(confirm(t.bulkDeleteConfirm(ids.length))){
+  await deleteCommunityPosts(ids);
+ }
+});
+
+/* 사용자 선택 드롭다운 IP 차단 이벤트 */
+$('adminUserSelect').addEventListener('change', () => {
+ $('adminBanUserBtn').disabled = !$('adminUserSelect').value;
+});
+
+$('adminBanUserBtn').addEventListener('click', async () => {
+ const ipHash = $('adminUserSelect').value;
+ if(!ipHash) return;
+ const num = IP_REGISTRY[ipHash] !== undefined ? Number(IP_REGISTRY[ipHash]) : null;
+ await blockUserIp(ipHash, num);
+});
 
 $('boardForm').addEventListener('submit', async e => {
  e.preventDefault();
@@ -1320,6 +1725,11 @@ $('boardForm').addEventListener('submit', async e => {
  }
 
  await loadCommunityData();
+ if(!isAdmin && isIpBlocked(currentIpHash)){
+  applyIpBlockState();
+  return;
+ }
+
  if(isDuplicateUrl(validUrl)){
   showBoardMessage('error', t.errDuplicate);
   $('postUrl').focus();
@@ -1336,6 +1746,7 @@ $('boardForm').addEventListener('submit', async e => {
    date: dateVal,
    title: titleVal,
    url: validUrl,
+   ipHash: currentIpHash,
    authorNum: authorNum,
    author: `쿠냥러${authorNum}`,
    createdAt: Date.now()
@@ -1365,15 +1776,17 @@ function syncAdminButton(){
  btn.textContent = isAdmin ? 'ADMIN ON' : 'ADMIN';
 }
 
-$('adminToggle').addEventListener('click', () => {
+function handleAdminAuthClick(){
  const t = i18n[language];
  if(isAdmin){
   if(confirm(t.adminOffConfirm)){
    isAdmin = false;
    editingBoardId = null;
    editingDetailId = null;
+   selectedPostIds.clear();
    sessionStorage.removeItem(SESSION_ADMIN_KEY);
    syncAdminButton();
+   applyIpBlockState();
    renderBoardList();
    if(activeDetailKey) openDateDetail(activeDetailKey);
   }
@@ -1385,12 +1798,16 @@ $('adminToggle').addEventListener('click', () => {
   isAdmin = true;
   sessionStorage.setItem(SESSION_ADMIN_KEY, '1');
   syncAdminButton();
+  applyIpBlockState();
   renderBoardList();
   if(activeDetailKey) openDateDetail(activeDetailKey);
  }else{
   alert(t.adminWrong);
  }
-});
+}
+
+$('adminToggle').addEventListener('click', handleAdminAuthClick);
+$('blockedAdminBtn').addEventListener('click', handleAdminAuthClick);
 
 $('prev').addEventListener('click', () => { current.setMonth(current.getMonth()-1); renderCalendar(); });
 $('next').addEventListener('click', () => { current.setMonth(current.getMonth()+1); renderCalendar(); });
