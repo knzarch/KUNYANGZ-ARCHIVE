@@ -54,7 +54,7 @@ main{padding:36px 0 70px}
 .studio-title-wrap{display:flex;align-items:center;gap:8px}
 .studio-badge{font:700 10px var(--mono);background:#fff0f5;color:#b96685;border:1px solid #e9b3c6;padding:3px 8px;border-radius:4px}
 .studio-title{font-size:15px;font-weight:700;color:var(--ink);margin:0}
-.studio-tools{display:flex;align-items:center;gap:6px}
+.studio-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .studio-tool-btn{border:1px solid #eadde3;background:#fffafb;color:#8d7d86;font:500 10px var(--mono);padding:5px 9px;border-radius:3px;cursor:pointer}
 .studio-tool-btn:hover{background:var(--soft);border-color:#e7a9bf;color:#b96685}
 
@@ -80,12 +80,15 @@ main{padding:36px 0 70px}
 .studio-submit-btn:disabled{opacity:.5;cursor:not-allowed}
 
 .studio-list-wrap{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.studio-list-head{display:flex;align-items:center;justify-content:space-between;font:600 11px var(--mono);color:#a85e79;margin-bottom:8px}
-.studio-list{max-height:240px;overflow-y:auto;display:flex;flex-direction:column}
+.studio-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 11px var(--mono);color:#a85e79;margin-bottom:8px}
+.studio-list-filter{height:30px;width:210px;max-width:100%;border:1px solid var(--line);background:#fffafb;padding:0 10px;font:11px var(--sans);color:var(--ink);outline:none}
+.studio-list-filter:focus{border-color:#e7a9bf;background:#fff}
+.studio-list{max-height:260px;overflow-y:auto;display:flex;flex-direction:column}
 .studio-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer}
 .studio-item:hover{background:#fff8fb}
 .studio-item-info{min-width:0;flex:1}
 .studio-item-top{display:flex;align-items:center;gap:7px;font:10px var(--mono);color:#c77d98;margin-bottom:2px}
+.studio-item-badge{font:600 9px var(--mono);background:#f6eef2;color:#8d7180;padding:1px 5px;border-radius:3px}
 .studio-item-title{font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .studio-item-sub{font:10px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 
@@ -172,8 +175,9 @@ main{padding:36px 0 70px}
 .board-block-btn:hover{background:#ffe3ec}
 .board-del-btn{border:1px solid #f2c4ce;background:#fff3f5;color:#c64b66;font:500 10px var(--sans);padding:4px 7px;border-radius:3px;cursor:pointer}
 .board-del-btn:hover{background:#ffe3e8}
-.edit-panel{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.edit-panel{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:8px;padding:12px;background:#fffafb;border:1px solid #eed6e0}
 .edit-panel-row{display:grid;grid-template-columns:138px 1fr;gap:7px}
+.edit-panel-row-3{display:grid;grid-template-columns:138px 1fr 140px;gap:7px}
 .edit-panel-actions{display:flex;justify-content:flex-end;gap:6px}
 .edit-save-btn{border:1px solid #e86f9a;background:#ffdce8;color:#b53864;font:600 10px var(--sans);padding:5px 11px;border-radius:3px;cursor:pointer}
 .edit-save-btn:hover{background:#ffcee0}
@@ -239,7 +243,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
  .calendar-top{margin:10px 0 18px}.month-nav{font-size:24px;padding:4px 6px}
  .search-result{grid-template-columns:85px 1fr;gap:8px;padding:13px 5px}
  .search-row{gap:5px}#clearSearch{padding:0 10px}
- .board-input-row,.edit-panel-row{grid-template-columns:1fr}
+ .board-input-row,.edit-panel-row,.edit-panel-row-3{grid-template-columns:1fr}
  .board-input,.board-input[type="date"],.board-submit,.studio-file-label,.studio-submit-btn,.studio-cancel-btn{height:38px;min-height:38px;max-height:38px;font-size:12px}
 }
 </style>
@@ -296,6 +300,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
     <h2 class="studio-title" id="studioFormHeading">아카이브 일정 등록</h2>
    </div>
    <div class="studio-tools">
+    <button type="button" class="studio-tool-btn" id="genHashBtn">비밀번호 해시 생성</button>
     <button type="button" class="studio-tool-btn" id="exportArchiveJsBtn">JS 백업 복사</button>
    </div>
   </div>
@@ -309,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 
    <div class="studio-grid-2">
     <input class="board-input" id="admUrl" type="url" placeholder="외부 링크 (X, YouTube, Instagram, TikTok 등 시청 가능)" aria-label="외부 링크">
-    <input class="board-input" id="admKeywords" type="text" placeholder="키워드 (쉼표로 구분 · 예: 리쿠, 사쿠야, 공항)" aria-label="키워드">
+    <input class="board-input" id="admKeywords" type="text" placeholder="키워드 (쉼표로 구분 · 예: behind, 릴스, 셀카)" aria-label="키워드">
    </div>
 
    <div class="studio-media-bar">
@@ -335,8 +340,11 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 
   <div class="studio-list-wrap" id="studioListWrap" hidden>
    <div class="studio-list-head">
-    <span>직접 등록한 아카이브 목록</span>
-    <span class="board-history-count" id="studioListCount">0</span>
+    <div style="display:flex;align-items:center;gap:8px;">
+     <span>전체 아카이브 게시물 관리</span>
+     <span class="board-history-count" id="studioListCount">0</span>
+    </div>
+    <input type="search" class="studio-list-filter" id="studioListFilter" placeholder="제목·날짜·키워드 필터..." aria-label="아카이브 목록 필터">
    </div>
    <div class="studio-list" id="studioList"></div>
   </div>
@@ -454,10 +462,12 @@ if (Array.isArray(window.ARCHIVE_FILES)) {
 </script>
 <script>
 const FIREBASE_DB_URL = "";
-const ADMIN_PASSWORD = "rksk2818";
+const ADMIN_SALT = "kunyangz_archive_v1:";
+const ADMIN_PASSWORD_HASH = "";
 
-const STATIC_ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
+const RAW_STATIC_ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
 const STORAGE_ADMIN_ARCHIVE_KEY = "kunyangz_admin_archive_v1";
+const STORAGE_STATIC_OVERRIDES_KEY = "kunyangz_static_overrides_v1";
 const STORAGE_POSTS_KEY = "kunyangz_community_posts_v1";
 const STORAGE_IPMAP_KEY = "kunyangz_ip_registry_v1";
 const STORAGE_BLOCKED_KEY = "kunyangz_blocked_ips_v1";
@@ -465,6 +475,7 @@ const STORAGE_DEVICE_KEY = "kunyangz_device_fallback_v1";
 const SESSION_ADMIN_KEY = "kunyangz_admin_authed_v1";
 
 let ADMIN_ARCHIVE_ITEMS = [];
+let STATIC_ARCHIVE_OVERRIDES = {};
 let COMMUNITY_POSTS = [];
 let IP_REGISTRY = {};
 let BLOCKED_IPS = {};
@@ -473,12 +484,129 @@ let isAdmin = sessionStorage.getItem(SESSION_ADMIN_KEY) === "1";
 let activeDetailKey = null;
 let editingBoardId = null;
 let editingDetailId = null;
+let editingArchiveDetailId = null;
 let editingAdminArchiveId = null;
 let uploadedStudioMedia = [];
 const selectedPostIds = new Set();
 
+/* =========================================================
+   키워드별 앞머리 이모티콘 규칙
+   1. 🎦 behind, self-produced content, Third-party content
+   2. 🕺🏻 릴스, 틱톡, 쇼츠, reels, tiktok, shorts
+   3. 🤳 투샷, 셀카, selca, Duo pic
+   4. 📱 weverse, weverse live
+   5. 🫧 lysn
+   6. Ⓜ️ membership, jp membership
+   7. 🈁 others
+   8. ❤️ or 🩷 (랜덤) 게시판에서 게시된 것 (다른 키워드 무시)
+   * 키워드가 여러 개 겹칠 경우 가장 처음에 사용된 키워드의 이모티콘 사용
+========================================================= */
+const KEYWORD_EMOJI_RULES = [
+ { emoji: '🎦', keywords: ['behind', 'self-produced content', 'third-party content'] },
+ { emoji: '🕺🏻', keywords: ['릴스', '틱톡', '쇼츠', 'reels', 'tiktok', 'shorts'] },
+ { emoji: '🤳', keywords: ['투샷', '셀카', 'selca', 'duo pic'] },
+ { emoji: '📱', keywords: ['weverse live', 'weverse'] },
+ { emoji: '🫧', keywords: ['lysn'] },
+ { emoji: 'Ⓜ️', keywords: ['jp membership', 'membership'] },
+ { emoji: '🈁', keywords: ['others'] }
+];
+
+const KNOWN_PREFIX_EMOJIS = ['🎦', '🕺🏻', '🕺', '🤳', '📱', '🫧', 'Ⓜ️', 'Ⓜ', '🈁', '❤️', '❤', '🩷'];
+
+function findFirstKeywordMatchInText(text){
+ const lower = String(text || '').toLowerCase();
+ if(!lower) return null;
+
+ let bestPos = Infinity;
+ let bestEmoji = null;
+
+ for(const rule of KEYWORD_EMOJI_RULES){
+  for(const kw of rule.keywords){
+   const kwLower = kw.toLowerCase();
+   const isAscii = /^[a-z0-9\s\-]+$/i.test(kwLower);
+   let idx = -1;
+
+   if(isAscii){
+    const escaped = kwLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
+    const m = re.exec(lower);
+    if(m){
+     idx = m.index + (m[0].toLowerCase().indexOf(kwLower));
+    }
+   }else{
+    idx = lower.indexOf(kwLower);
+   }
+
+   if(idx !== -1 && idx < bestPos){
+    bestPos = idx;
+    bestEmoji = rule.emoji;
+   }
+  }
+ }
+ return bestEmoji;
+}
+
+function getCommunityRandomEmoji(post){
+ if(post && (post.emoji === '❤️' || post.emoji === '🩷')) return post.emoji;
+ const seed = String((post && (post.id || post.url || post.createdAt || post.title)) || '');
+ let hash = 0;
+ for(let i = 0; i < seed.length; i++){
+  hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+  hash |= 0;
+ }
+ const chosen = (Math.abs(hash) % 2 === 0) ? '❤️' : '🩷';
+ if(post && typeof post === 'object') post.emoji = chosen;
+ return chosen;
+}
+
+function resolveItemPrefixEmoji(item){
+ if(!item) return '';
+ // 게시판에서 게시된 것은 다른 키워드가 포함되어 있더라도 무조건 ❤️ or 🩷만 사용
+ if(item.isCommunity){
+  return getCommunityRandomEmoji(item);
+ }
+
+ // 1) keywords 배열에 등록된 순서대로 가장 처음 매칭되는 키워드의 이모티콘 반환
+ if(Array.isArray(item.keywords)){
+  for(const kw of item.keywords){
+   const found = findFirstKeywordMatchInText(kw);
+   if(found) return found;
+  }
+ }
+
+ // 2) keywords 배열에 없는 경우 제목/카테고리/설명에서 가장 처음 사용된 키워드 탐색
+ const fallbackText = [item.title, item.category, item.description].filter(Boolean).join(' ');
+ return findFirstKeywordMatchInText(fallbackText) || '';
+}
+
+function formatTitleWithEmoji(rawTitle, item){
+ const title = String(rawTitle || '').trim();
+ const emoji = resolveItemPrefixEmoji(item);
+ if(!emoji) return title;
+ if(!title) return emoji;
+ if(KNOWN_PREFIX_EMOJIS.some(em => title.startsWith(em))) return title;
+ return `${emoji} ${title}`;
+}
+
 function getAllOfficialArchiveItems(){
- return [...STATIC_ARCHIVE_ITEMS, ...ADMIN_ARCHIVE_ITEMS];
+ const mergedStatics = RAW_STATIC_ARCHIVE_ITEMS.map((item, idx) => {
+  const staticId = `static_${idx}`;
+  const override = STATIC_ARCHIVE_OVERRIDES && STATIC_ARCHIVE_OVERRIDES[staticId];
+  if(override && override.deleted) return null;
+  return {
+   ...item,
+   ...(override || {}),
+   id: staticId,
+   isStaticSource: true
+  };
+ }).filter(Boolean);
+
+ const customItems = ADMIN_ARCHIVE_ITEMS.map(item => ({
+  ...item,
+  isAdminCustom: true
+ }));
+
+ return [...mergedStatics, ...customItems];
 }
 
 const i18n = {
@@ -528,6 +656,7 @@ const i18n = {
   blockedScreenTitle: '접근이 제한되었습니다',
   blockedScreenDesc: '관리자에 의해 차단된 IP 주소이므로 이 사이트를 이용할 수 없습니다.',
   adminPrompt: '관리자 비밀번호를 입력하세요:',
+  adminSetupPrompt: '초기 관리자 비밀번호를 입력하세요.\n입력한 비밀번호의 SHA-256 해시값이 생성됩니다:',
   adminWrong: '비밀번호가 일치하지 않습니다.',
   adminOffConfirm: '관리자 모드를 해제할까요?',
   fanCategory: '쿠냥러 제보',
@@ -579,6 +708,7 @@ const i18n = {
   blockedScreenTitle: 'Access Denied',
   blockedScreenDesc: 'Your IP address has been blocked by the administrator. You cannot access this site.',
   adminPrompt: 'Enter admin password:',
+  adminSetupPrompt: 'Enter initial admin password.\nA SHA-256 hash will be generated for index.html:',
   adminWrong: 'Incorrect password.',
   adminOffConfirm: 'Exit admin mode?',
   fanCategory: 'Kunyanger Post',
@@ -593,11 +723,11 @@ const i18n = {
   clear: '清除',
   empty: '请输入关键词。',
   none: '没有找到相关内容。',
-  boardHeading: '愿骨人留言板',
+  boardHeading: 'risa陆也人留言板',
   boardSubtitle: '上传直拍或签售等外部链接后，也会同步显示在日历对应日期中。',
   boardFormTitle: '发布帖子',
   boardHistoryTitle: '上传历史记录',
-  authorPrefix: '愿骨人',
+  authorPrefix: 'risa陆也人',
   postDateLabel: '选择日期',
   postTitlePlaceholder: '标题或简短说明（选填）',
   postUrlPlaceholder: '请输入外部链接（X、YouTube、Instagram、TikTok 等）',
@@ -630,9 +760,10 @@ const i18n = {
   blockedScreenTitle: '访问受限',
   blockedScreenDesc: '您的IP地址已被管理员封禁，无法访问此网站。',
   adminPrompt: '请输入管理员密码：',
+  adminSetupPrompt: '请输入初始管理员密码。\n系统将生成用于 index.html 的 SHA-256 哈希值：',
   adminWrong: '密码不正确。',
   adminOffConfirm: '要退出管理员模式吗？',
-  fanCategory: '愿骨人投稿',
+  fanCategory: 'risa陆也人投稿',
   defaultPostTitle: '分享链接'
  },
  ja: {
@@ -681,6 +812,7 @@ const i18n = {
   blockedScreenTitle: 'アクセスが制限されています',
   blockedScreenDesc: '管理者によりブロックされたIPアドレスのため、このサイトをご利用いただけません。',
   adminPrompt: '管理者パスワードを入力してください：',
+  adminSetupPrompt: '初期管理者パスワードを入力してください。\nindex.html 用の SHA-256 ハッシュ値が生成されます：',
   adminWrong: 'パスワードが正しくありません。',
   adminOffConfirm: '管理者モードを解除しますか？',
   fanCategory: 'クニャン推し投稿',
@@ -805,9 +937,23 @@ function isDuplicateUrl(rawUrl, excludePostId = null){
  return false;
 }
 
-async function sha256Hex(str){
+async function sha256Full(str){
  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
- return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('').slice(0, 24);
+ return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function sha256Hex(str){
+ return (await sha256Full(str)).slice(0, 24);
+}
+
+async function generateAdminHashLine(rawPassword){
+ const hash = await sha256Full(ADMIN_SALT + rawPassword);
+ const codeLine = `const ADMIN_PASSWORD_HASH = "${hash}";`;
+ try{
+  await navigator.clipboard.writeText(codeLine);
+ }catch(e){}
+ prompt('아래 코드를 복사해 index.html의 ADMIN_PASSWORD_HASH 줄에 붙여넣어 주세요 (자동 복사됨):', codeLine);
+ return hash;
 }
 
 async function detectVisitorIpHash(){
@@ -852,16 +998,18 @@ async function loadCommunityData(){
  const db = cleanDbBase();
  if(db){
   try{
-   const [postsRes, ipRes, blockedRes, archiveRes] = await Promise.all([
+   const [postsRes, ipRes, blockedRes, archiveRes, staticRes] = await Promise.all([
     fetch(`${db}/posts.json`),
     fetch(`${db}/ipRegistry.json`),
     fetch(`${db}/blockedIps.json`),
-    fetch(`${db}/adminArchive.json`)
+    fetch(`${db}/adminArchive.json`),
+    fetch(`${db}/staticArchiveOverrides.json`)
    ]);
    const postsObj = postsRes.ok ? await postsRes.json() : null;
    const ipObj = ipRes.ok ? await ipRes.json() : null;
    const blockedObj = blockedRes.ok ? await blockedRes.json() : null;
    const archiveObj = archiveRes.ok ? await archiveRes.json() : null;
+   const staticObj = staticRes.ok ? await staticRes.json() : null;
 
    COMMUNITY_POSTS = postsObj
     ? Object.entries(postsObj).map(([id, val]) => ({id, ...val})).filter(p => p && p.date && p.url)
@@ -869,6 +1017,7 @@ async function loadCommunityData(){
    ADMIN_ARCHIVE_ITEMS = archiveObj
     ? Object.entries(archiveObj).map(([id, val]) => ({id, isAdminCustom: true, ...val})).filter(a => a && a.date && a.title)
     : [];
+   STATIC_ARCHIVE_OVERRIDES = (staticObj && typeof staticObj === 'object') ? staticObj : {};
    IP_REGISTRY = (ipObj && typeof ipObj === 'object') ? ipObj : {};
    BLOCKED_IPS = (blockedObj && typeof blockedObj === 'object') ? blockedObj : {};
 
@@ -885,6 +1034,8 @@ async function loadCommunityData(){
   COMMUNITY_POSTS = Array.isArray(rawPosts) ? rawPosts : [];
   const rawAdminArchive = JSON.parse(localStorage.getItem(STORAGE_ADMIN_ARCHIVE_KEY) || '[]');
   ADMIN_ARCHIVE_ITEMS = Array.isArray(rawAdminArchive) ? rawAdminArchive.map(a => ({isAdminCustom: true, ...a})) : [];
+  const rawStaticOverrides = JSON.parse(localStorage.getItem(STORAGE_STATIC_OVERRIDES_KEY) || '{}');
+  STATIC_ARCHIVE_OVERRIDES = (rawStaticOverrides && typeof rawStaticOverrides === 'object') ? rawStaticOverrides : {};
   const rawIp = JSON.parse(localStorage.getItem(STORAGE_IPMAP_KEY) || '{}');
   IP_REGISTRY = (rawIp && typeof rawIp === 'object') ? rawIp : {};
   const rawBlocked = JSON.parse(localStorage.getItem(STORAGE_BLOCKED_KEY) || '{}');
@@ -892,6 +1043,7 @@ async function loadCommunityData(){
  }catch(e){
   COMMUNITY_POSTS = [];
   ADMIN_ARCHIVE_ITEMS = [];
+  STATIC_ARCHIVE_OVERRIDES = {};
   IP_REGISTRY = {};
   BLOCKED_IPS = {};
  }
@@ -901,9 +1053,37 @@ async function loadCommunityData(){
  applyIpBlockState();
 }
 
-/* 관리자 공식 아카이브 저장 / 수정 / 삭제 */
+/* 관리자 공식 아카이브 저장 / 수정 / 삭제 (직접 등록 + 기존 JS 아카이브 모두 지원) */
 async function saveAdminArchiveItem(item, editId = null){
  const db = cleanDbBase();
+ const isStaticTarget = Boolean(editId && String(editId).startsWith('static_'));
+
+ if(isStaticTarget){
+  const cleanOverride = {
+   date: item.date,
+   title: item.title,
+   category: item.category || '',
+   url: item.url || '',
+   images: Array.isArray(item.images) ? item.images : [],
+   video: item.video || '',
+   keywords: Array.isArray(item.keywords) ? item.keywords : [],
+   description: item.description || '',
+   deleted: false,
+   updatedAt: Date.now()
+  };
+  if(db){
+   const res = await fetch(`${db}/staticArchiveOverrides/${encodeURIComponent(editId)}.json`, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(cleanOverride)
+   });
+   if(!res.ok) throw new Error('DB static override update failed');
+  }
+  STATIC_ARCHIVE_OVERRIDES[editId] = cleanOverride;
+  if(!db) localStorage.setItem(STORAGE_STATIC_OVERRIDES_KEY, JSON.stringify(STATIC_ARCHIVE_OVERRIDES));
+  return;
+ }
+
  if(db){
   if(editId){
    const res = await fetch(`${db}/adminArchive/${encodeURIComponent(editId)}.json`, {
@@ -942,13 +1122,31 @@ async function saveAdminArchiveItem(item, editId = null){
 async function deleteAdminArchiveItem(itemId){
  if(!itemId) return;
  const db = cleanDbBase();
- if(db){
-  const res = await fetch(`${db}/adminArchive/${encodeURIComponent(itemId)}.json`, {method: 'DELETE'});
-  if(!res.ok) throw new Error('DB archive delete failed');
+ const isStaticTarget = String(itemId).startsWith('static_');
+
+ if(isStaticTarget){
+  const delPayload = { deleted: true, deletedAt: Date.now() };
+  if(db){
+   const res = await fetch(`${db}/staticArchiveOverrides/${encodeURIComponent(itemId)}.json`, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(delPayload)
+   });
+   if(!res.ok) throw new Error('DB static delete failed');
+  }
+  STATIC_ARCHIVE_OVERRIDES[itemId] = delPayload;
+  if(!db) localStorage.setItem(STORAGE_STATIC_OVERRIDES_KEY, JSON.stringify(STATIC_ARCHIVE_OVERRIDES));
+ }else{
+  if(db){
+   const res = await fetch(`${db}/adminArchive/${encodeURIComponent(itemId)}.json`, {method: 'DELETE'});
+   if(!res.ok) throw new Error('DB archive delete failed');
+  }
+  ADMIN_ARCHIVE_ITEMS = ADMIN_ARCHIVE_ITEMS.filter(a => a.id !== itemId);
+  if(!db) localStorage.setItem(STORAGE_ADMIN_ARCHIVE_KEY, JSON.stringify(ADMIN_ARCHIVE_ITEMS));
  }
- ADMIN_ARCHIVE_ITEMS = ADMIN_ARCHIVE_ITEMS.filter(a => a.id !== itemId);
+
  if(editingAdminArchiveId === itemId) resetAdminArchiveForm();
- if(!db) localStorage.setItem(STORAGE_ADMIN_ARCHIVE_KEY, JSON.stringify(ADMIN_ARCHIVE_ITEMS));
+ if(editingArchiveDetailId === itemId) editingArchiveDetailId = null;
  renderAdminArchiveStudio();
  renderCalendar();
  renderSearch();
@@ -1098,17 +1296,29 @@ function renderAdminArchiveStudio(){
 
  const listWrap = $('studioListWrap');
  const listEl = $('studioList');
- $('studioListCount').textContent = `${ADMIN_ARCHIVE_ITEMS.length}`;
+ const allOfficial = getAllOfficialArchiveItems().sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+ $('studioListCount').textContent = `${allOfficial.length}`;
 
- if(!ADMIN_ARCHIVE_ITEMS.length){
+ if(!allOfficial.length){
   listWrap.hidden = true;
   listEl.innerHTML = '';
   return;
  }
 
+ const filterQ = ($('studioListFilter').value || '').trim().toLowerCase();
+ const filtered = filterQ
+  ? allOfficial.filter(it => [it.date, it.title, it.category, ...(it.keywords || []), it.description].join(' ').toLowerCase().includes(filterQ))
+  : allOfficial;
+
  listWrap.hidden = false;
  listEl.innerHTML = '';
- ADMIN_ARCHIVE_ITEMS.forEach(item => {
+
+ if(!filtered.length){
+  listEl.innerHTML = '<div class="search-empty">일치하는 게시물이 없습니다.</div>';
+  return;
+ }
+
+ filtered.forEach(item => {
   const row = document.createElement('div');
   row.className = 'studio-item';
 
@@ -1117,11 +1327,17 @@ function renderAdminArchiveStudio(){
 
   const top = document.createElement('div');
   top.className = 'studio-item-top';
-  top.textContent = [item.date ? item.date.replaceAll('-', '.') : '', item.category || ''].filter(Boolean).join(' · ');
+  const metaLabel = [item.date ? item.date.replaceAll('-', '.') : '', item.category || ''].filter(Boolean).join(' · ');
+  top.textContent = metaLabel;
+
+  const badge = document.createElement('span');
+  badge.className = 'studio-item-badge';
+  badge.textContent = item.isStaticSource ? 'JS' : 'ADMIN';
+  top.appendChild(badge);
 
   const title = document.createElement('div');
   title.className = 'studio-item-title';
-  title.textContent = item.title || '';
+  title.textContent = formatTitleWithEmoji(item.title || '', item);
 
   const sub = document.createElement('div');
   sub.className = 'studio-item-sub';
@@ -1329,8 +1545,10 @@ function itemsForDate(key){
   .filter(post => post.date === key)
   .map(post => {
    const authorName = formatAuthorLabel(post);
+   const emoji = getCommunityRandomEmoji(post);
    return {
     ...post,
+    emoji,
     isCommunity: true,
     displayAuthor: authorName,
     rawTitle: post.title || '',
@@ -1553,6 +1771,242 @@ function buildEditFormElement(post, onSaved, onCancel){
  return panel;
 }
 
+/* 상세 모달 내 관리자 아카이브 게시물 인라인 수정 폼 */
+function buildArchiveEditFormElement(item, onSaved, onCancel){
+ const t = i18n[language];
+ const panel = document.createElement('div');
+ panel.className = 'edit-panel';
+ panel.addEventListener('click', e => e.stopPropagation());
+
+ const row1 = document.createElement('div');
+ row1.className = 'edit-panel-row-3';
+
+ const dateInp = document.createElement('input');
+ dateInp.type = 'date';
+ dateInp.className = 'board-input';
+ dateInp.value = item.date || '';
+
+ const titleInp = document.createElement('input');
+ titleInp.type = 'text';
+ titleInp.className = 'board-input';
+ titleInp.placeholder = '제목';
+ titleInp.value = item.title || '';
+
+ const catInp = document.createElement('input');
+ catInp.type = 'text';
+ catInp.className = 'board-input';
+ catInp.placeholder = '카테고리 (선택)';
+ catInp.value = item.category || '';
+
+ row1.appendChild(dateInp);
+ row1.appendChild(titleInp);
+ row1.appendChild(catInp);
+
+ const row2 = document.createElement('div');
+ row2.className = 'edit-panel-row';
+
+ const kwInp = document.createElement('input');
+ kwInp.type = 'text';
+ kwInp.className = 'board-input';
+ kwInp.placeholder = '키워드 (쉼표 구분)';
+ kwInp.value = Array.isArray(item.keywords) ? item.keywords.join(', ') : '';
+
+ const urlInp = document.createElement('input');
+ urlInp.type = 'url';
+ urlInp.className = 'board-input';
+ urlInp.placeholder = '외부 링크 URL (선택)';
+ urlInp.value = item.url || '';
+
+ row2.appendChild(kwInp);
+ row2.appendChild(urlInp);
+
+ const imgs = [].concat(item.image || [], item.images || []).filter(Boolean);
+ const vids = item.video ? [item.video] : [];
+ const localDataMedia = [];
+ const urlMediaList = [];
+ [...imgs, ...vids].forEach(src => {
+  if(String(src).startsWith('data:image/')) localDataMedia.push({kind: 'image', src});
+  else if(String(src).startsWith('data:video/')) localDataMedia.push({kind: 'video', src});
+  else urlMediaList.push(src);
+ });
+
+ const mediaBar = document.createElement('div');
+ mediaBar.className = 'studio-media-bar';
+
+ const mediaInp = document.createElement('input');
+ mediaInp.type = 'text';
+ mediaInp.className = 'board-input';
+ mediaInp.placeholder = '이미지 또는 영상 URL (쉼표 구분)';
+ mediaInp.value = urlMediaList.join(', ');
+
+ const fileLabel = document.createElement('label');
+ fileLabel.className = 'studio-file-label';
+ fileLabel.textContent = '+ 파일';
+ const fileInp = document.createElement('input');
+ fileInp.type = 'file';
+ fileInp.accept = 'image/*,video/*';
+ fileInp.multiple = true;
+ fileInp.hidden = true;
+ fileLabel.appendChild(fileInp);
+
+ mediaBar.appendChild(mediaInp);
+ mediaBar.appendChild(fileLabel);
+
+ const thumbsBox = document.createElement('div');
+ thumbsBox.className = 'studio-thumbs';
+
+ function refreshInlineThumbs(){
+  thumbsBox.innerHTML = '';
+  localDataMedia.forEach((m, idx) => {
+   const chip = document.createElement('div');
+   chip.className = 'studio-thumb';
+   if(m.kind === 'image'){
+    const img = document.createElement('img');
+    img.src = m.src;
+    chip.appendChild(img);
+   }else{
+    chip.textContent = 'VIDEO';
+   }
+   const del = document.createElement('button');
+   del.type = 'button';
+   del.className = 'studio-thumb-del';
+   del.textContent = '×';
+   del.addEventListener('click', () => {
+    localDataMedia.splice(idx, 1);
+    refreshInlineThumbs();
+   });
+   chip.appendChild(del);
+   thumbsBox.appendChild(chip);
+  });
+ }
+ refreshInlineThumbs();
+
+ fileInp.addEventListener('change', async e => {
+  const files = Array.from(e.target.files || []);
+  for(const f of files){
+   try{
+    if(f.type.startsWith('image/')){
+     const src = await compressImageToDataUrl(f);
+     localDataMedia.push({kind: 'image', src});
+    }else if(f.type.startsWith('video/')){
+     const src = await readSmallVideoAsDataUrl(f);
+     localDataMedia.push({kind: 'video', src});
+    }
+   }catch(err){
+    errDiv.textContent = err.message || '파일 처리 오류';
+   }
+  }
+  e.target.value = '';
+  refreshInlineThumbs();
+ });
+
+ const descInp = document.createElement('textarea');
+ descInp.className = 'studio-textarea';
+ descInp.placeholder = '설명 또는 메모 (선택)';
+ descInp.value = item.description || '';
+
+ const errDiv = document.createElement('div');
+ errDiv.className = 'edit-err';
+
+ const btnRow = document.createElement('div');
+ btnRow.className = 'edit-panel-actions';
+
+ const cancelBtn = document.createElement('button');
+ cancelBtn.type = 'button';
+ cancelBtn.className = 'edit-cancel-btn';
+ cancelBtn.textContent = t.cancelBtn;
+ cancelBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  onCancel();
+ });
+
+ const saveBtn = document.createElement('button');
+ saveBtn.type = 'button';
+ saveBtn.className = 'edit-save-btn';
+ saveBtn.textContent = t.saveBtn;
+ saveBtn.addEventListener('click', async e => {
+  e.stopPropagation();
+  errDiv.textContent = '';
+
+  const newDate = (dateInp.value || '').trim();
+  const newTitle = (titleInp.value || '').trim();
+  const newCat = (catInp.value || '').trim();
+  const rawUrl = (urlInp.value || '').trim();
+  const rawKw = (kwInp.value || '').trim();
+  const rawMedia = (mediaInp.value || '').trim();
+  const newDesc = (descInp.value || '').trim();
+
+  if(!newDate || !/^\d{4}-\d{2}-\d{2}$/.test(newDate)){
+   errDiv.textContent = t.errDate;
+   dateInp.focus();
+   return;
+  }
+  if(!newTitle){
+   errDiv.textContent = '제목을 입력해 주세요.';
+   titleInp.focus();
+   return;
+  }
+
+  let validUrl = '';
+  if(rawUrl){
+   validUrl = safeUrl(rawUrl);
+   if(!validUrl || isSelfUrl(validUrl)){
+    errDiv.textContent = t.errUrl;
+    urlInp.focus();
+    return;
+   }
+  }
+
+  const finalImages = [];
+  let finalVideo = '';
+
+  rawMedia.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).forEach(entry => {
+   const u = safeUrl(entry);
+   if(!u || isSelfUrl(u)) return;
+   if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(u) && !finalVideo) finalVideo = u;
+   else finalImages.push(u);
+  });
+
+  localDataMedia.forEach(m => {
+   if(m.kind === 'image') finalImages.push(m.src);
+   else if(m.kind === 'video' && !finalVideo) finalVideo = m.src;
+  });
+
+  const keywords = rawKw ? rawKw.split(',').map(k => k.trim()).filter(Boolean) : [];
+
+  saveBtn.disabled = true;
+  try{
+   await saveAdminArchiveItem({
+    date: newDate,
+    title: newTitle,
+    category: newCat,
+    url: validUrl,
+    images: finalImages,
+    video: finalVideo,
+    keywords,
+    description: newDesc,
+    createdAt: item.createdAt || Date.now()
+   }, item.id);
+   onSaved(newDate);
+  }catch(err){
+   errDiv.textContent = '저장 중 오류가 발생했습니다.';
+   saveBtn.disabled = false;
+  }
+ });
+
+ btnRow.appendChild(cancelBtn);
+ btnRow.appendChild(saveBtn);
+
+ panel.appendChild(row1);
+ panel.appendChild(row2);
+ panel.appendChild(mediaBar);
+ panel.appendChild(thumbsBox);
+ panel.appendChild(descInp);
+ panel.appendChild(errDiv);
+ panel.appendChild(btnRow);
+ return panel;
+}
+
 function openDateDetail(key){
  activeDetailKey = key;
  const t = i18n[language];
@@ -1580,8 +2034,8 @@ function openDateDetail(key){
    if(metaText) metaSpan.textContent = metaText;
    else if(!(isAdmin && item.id)) metaEl.remove();
 
-   // 관리자 모드: 직접 등록한 아카이브 일정 수정/삭제 버튼
-   if(!item.isCommunity && item.isAdminCustom && isAdmin && item.id){
+   // 관리자 모드: 모든 공식/아카이브 게시물(기존 JS 파일 + 직접 등록) 수정/삭제 버튼
+   if(!item.isCommunity && isAdmin && item.id){
     const adminBtns = document.createElement('div');
     adminBtns.className = 'board-item-actions';
 
@@ -1589,7 +2043,10 @@ function openDateDetail(key){
     editBtn.type = 'button';
     editBtn.className = 'board-edit-btn';
     editBtn.textContent = t.editBtn;
-    editBtn.addEventListener('click', () => startEditAdminArchiveItem(item));
+    editBtn.addEventListener('click', () => {
+     editingArchiveDetailId = editingArchiveDetailId === item.id ? null : item.id;
+     openDateDetail(key);
+    });
 
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
@@ -1644,11 +2101,34 @@ function openDateDetail(key){
    }
 
    const titleEl = card.querySelector('.detail-title');
-   if(item.title) titleEl.textContent = item.title; else titleEl.remove();
+   if(item.title) titleEl.textContent = formatTitleWithEmoji(item.title, item);
+   else titleEl.remove();
 
    const descEl = card.querySelector('.detail-description');
    if(item.description) descEl.textContent = item.description; else descEl.remove();
 
+   // 아카이브 게시물 인라인 수정 폼 표시
+   if(!item.isCommunity && isAdmin && item.id && editingArchiveDetailId === item.id){
+    const editForm = buildArchiveEditFormElement(
+     item,
+     newDate => {
+      editingArchiveDetailId = null;
+      const d = parseDate(newDate);
+      current = new Date(d.getFullYear(), d.getMonth(), 1);
+      renderCalendar();
+      renderAdminArchiveStudio();
+      renderSearch();
+      openDateDetail(newDate);
+     },
+     () => {
+      editingArchiveDetailId = null;
+      openDateDetail(key);
+     }
+    );
+    card.insertBefore(editForm, card.querySelector('.detail-media'));
+   }
+
+   // 쿠냥러 게시판 글 인라인 수정 폼 표시
    if(item.isCommunity && isAdmin && item.id && editingDetailId === item.id){
     const editForm = buildEditFormElement(
      item,
@@ -1722,6 +2202,7 @@ function openDateDetail(key){
 function closeDateDetail(){
  activeDetailKey = null;
  editingDetailId = null;
+ editingArchiveDetailId = null;
  $('detailBackdrop').classList.remove('show');
  document.body.classList.remove('detail-open');
  document.body.style.overflow = '';
@@ -1756,7 +2237,12 @@ function renderCalendar(){
   const items = itemsForDate(cell.dataset.date);
   cell.querySelectorAll('.event').forEach((el,i) => {
    const item = items[i];
-   el.textContent = item.isCommunity ? `[${item.displayAuthor}] ${item.title}` : item.title;
+   if(item.isCommunity){
+    const emoji = getCommunityRandomEmoji(item);
+    el.textContent = `${emoji} [${item.displayAuthor}] ${item.title}`;
+   }else{
+    el.textContent = formatTitleWithEmoji(item.title, item);
+   }
    el.style.cursor = 'pointer';
    el.title = '상세 콘텐츠 보기';
   });
@@ -1770,12 +2256,17 @@ function renderSearch(forcedQuery){
  if(!q){ container.innerHTML = `<div class="search-empty">${t.empty}</div>`; return; }
 
  const allItems = [
-  ...getAllOfficialArchiveItems(),
+  ...getAllOfficialArchiveItems().map(it => ({
+   ...it,
+   displayTitle: formatTitleWithEmoji(it.title, it)
+  })),
   ...COMMUNITY_POSTS.map(p => {
    const authorName = formatAuthorLabel(p);
+   const emoji = getCommunityRandomEmoji(p);
    return {
     date: p.date,
-    title: `[${authorName}] ${p.title || t.defaultPostTitle}`,
+    title: p.title || t.defaultPostTitle,
+    displayTitle: `${emoji} [${authorName}] ${p.title || t.defaultPostTitle}`,
     description: p.url,
     category: t.fanCategory,
     keywords: [authorName, p.author || '', p.url]
@@ -1784,7 +2275,7 @@ function renderSearch(forcedQuery){
  ];
 
  const results = allItems.filter(item => {
-  const searchable = [item.date, item.title, item.description||'', item.category||'', ...(item.keywords||[])].join(' ').toLocaleLowerCase();
+  const searchable = [item.date, item.title, item.displayTitle, item.description||'', item.category||'', ...(item.keywords||[])].join(' ').toLocaleLowerCase();
   return searchable.includes(q);
  }).sort((a,b) => b.date.localeCompare(a.date));
 
@@ -1796,7 +2287,7 @@ function renderSearch(forcedQuery){
   </div>`).join('');
  [...container.querySelectorAll('.search-result')].forEach((el,i) => {
   const item = results[i];
-  el.querySelector('.result-title').textContent = item.title;
+  el.querySelector('.result-title').textContent = item.displayTitle || item.title;
   el.querySelector('.result-meta').textContent = [item.category, item.description].filter(Boolean).join(' · ');
   el.addEventListener('click', () => {
    const d = parseDate(item.date);
@@ -1926,6 +2417,7 @@ function renderBoardList(){
   const isSelected = Boolean(post.id && selectedPostIds.has(post.id));
   const postIp = resolveIpHashForPost(post);
   const blocked = isIpBlocked(postIp);
+  const emoji = getCommunityRandomEmoji(post);
 
   const row = document.createElement('div');
   row.className = 'board-item' + (isEditing ? ' editing' : '') + (isSelected ? ' selected' : '');
@@ -1956,7 +2448,7 @@ function renderBoardList(){
 
   const nick = document.createElement('span');
   nick.className = 'board-nick' + (blocked ? ' is-blocked' : '');
-  nick.textContent = formatAuthorLabel(post);
+  nick.textContent = `${emoji} ${formatAuthorLabel(post)}`;
   top.appendChild(nick);
 
   if(blocked){
@@ -2119,6 +2611,8 @@ $('admFileInput').addEventListener('change', async e => {
 
 $('admCancelEditBtn').addEventListener('click', () => resetAdminArchiveForm());
 
+$('studioListFilter').addEventListener('input', () => renderAdminArchiveStudio());
+
 $('detailAddArchiveBtn').addEventListener('click', () => {
  const targetDate = activeDetailKey;
  closeDateDetail();
@@ -2128,12 +2622,18 @@ $('detailAddArchiveBtn').addEventListener('click', () => {
  $('admTitle').focus();
 });
 
+$('genHashBtn').addEventListener('click', async () => {
+ const pw = prompt('새로 사용할 관리자 비밀번호를 입력하세요:');
+ if(pw === null || !pw.trim()) return;
+ await generateAdminHashLine(pw.trim());
+});
+
 $('exportArchiveJsBtn').addEventListener('click', async () => {
- const cleanList = ADMIN_ARCHIVE_ITEMS.map(({id, isAdminCustom, createdAt, ...rest}) => rest);
- const code = `window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat(${JSON.stringify(cleanList, null, 2)});\n`;
+ const cleanList = getAllOfficialArchiveItems().map(({id, isAdminCustom, isStaticSource, createdAt, updatedAt, deleted, ...rest}) => rest);
+ const code = `window.ARCHIVE_ITEMS = ${JSON.stringify(cleanList, null, 2)};\n`;
  try{
   await navigator.clipboard.writeText(code);
-  showStudioMsg('success', '직접 등록한 아카이브 데이터가 JS 코드로 클립보드에 복사되었습니다.');
+  showStudioMsg('success', '전체 아카이브 데이터가 JS 코드로 클립보드에 복사되었습니다.');
  }catch(e){
   prompt('아래 코드를 복사해 보관하세요:', code);
  }
@@ -2296,10 +2796,12 @@ $('boardForm').addEventListener('submit', async e => {
 
  try{
   const authorNum = await assignAuthorNumberForCurrentIp();
+  const randomHeart = Math.random() < 0.5 ? '❤️' : '🩷';
   const newPost = {
    date: dateVal,
    title: titleVal,
    url: validUrl,
+   emoji: randomHeart,
    ipHash: currentIpHash,
    authorNum: authorNum,
    author: `쿠냥러${authorNum}`,
@@ -2330,34 +2832,48 @@ function syncAdminButton(){
  btn.textContent = isAdmin ? 'ADMIN ON' : 'ADMIN';
 }
 
-function handleAdminAuthClick(){
+function applyAdminStateUI(){
+ syncAdminButton();
+ applyIpBlockState();
+ renderAdminArchiveStudio();
+ renderBoardList();
+ if(activeDetailKey) openDateDetail(activeDetailKey);
+}
+
+async function handleAdminAuthClick(){
  const t = i18n[language];
  if(isAdmin){
   if(confirm(t.adminOffConfirm)){
    isAdmin = false;
    editingBoardId = null;
    editingDetailId = null;
+   editingArchiveDetailId = null;
    resetAdminArchiveForm();
    selectedPostIds.clear();
    sessionStorage.removeItem(SESSION_ADMIN_KEY);
-   syncAdminButton();
-   applyIpBlockState();
-   renderAdminArchiveStudio();
-   renderBoardList();
-   if(activeDetailKey) openDateDetail(activeDetailKey);
+   applyAdminStateUI();
   }
   return;
  }
- const input = prompt(t.adminPrompt);
- if(input === null) return;
- if(input === ADMIN_PASSWORD){
+
+ const targetHash = String(ADMIN_PASSWORD_HASH || '').trim().toLowerCase();
+ if(!targetHash){
+  const setupPw = prompt(t.adminSetupPrompt);
+  if(setupPw === null || !setupPw.trim()) return;
+  await generateAdminHashLine(setupPw.trim());
   isAdmin = true;
   sessionStorage.setItem(SESSION_ADMIN_KEY, '1');
-  syncAdminButton();
-  applyIpBlockState();
-  renderAdminArchiveStudio();
-  renderBoardList();
-  if(activeDetailKey) openDateDetail(activeDetailKey);
+  applyAdminStateUI();
+  return;
+ }
+
+ const input = prompt(t.adminPrompt);
+ if(input === null) return;
+ const inputHash = await sha256Full(ADMIN_SALT + input);
+ if(inputHash === targetHash){
+  isAdmin = true;
+  sessionStorage.setItem(SESSION_ADMIN_KEY, '1');
+  applyAdminStateUI();
  }else{
   alert(t.adminWrong);
  }
