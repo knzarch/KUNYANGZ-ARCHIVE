@@ -14,7 +14,7 @@ header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:
 .head{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:.09em;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
 .cat-g{position:relative;display:inline-block}
-.cat-ears{position:absolute;left:48%;bottom:46%;transform:translateX(-50%);width:.92em;height:.51em;fill:currentColor;pointer-events:none;overflow:visible}
+.cat-ears{position:absolute;left:49%;bottom:0;transform:translateX(-50%);width:.78em;height:.78em;fill:currentColor;pointer-events:none;overflow:visible}
 .languages{display:flex;gap:clamp(9px,2vw,24px);align-items:center}
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
@@ -46,6 +46,48 @@ main{padding:36px 0 70px}
 .social{width:37px;height:37px;border:1px solid #eadde3;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:#897985;transition:.2s}
 .social:hover{background:var(--soft);border-color:#e8b4c7;color:#c66f90}
 .social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Admin-only Official Archive Studio */
+.admin-archive-studio{margin-top:28px;background:#fff;border:1px solid #e9c5d3;padding:20px;box-shadow:0 6px 26px rgba(168,94,121,.05)}
+.admin-archive-studio[hidden]{display:none}
+.studio-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.studio-title-wrap{display:flex;align-items:center;gap:8px}
+.studio-badge{font:700 10px var(--mono);background:#fff0f5;color:#b96685;border:1px solid #e9b3c6;padding:3px 8px;border-radius:4px}
+.studio-title{font-size:15px;font-weight:700;color:var(--ink);margin:0}
+.studio-tools{display:flex;align-items:center;gap:6px}
+.studio-tool-btn{border:1px solid #eadde3;background:#fffafb;color:#8d7d86;font:500 10px var(--mono);padding:5px 9px;border-radius:3px;cursor:pointer}
+.studio-tool-btn:hover{background:var(--soft);border-color:#e7a9bf;color:#b96685}
+
+.studio-form{display:flex;flex-direction:column;gap:9px}
+.studio-grid-3{display:grid;grid-template-columns:145px 1fr 160px;gap:8px}
+.studio-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-media-bar{display:flex;gap:8px;align-items:center}
+.studio-file-label{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 13px;border:1px solid #e7c6d4;background:#fff5f9;color:#a85e79;font:600 11px var(--sans);cursor:pointer;white-space:nowrap;flex-shrink:0}
+.studio-file-label:hover{background:#ffebf3}
+.studio-textarea{width:100%;min-height:66px;border:1px solid var(--line);background:#fffafb;padding:9px 12px;font:12px var(--sans);line-height:1.6;color:var(--ink);outline:none;resize:vertical;border-radius:0}
+.studio-textarea:focus{border-color:#e7a9bf;background:#fff}
+.studio-thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.studio-thumbs:empty{display:none}
+.studio-thumb{position:relative;width:68px;height:68px;border:1px solid #eadde3;background:#fff7fa;overflow:hidden;display:flex;align-items:center;justify-content:center;font:9px var(--mono);color:#a85e79}
+.studio-thumb img{width:100%;height:100%;object-fit:cover}
+.studio-thumb-del{position:absolute;top:2px;right:2px;width:18px;height:18px;border:0;background:rgba(41,35,41,.75);color:#fff;font-size:11px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.studio-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px}
+.studio-hint{font-size:10px;color:var(--muted)}
+.studio-btns{display:flex;gap:7px}
+.studio-cancel-btn{height:38px;border:1px solid var(--line);background:#fff;color:#8d7d86;padding:0 14px;font:500 11px var(--sans);cursor:pointer}
+.studio-submit-btn{height:38px;border:1px solid #e59ab6;background:#fff0f5;color:#a85e79;padding:0 18px;font:700 11px var(--sans);cursor:pointer}
+.studio-submit-btn:hover{background:#ffe2ed}
+.studio-submit-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.studio-list-wrap{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.studio-list-head{display:flex;align-items:center;justify-content:space-between;font:600 11px var(--mono);color:#a85e79;margin-bottom:8px}
+.studio-list{max-height:240px;overflow-y:auto;display:flex;flex-direction:column}
+.studio-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+.studio-item:hover{background:#fff8fb}
+.studio-item-info{min-width:0;flex:1}
+.studio-item-top{display:flex;align-items:center;gap:7px;font:10px var(--mono);color:#c77d98;margin-bottom:2px}
+.studio-item-title{font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-item-sub{font:10px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 
 /* Bottom 2-column area */
 .bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin:42px 0 0;padding-top:28px;border-top:1px solid var(--line);align-items:start}
@@ -144,7 +186,10 @@ main{padding:36px 0 70px}
 body.detail-open > *:not(.detail-backdrop){display:none!important;visibility:hidden!important;pointer-events:none!important}
 .detail-page{position:relative;isolation:isolate;width:min(820px,100%);height:100%;min-height:0;background:#fffafb;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
 .detail-header{position:sticky;top:0;background:rgba(255,250,251,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.detail-header-left{display:flex;align-items:center;gap:10px}
 .detail-date{font:11px var(--mono);color:#c77d98;letter-spacing:.12em}
+.detail-add-btn{border:1px solid #e9b3c6;background:#fff0f5;color:#b96685;font:600 10px var(--sans);padding:4px 9px;border-radius:3px;cursor:pointer}
+.detail-add-btn:hover{background:#ffe1ec}
 .detail-close{border:0;background:none;font-size:25px;color:#9b8e97;cursor:pointer}
 .detail-body{padding:24px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fffafb}
 .detail-item{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:16px}
@@ -181,6 +226,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 
 @media(max-width:860px){
  .bottom-grid{grid-template-columns:1fr;gap:34px}
+ .studio-grid-3,.studio-grid-2{grid-template-columns:1fr}
 }
 @media(max-width:650px){
  .detail-body{padding:14px}
@@ -194,14 +240,14 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
  .search-result{grid-template-columns:85px 1fr;gap:8px;padding:13px 5px}
  .search-row{gap:5px}#clearSearch{padding:0 10px}
  .board-input-row,.edit-panel-row{grid-template-columns:1fr}
- .board-input,.board-input[type="date"],.board-submit{height:38px;min-height:38px;max-height:38px;font-size:12px}
+ .board-input,.board-input[type="date"],.board-submit,.studio-file-label,.studio-submit-btn,.studio-cancel-btn{height:38px;min-height:38px;max-height:38px;font-size:12px}
 }
 </style>
 </head>
 <body>
 <header>
  <div class="wrap head">
-  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 39 22" aria-hidden="true"><polygon points="6.8,16.5 4.2,4.2 14.2,11.2"/><polygon points="24.8,11.2 34.8,4.2 32.2,16.5"/></svg></span>Z</a>
+  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 100 100" aria-hidden="true"><path d="M 11,38 Q 5,22 3,6 Q 19,10 35,15 L 24,28 Z"/><path d="M 65,15 Q 81,10 97,6 Q 95,22 89,37 L 76,27 Z"/></svg></span>Z</a>
   <div class="languages" aria-label="Select language">
    <button class="lang active" data-lang="ko">KOR</button>
    <button class="lang" data-lang="en">ENG</button>
@@ -241,6 +287,60 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
    <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14M8 4v16M16 4v16"/></svg>
   </a>
  </div>
+
+ <!-- Admin-only Archive Registration & Management Panel -->
+ <section class="admin-archive-studio" id="adminArchiveStudio" hidden aria-label="Admin archive manager">
+  <div class="studio-header">
+   <div class="studio-title-wrap">
+    <span class="studio-badge">ADMIN ARCHIVE</span>
+    <h2 class="studio-title" id="studioFormHeading">아카이브 일정 등록</h2>
+   </div>
+   <div class="studio-tools">
+    <button type="button" class="studio-tool-btn" id="exportArchiveJsBtn">JS 백업 복사</button>
+   </div>
+  </div>
+
+  <form class="studio-form" id="adminArchiveForm" novalidate>
+   <div class="studio-grid-3">
+    <input class="board-input" id="admDate" type="date" required aria-label="날짜 선택">
+    <input class="board-input" id="admTitle" type="text" required placeholder="제목 (예: 리쿠 사쿠야 출국 프리뷰)" aria-label="제목">
+    <input class="board-input" id="admCategory" type="text" placeholder="카테고리 (선택 · 예: 공식, 직캠)" aria-label="카테고리">
+   </div>
+
+   <div class="studio-grid-2">
+    <input class="board-input" id="admUrl" type="url" placeholder="외부 링크 (X, YouTube, Instagram, TikTok 등 시청 가능)" aria-label="외부 링크">
+    <input class="board-input" id="admKeywords" type="text" placeholder="키워드 (쉼표로 구분 · 예: 리쿠, 사쿠야, 공항)" aria-label="키워드">
+   </div>
+
+   <div class="studio-media-bar">
+    <input class="board-input" id="admMediaUrl" type="text" placeholder="이미지 또는 영상 URL (여러 개는 쉼표로 구분, 또는 우측 파일 첨부)" aria-label="이미지 또는 영상 URL">
+    <label class="studio-file-label" for="admFileInput">+ 이미지/영상 파일
+     <input id="admFileInput" type="file" accept="image/*,video/*" multiple hidden>
+    </label>
+   </div>
+
+   <div class="studio-thumbs" id="admMediaThumbs"></div>
+
+   <textarea class="studio-textarea" id="admDesc" placeholder="설명 또는 메모 (선택)" aria-label="설명"></textarea>
+
+   <div class="studio-actions">
+    <span class="studio-hint">※ 등록 즉시 달력 해당 날짜와 키워드 검색에 반영됩니다.</span>
+    <div class="studio-btns">
+     <button type="button" class="studio-cancel-btn" id="admCancelEditBtn" hidden>수정 취소</button>
+     <button type="submit" class="studio-submit-btn" id="admSubmitBtn">달력에 등록</button>
+    </div>
+   </div>
+   <div class="board-msg" id="admStudioMsg" role="status"></div>
+  </form>
+
+  <div class="studio-list-wrap" id="studioListWrap" hidden>
+   <div class="studio-list-head">
+    <span>직접 등록한 아카이브 목록</span>
+    <span class="board-history-count" id="studioListCount">0</span>
+   </div>
+   <div class="studio-list" id="studioList"></div>
+  </div>
+ </section>
 
  <div class="bottom-grid">
   <!-- Bottom Left: Keyword Search -->
@@ -313,7 +413,13 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 
 <div class="detail-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-label="Archive detail">
  <section class="detail-page">
-  <div class="detail-header"><div class="detail-date" id="detailDate"></div><button class="detail-close" id="detailClose" aria-label="Close">×</button></div>
+  <div class="detail-header">
+   <div class="detail-header-left">
+    <div class="detail-date" id="detailDate"></div>
+    <button class="detail-add-btn" id="detailAddArchiveBtn" type="button" hidden>+ 이 날짜에 등록</button>
+   </div>
+   <button class="detail-close" id="detailClose" aria-label="Close">×</button>
+  </div>
   <div class="detail-body" id="detailBody"></div>
  </section>
 </div>
@@ -350,13 +456,15 @@ if (Array.isArray(window.ARCHIVE_FILES)) {
 const FIREBASE_DB_URL = "";
 const ADMIN_PASSWORD = "rksk2818";
 
-const ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
+const STATIC_ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
+const STORAGE_ADMIN_ARCHIVE_KEY = "kunyangz_admin_archive_v1";
 const STORAGE_POSTS_KEY = "kunyangz_community_posts_v1";
 const STORAGE_IPMAP_KEY = "kunyangz_ip_registry_v1";
 const STORAGE_BLOCKED_KEY = "kunyangz_blocked_ips_v1";
 const STORAGE_DEVICE_KEY = "kunyangz_device_fallback_v1";
 const SESSION_ADMIN_KEY = "kunyangz_admin_authed_v1";
 
+let ADMIN_ARCHIVE_ITEMS = [];
 let COMMUNITY_POSTS = [];
 let IP_REGISTRY = {};
 let BLOCKED_IPS = {};
@@ -365,7 +473,13 @@ let isAdmin = sessionStorage.getItem(SESSION_ADMIN_KEY) === "1";
 let activeDetailKey = null;
 let editingBoardId = null;
 let editingDetailId = null;
+let editingAdminArchiveId = null;
+let uploadedStudioMedia = [];
 const selectedPostIds = new Set();
+
+function getAllOfficialArchiveItems(){
+ return [...STATIC_ARCHIVE_ITEMS, ...ADMIN_ARCHIVE_ITEMS];
+}
 
 const i18n = {
  ko: {
@@ -628,12 +742,14 @@ function applyIpBlockState(){
 function safeUrl(value){
  const raw = String(value ?? '').trim();
  if(!raw || raw.startsWith('#')) return '';
+ if(/^data:(image|video)\/[a-z0-9.+-]+;base64,/i.test(raw)) return raw;
  try{
   const u = new URL(raw, window.location.href);
   return ['http:','https:'].includes(u.protocol) ? u.href : '';
  }catch(e){ return ''; }
 }
 function isSelfUrl(url){
+ if(/^data:(image|video)\//i.test(url)) return false;
  try{
   const u = new URL(url), cur = new URL(window.location.href);
   const norm = p => p.replace(/\/index\.html$/i,'/').replace(/\/+$/,'') || '/';
@@ -643,7 +759,7 @@ function isSelfUrl(url){
 
 function normalizeUrlForDedup(rawValue){
  const url = safeUrl(rawValue);
- if(!url || isSelfUrl(url)) return '';
+ if(!url || isSelfUrl(url) || url.startsWith('data:')) return '';
  try{
   const u = new URL(url);
   let host = u.hostname.replace(/^(www\.|m\.|mobile\.)/i, '').toLowerCase();
@@ -676,7 +792,7 @@ function isDuplicateUrl(rawUrl, excludePostId = null){
  const targetNorm = normalizeUrlForDedup(rawUrl);
  if(!targetNorm) return false;
 
- for(const item of ARCHIVE_ITEMS){
+ for(const item of getAllOfficialArchiveItems()){
   const candidates = [item.url, item.video, item.videoEmbed];
   for(const c of candidates){
    if(c && normalizeUrlForDedup(c) === targetNorm) return true;
@@ -736,20 +852,28 @@ async function loadCommunityData(){
  const db = cleanDbBase();
  if(db){
   try{
-   const [postsRes, ipRes, blockedRes] = await Promise.all([
+   const [postsRes, ipRes, blockedRes, archiveRes] = await Promise.all([
     fetch(`${db}/posts.json`),
     fetch(`${db}/ipRegistry.json`),
-    fetch(`${db}/blockedIps.json`)
+    fetch(`${db}/blockedIps.json`),
+    fetch(`${db}/adminArchive.json`)
    ]);
    const postsObj = postsRes.ok ? await postsRes.json() : null;
    const ipObj = ipRes.ok ? await ipRes.json() : null;
    const blockedObj = blockedRes.ok ? await blockedRes.json() : null;
+   const archiveObj = archiveRes.ok ? await archiveRes.json() : null;
+
    COMMUNITY_POSTS = postsObj
     ? Object.entries(postsObj).map(([id, val]) => ({id, ...val})).filter(p => p && p.date && p.url)
     : [];
+   ADMIN_ARCHIVE_ITEMS = archiveObj
+    ? Object.entries(archiveObj).map(([id, val]) => ({id, isAdminCustom: true, ...val})).filter(a => a && a.date && a.title)
+    : [];
    IP_REGISTRY = (ipObj && typeof ipObj === 'object') ? ipObj : {};
    BLOCKED_IPS = (blockedObj && typeof blockedObj === 'object') ? blockedObj : {};
+
    COMMUNITY_POSTS.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+   ADMIN_ARCHIVE_ITEMS.sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
    updateAuthorBadge();
    applyIpBlockState();
    return;
@@ -759,18 +883,293 @@ async function loadCommunityData(){
  try{
   const rawPosts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || '[]');
   COMMUNITY_POSTS = Array.isArray(rawPosts) ? rawPosts : [];
+  const rawAdminArchive = JSON.parse(localStorage.getItem(STORAGE_ADMIN_ARCHIVE_KEY) || '[]');
+  ADMIN_ARCHIVE_ITEMS = Array.isArray(rawAdminArchive) ? rawAdminArchive.map(a => ({isAdminCustom: true, ...a})) : [];
   const rawIp = JSON.parse(localStorage.getItem(STORAGE_IPMAP_KEY) || '{}');
   IP_REGISTRY = (rawIp && typeof rawIp === 'object') ? rawIp : {};
   const rawBlocked = JSON.parse(localStorage.getItem(STORAGE_BLOCKED_KEY) || '{}');
   BLOCKED_IPS = (rawBlocked && typeof rawBlocked === 'object') ? rawBlocked : {};
  }catch(e){
   COMMUNITY_POSTS = [];
+  ADMIN_ARCHIVE_ITEMS = [];
   IP_REGISTRY = {};
   BLOCKED_IPS = {};
  }
  COMMUNITY_POSTS.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+ ADMIN_ARCHIVE_ITEMS.sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
  updateAuthorBadge();
  applyIpBlockState();
+}
+
+/* 관리자 공식 아카이브 저장 / 수정 / 삭제 */
+async function saveAdminArchiveItem(item, editId = null){
+ const db = cleanDbBase();
+ if(db){
+  if(editId){
+   const res = await fetch(`${db}/adminArchive/${encodeURIComponent(editId)}.json`, {
+    method: 'PATCH',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(item)
+   });
+   if(!res.ok) throw new Error('DB archive update failed');
+   const idx = ADMIN_ARCHIVE_ITEMS.findIndex(a => a.id === editId);
+   if(idx !== -1) ADMIN_ARCHIVE_ITEMS[idx] = {...ADMIN_ARCHIVE_ITEMS[idx], ...item, isAdminCustom: true};
+  }else{
+   const res = await fetch(`${db}/adminArchive.json`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(item)
+   });
+   if(!res.ok) throw new Error('DB archive create failed');
+   const data = await res.json();
+   ADMIN_ARCHIVE_ITEMS.unshift({id: data.name, isAdminCustom: true, ...item});
+  }
+  ADMIN_ARCHIVE_ITEMS.sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+  return;
+ }
+
+ if(editId){
+  const idx = ADMIN_ARCHIVE_ITEMS.findIndex(a => a.id === editId);
+  if(idx !== -1) ADMIN_ARCHIVE_ITEMS[idx] = {...ADMIN_ARCHIVE_ITEMS[idx], ...item, isAdminCustom: true};
+ }else{
+  const newId = 'adm_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+  ADMIN_ARCHIVE_ITEMS.unshift({id: newId, isAdminCustom: true, ...item});
+ }
+ ADMIN_ARCHIVE_ITEMS.sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+ localStorage.setItem(STORAGE_ADMIN_ARCHIVE_KEY, JSON.stringify(ADMIN_ARCHIVE_ITEMS));
+}
+
+async function deleteAdminArchiveItem(itemId){
+ if(!itemId) return;
+ const db = cleanDbBase();
+ if(db){
+  const res = await fetch(`${db}/adminArchive/${encodeURIComponent(itemId)}.json`, {method: 'DELETE'});
+  if(!res.ok) throw new Error('DB archive delete failed');
+ }
+ ADMIN_ARCHIVE_ITEMS = ADMIN_ARCHIVE_ITEMS.filter(a => a.id !== itemId);
+ if(editingAdminArchiveId === itemId) resetAdminArchiveForm();
+ if(!db) localStorage.setItem(STORAGE_ADMIN_ARCHIVE_KEY, JSON.stringify(ADMIN_ARCHIVE_ITEMS));
+ renderAdminArchiveStudio();
+ renderCalendar();
+ renderSearch();
+ if(activeDetailKey) openDateDetail(activeDetailKey);
+}
+
+/* 이미지/영상 파일 최적화 첨부 유틸 */
+function compressImageToDataUrl(file){
+ return new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onerror = reject;
+  reader.onload = () => {
+   const img = new Image();
+   img.onerror = () => resolve(reader.result);
+   img.onload = () => {
+    const maxDim = 1200;
+    let w = img.width, h = img.height;
+    if(w > maxDim || h > maxDim){
+     if(w >= h){ h = Math.round(h * (maxDim / w)); w = maxDim; }
+     else{ w = Math.round(w * (maxDim / h)); h = maxDim; }
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    resolve(canvas.toDataURL('image/jpeg', 0.82));
+   };
+   img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
+function readSmallVideoAsDataUrl(file){
+ return new Promise((resolve, reject) => {
+  if(file.size > 6 * 1024 * 1024){
+   reject(new Error('영상 파일은 6MB 이하만 직접 첨부 가능하며, 대용량 영상은 외부 링크(YouTube/X 등)로 등록해 주세요.'));
+   return;
+  }
+  const reader = new FileReader();
+  reader.onerror = reject;
+  reader.onload = () => resolve(reader.result);
+  reader.readAsDataURL(file);
+ });
+}
+
+function renderStudioMediaThumbs(){
+ const box = $('admMediaThumbs');
+ box.innerHTML = '';
+ uploadedStudioMedia.forEach((item, idx) => {
+  const chip = document.createElement('div');
+  chip.className = 'studio-thumb';
+  if(item.kind === 'image'){
+   const img = document.createElement('img');
+   img.src = item.src;
+   img.alt = item.name || '첨부 이미지';
+   chip.appendChild(img);
+  }else{
+   chip.textContent = 'VIDEO';
+  }
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'studio-thumb-del';
+  del.textContent = '×';
+  del.title = '첨부 제거';
+  del.addEventListener('click', () => {
+   uploadedStudioMedia.splice(idx, 1);
+   renderStudioMediaThumbs();
+  });
+  chip.appendChild(del);
+  box.appendChild(chip);
+ });
+}
+
+function showStudioMsg(type, text){
+ const box = $('admStudioMsg');
+ box.className = 'board-msg ' + type;
+ box.textContent = text;
+}
+function clearStudioMsg(){
+ const box = $('admStudioMsg');
+ box.className = 'board-msg';
+ box.textContent = '';
+}
+
+function resetAdminArchiveForm(){
+ editingAdminArchiveId = null;
+ $('studioFormHeading').textContent = '아카이브 일정 등록';
+ $('admSubmitBtn').textContent = '달력에 등록';
+ $('admCancelEditBtn').hidden = true;
+ $('admTitle').value = '';
+ $('admCategory').value = '';
+ $('admUrl').value = '';
+ $('admKeywords').value = '';
+ $('admMediaUrl').value = '';
+ $('admDesc').value = '';
+ uploadedStudioMedia = [];
+ renderStudioMediaThumbs();
+ clearStudioMsg();
+}
+
+function startEditAdminArchiveItem(item){
+ if(!item || !item.id) return;
+ editingAdminArchiveId = item.id;
+ $('studioFormHeading').textContent = '아카이브 일정 수정';
+ $('admSubmitBtn').textContent = '수정 저장';
+ $('admCancelEditBtn').hidden = false;
+
+ $('admDate').value = item.date || '';
+ $('admTitle').value = item.title || '';
+ $('admCategory').value = item.category || '';
+ $('admUrl').value = item.url || '';
+ $('admKeywords').value = Array.isArray(item.keywords) ? item.keywords.join(', ') : '';
+ $('admDesc').value = item.description || '';
+
+ const imgs = [].concat(item.image || [], item.images || []).filter(Boolean);
+ const vids = item.video ? [item.video] : [];
+ const allMedia = [...imgs, ...vids];
+
+ uploadedStudioMedia = [];
+ const urlMedia = [];
+ allMedia.forEach(src => {
+  if(String(src).startsWith('data:image/')){
+   uploadedStudioMedia.push({kind: 'image', src, name: '첨부 이미지'});
+  }else if(String(src).startsWith('data:video/')){
+   uploadedStudioMedia.push({kind: 'video', src, name: '첨부 영상'});
+  }else{
+   urlMedia.push(src);
+  }
+ });
+ $('admMediaUrl').value = urlMedia.join(', ');
+ renderStudioMediaThumbs();
+ clearStudioMsg();
+
+ if(activeDetailKey) closeDateDetail();
+ $('adminArchiveStudio').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function renderAdminArchiveStudio(){
+ const studio = $('adminArchiveStudio');
+ if(!isAdmin){
+  studio.hidden = true;
+  return;
+ }
+ studio.hidden = false;
+
+ const listWrap = $('studioListWrap');
+ const listEl = $('studioList');
+ $('studioListCount').textContent = `${ADMIN_ARCHIVE_ITEMS.length}`;
+
+ if(!ADMIN_ARCHIVE_ITEMS.length){
+  listWrap.hidden = true;
+  listEl.innerHTML = '';
+  return;
+ }
+
+ listWrap.hidden = false;
+ listEl.innerHTML = '';
+ ADMIN_ARCHIVE_ITEMS.forEach(item => {
+  const row = document.createElement('div');
+  row.className = 'studio-item';
+
+  const info = document.createElement('div');
+  info.className = 'studio-item-info';
+
+  const top = document.createElement('div');
+  top.className = 'studio-item-top';
+  top.textContent = [item.date ? item.date.replaceAll('-', '.') : '', item.category || ''].filter(Boolean).join(' · ');
+
+  const title = document.createElement('div');
+  title.className = 'studio-item-title';
+  title.textContent = item.title || '';
+
+  const sub = document.createElement('div');
+  sub.className = 'studio-item-sub';
+  const kwText = Array.isArray(item.keywords) && item.keywords.length ? `#${item.keywords.join(' #')}` : '';
+  sub.textContent = [kwText, item.url || ''].filter(Boolean).join(' · ');
+
+  info.appendChild(top);
+  info.appendChild(title);
+  if(sub.textContent) info.appendChild(sub);
+  row.appendChild(info);
+
+  row.addEventListener('click', () => {
+   if(item.date){
+    const d = parseDate(item.date);
+    current = new Date(d.getFullYear(), d.getMonth(), 1);
+    renderCalendar();
+    openDateDetail(item.date);
+   }
+  });
+
+  const actions = document.createElement('div');
+  actions.className = 'board-item-actions';
+
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'board-edit-btn';
+  editBtn.textContent = '수정';
+  editBtn.addEventListener('click', e => {
+   e.stopPropagation();
+   startEditAdminArchiveItem(item);
+  });
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'board-del-btn';
+  delBtn.textContent = '삭제';
+  delBtn.addEventListener('click', e => {
+   e.stopPropagation();
+   if(confirm(`"${item.title}" 항목을 삭제하시겠습니까?`)){
+    deleteAdminArchiveItem(item.id);
+   }
+  });
+
+  actions.appendChild(editBtn);
+  actions.appendChild(delBtn);
+  row.appendChild(actions);
+  listEl.appendChild(row);
+ });
 }
 
 async function assignAuthorNumberForCurrentIp(){
@@ -925,7 +1324,7 @@ async function unblockUserIp(ipHash){
 
 function itemsForDate(key){
  const t = i18n[language];
- const official = ARCHIVE_ITEMS.filter(item => item.date === key);
+ const official = getAllOfficialArchiveItems().filter(item => item.date === key);
  const fanPosts = COMMUNITY_POSTS
   .filter(post => post.date === key)
   .map(post => {
@@ -961,7 +1360,7 @@ function resolveMediaSource(rawValue){
  const url = safeUrl(rawValue);
  if(!url || isSelfUrl(url)) return null;
 
- if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) return {type:'video-file', src:url};
+ if(/^data:video\//i.test(url) || /\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) return {type:'video-file', src:url};
 
  try{
   const u = new URL(url);
@@ -1159,6 +1558,10 @@ function openDateDetail(key){
  const t = i18n[language];
  const [yy,mm,dd] = key.split('-');
  $('detailDate').textContent = `${yy}.${mm}.${dd}`;
+
+ const addBtn = $('detailAddArchiveBtn');
+ addBtn.hidden = !isAdmin;
+
  const items = itemsForDate(key);
  if(!items.length){
   $('detailBody').innerHTML = '<div class="detail-empty">등록된 콘텐츠가 없습니다.</div>';
@@ -1175,8 +1578,33 @@ function openDateDetail(key){
    const metaEl = card.querySelector('.detail-meta');
    const metaSpan = card.querySelector('.detail-meta-text');
    if(metaText) metaSpan.textContent = metaText;
-   else if(!item.isCommunity || !isAdmin) metaEl.remove();
+   else if(!(isAdmin && item.id)) metaEl.remove();
 
+   // 관리자 모드: 직접 등록한 아카이브 일정 수정/삭제 버튼
+   if(!item.isCommunity && item.isAdminCustom && isAdmin && item.id){
+    const adminBtns = document.createElement('div');
+    adminBtns.className = 'board-item-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'board-edit-btn';
+    editBtn.textContent = t.editBtn;
+    editBtn.addEventListener('click', () => startEditAdminArchiveItem(item));
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'board-del-btn';
+    delBtn.textContent = t.deleteBtn;
+    delBtn.addEventListener('click', () => {
+     if(confirm(`"${item.title}" 항목을 삭제하시겠습니까?`)) deleteAdminArchiveItem(item.id);
+    });
+
+    adminBtns.appendChild(editBtn);
+    adminBtns.appendChild(delBtn);
+    metaEl.appendChild(adminBtns);
+   }
+
+   // 관리자 모드: 쿠냥러 게시판 글 수정/IP차단/삭제 버튼
    if(item.isCommunity && isAdmin && item.id){
     const adminBtns = document.createElement('div');
     adminBtns.className = 'board-item-actions';
@@ -1262,7 +1690,7 @@ function openDateDetail(key){
    renderEmbeddedMedia(media, resolved, item.title);
 
    const actions = card.querySelector('.detail-actions'), link = safeUrl(item.url || '');
-   if(link && !isSelfUrl(link)){
+   if(link && !isSelfUrl(link) && !link.startsWith('data:')){
     const a = document.createElement('a');
     a.className = 'detail-link';
     a.href = link;
@@ -1342,7 +1770,7 @@ function renderSearch(forcedQuery){
  if(!q){ container.innerHTML = `<div class="search-empty">${t.empty}</div>`; return; }
 
  const allItems = [
-  ...ARCHIVE_ITEMS,
+  ...getAllOfficialArchiveItems(),
   ...COMMUNITY_POSTS.map(p => {
    const authorName = formatAuthorLabel(p);
    return {
@@ -1379,14 +1807,12 @@ function renderSearch(forcedQuery){
  });
 }
 
-/* 관리자 전용: 사용자 선택 드롭다운 & 차단된 사용자 목록 렌더링 */
 function renderAdminUserControls(){
  const t = i18n[language];
  const selectEl = $('adminUserSelect');
  const banBtn = $('adminBanUserBtn');
  const blockedBox = $('blockedUsersBox');
 
- // IP_REGISTRY 및 COMMUNITY_POSTS에서 고유 사용자 수집
  const userMap = new Map();
  Object.entries(IP_REGISTRY).forEach(([ipHash, num]) => {
   userMap.set(ipHash, {ipHash, authorNum: Number(num)});
@@ -1419,7 +1845,6 @@ function renderAdminUserControls(){
  banBtn.textContent = t.blockBtn;
  banBtn.disabled = !selectEl.value;
 
- // 차단된 사용자 칩 표시
  const blockedEntries = Object.entries(BLOCKED_IPS || {});
  if(!blockedEntries.length){
   blockedBox.hidden = true;
@@ -1473,7 +1898,6 @@ function updateBulkSelectionUI(){
  bulkBtn.disabled = count === 0;
 }
 
-/* 관리자 전용 업로드 히스토리 렌더링 (일괄 삭제 + 수정 + IP 차단) */
 function renderBoardList(){
  const wrap = $('boardListWrap');
  const listEl = $('boardList');
@@ -1671,6 +2095,136 @@ function renderText(){
  renderBoardList();
 }
 
+/* 관리자 아카이브 파일 첨부 및 등록 폼 이벤트 */
+$('admFileInput').addEventListener('change', async e => {
+ clearStudioMsg();
+ const files = Array.from(e.target.files || []);
+ if(!files.length) return;
+ for(const file of files){
+  try{
+   if(file.type.startsWith('image/')){
+    const dataUrl = await compressImageToDataUrl(file);
+    uploadedStudioMedia.push({kind: 'image', src: dataUrl, name: file.name});
+   }else if(file.type.startsWith('video/')){
+    const dataUrl = await readSmallVideoAsDataUrl(file);
+    uploadedStudioMedia.push({kind: 'video', src: dataUrl, name: file.name});
+   }
+  }catch(err){
+   showStudioMsg('error', err.message || '파일 처리 중 오류가 발생했습니다.');
+  }
+ }
+ e.target.value = '';
+ renderStudioMediaThumbs();
+});
+
+$('admCancelEditBtn').addEventListener('click', () => resetAdminArchiveForm());
+
+$('detailAddArchiveBtn').addEventListener('click', () => {
+ const targetDate = activeDetailKey;
+ closeDateDetail();
+ resetAdminArchiveForm();
+ if(targetDate) $('admDate').value = targetDate;
+ $('adminArchiveStudio').scrollIntoView({behavior: 'smooth', block: 'start'});
+ $('admTitle').focus();
+});
+
+$('exportArchiveJsBtn').addEventListener('click', async () => {
+ const cleanList = ADMIN_ARCHIVE_ITEMS.map(({id, isAdminCustom, createdAt, ...rest}) => rest);
+ const code = `window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat(${JSON.stringify(cleanList, null, 2)});\n`;
+ try{
+  await navigator.clipboard.writeText(code);
+  showStudioMsg('success', '직접 등록한 아카이브 데이터가 JS 코드로 클립보드에 복사되었습니다.');
+ }catch(e){
+  prompt('아래 코드를 복사해 보관하세요:', code);
+ }
+});
+
+$('adminArchiveForm').addEventListener('submit', async e => {
+ e.preventDefault();
+ clearStudioMsg();
+
+ const dateVal = ($('admDate').value || '').trim();
+ const titleVal = ($('admTitle').value || '').trim();
+ const categoryVal = ($('admCategory').value || '').trim();
+ const rawUrlVal = ($('admUrl').value || '').trim();
+ const keywordsRaw = ($('admKeywords').value || '').trim();
+ const mediaUrlRaw = ($('admMediaUrl').value || '').trim();
+ const descVal = ($('admDesc').value || '').trim();
+
+ if(!dateVal || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)){
+  showStudioMsg('error', '날짜를 선택해 주세요.');
+  $('admDate').focus();
+  return;
+ }
+ if(!titleVal){
+  showStudioMsg('error', '제목을 입력해 주세요.');
+  $('admTitle').focus();
+  return;
+ }
+
+ let validUrl = '';
+ if(rawUrlVal){
+  validUrl = safeUrl(rawUrlVal);
+  if(!validUrl || isSelfUrl(validUrl)){
+   showStudioMsg('error', '올바른 외부 링크(http:// 또는 https://)를 입력해 주세요.');
+   $('admUrl').focus();
+   return;
+  }
+ }
+
+ const images = [];
+ let video = '';
+
+ mediaUrlRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).forEach(entry => {
+  const u = safeUrl(entry);
+  if(!u || isSelfUrl(u)) return;
+  if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(u) && !video) video = u;
+  else images.push(u);
+ });
+
+ uploadedStudioMedia.forEach(m => {
+  if(m.kind === 'image') images.push(m.src);
+  else if(m.kind === 'video' && !video) video = m.src;
+ });
+
+ const keywords = keywordsRaw
+  ? keywordsRaw.split(',').map(k => k.trim()).filter(Boolean)
+  : [];
+
+ const payload = {
+  date: dateVal,
+  title: titleVal,
+  category: categoryVal,
+  url: validUrl,
+  images: images,
+  video: video,
+  keywords: keywords,
+  description: descVal,
+  createdAt: Date.now()
+ };
+
+ const submitBtn = $('admSubmitBtn');
+ submitBtn.disabled = true;
+
+ try{
+  const wasEdit = Boolean(editingAdminArchiveId);
+  await saveAdminArchiveItem(payload, editingAdminArchiveId);
+  resetAdminArchiveForm();
+  $('admDate').value = dateVal;
+  showStudioMsg('success', wasEdit ? '수정되었습니다!' : '달력에 등록되었습니다!');
+
+  const d = parseDate(dateVal);
+  current = new Date(d.getFullYear(), d.getMonth(), 1);
+  renderCalendar();
+  renderAdminArchiveStudio();
+  renderSearch();
+ }catch(err){
+  showStudioMsg('error', '저장 중 오류가 발생했습니다. 이미지 용량이 너무 큰 경우 줄여서 다시 시도해 주세요.');
+ }finally{
+  submitBtn.disabled = false;
+ }
+});
+
 /* 일괄 선택 & 일괄 삭제 이벤트 */
 $('selectAllPosts').addEventListener('change', e => {
  if(e.target.checked){
@@ -1783,10 +2337,12 @@ function handleAdminAuthClick(){
    isAdmin = false;
    editingBoardId = null;
    editingDetailId = null;
+   resetAdminArchiveForm();
    selectedPostIds.clear();
    sessionStorage.removeItem(SESSION_ADMIN_KEY);
    syncAdminButton();
    applyIpBlockState();
+   renderAdminArchiveStudio();
    renderBoardList();
    if(activeDetailKey) openDateDetail(activeDetailKey);
   }
@@ -1799,6 +2355,7 @@ function handleAdminAuthClick(){
   sessionStorage.setItem(SESSION_ADMIN_KEY, '1');
   syncAdminButton();
   applyIpBlockState();
+  renderAdminArchiveStudio();
   renderBoardList();
   if(activeDetailKey) openDateDetail(activeDetailKey);
  }else{
@@ -1831,13 +2388,16 @@ document.querySelectorAll('.lang').forEach(btn => btn.addEventListener('click', 
  syncAdminButton();
  const todayStr = dateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
  $('postDate').value = todayStr;
+ $('admDate').value = todayStr;
 
  renderCalendar();
  renderText();
+ renderAdminArchiveStudio();
 
  currentIpHash = await detectVisitorIpHash();
  await loadCommunityData();
  renderCalendar();
+ renderAdminArchiveStudio();
  renderBoardList();
  renderSearch();
 })();
