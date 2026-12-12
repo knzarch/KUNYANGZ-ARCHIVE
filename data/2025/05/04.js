@@ -2,7 +2,7 @@
 window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   {
     "date": "2025-05-04",
-    "title": "https://www.youtube.com/shorts/6cqugUjFyX8",
+    "title": "愛♡WISH",
     "category": "sns",
     "platform": "youtube",
     "keywords": [
