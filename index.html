@@ -41,7 +41,8 @@ main{padding:36px 0 70px}
 .event-list{display:flex;flex-direction:column;gap:4px;margin-top:7px}
 .event{font-size:10px;line-height:1.45;padding:4px 6px;border-radius:3px;background:#fff0f5;color:#a85e79;overflow-wrap:anywhere;white-space:pre-wrap}
 .event:nth-child(2){background:#f8f1f6;color:#887187}.event:nth-child(3){background:#f2f3f8;color:#72758e}
-.event.community{background:#f5f0fb;color:#7b6399;border-left:2px solid #d5b8ec}
+/* Community board posts: distinct rose-pink tone separate from admin pastel pink */
+.event.community,.event.community:nth-child(2),.event.community:nth-child(3){background:#ffdce8;color:#b53864;border-left:2.5px solid #e86f9a;font-weight:600}
 .socials{display:flex;gap:11px;align-items:center;margin-top:20px}
 .social{width:37px;height:37px;border:1px solid #eadde3;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:#897985;transition:.2s}
 .social:hover{background:var(--soft);border-color:#e8b4c7;color:#c66f90}
@@ -66,13 +67,15 @@ main{padding:36px 0 70px}
 /* Kunyangz Community Board (Bottom Right) */
 .board-card{background:#fff;border:1px solid #eadde3;padding:18px;box-shadow:0 5px 24px rgba(80,40,55,.02)}
 .board-form-title{font-size:13px;font-weight:700;color:#a85e79;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
-.board-author-badge{font:10px var(--mono);background:var(--soft);color:#b96685;padding:3px 8px;border-radius:999px;border:1px solid #efdce4}
+.board-author-badge{font:600 10px var(--mono);background:#ffe4ee;color:#b53864;padding:3px 9px;border-radius:999px;border:1px solid #f7c3d6}
 .board-inputs{display:flex;flex-direction:column;gap:8px}
 .board-input-row{display:grid;grid-template-columns:142px 1fr;gap:8px}
-.board-input{width:100%;min-width:0;border:1px solid var(--line);background:#fffafb;padding:10px 12px;font:11px var(--sans);color:var(--ink);outline:none}
+.board-input{width:100%;min-width:0;height:38px;min-height:38px;max-height:38px;border:1px solid var(--line);background:#fffafb;padding:0 12px;font:12px var(--sans);line-height:36px;color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+.board-input[type="date"]{display:block;line-height:normal}
+.board-input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .board-input:focus{border-color:#e7a9bf;background:#fff}
 .board-submit-row{display:flex;gap:8px}
-.board-submit{border:1px solid #e9b3c6;background:var(--soft);color:#b96685;padding:0 16px;font:600 11px var(--sans);cursor:pointer;white-space:nowrap;transition:.15s}
+.board-submit{height:38px;border:1px solid #e9b3c6;background:var(--soft);color:#b96685;padding:0 16px;font:600 11px var(--sans);cursor:pointer;white-space:nowrap;transition:.15s}
 .board-submit:hover{background:#fbe3ec}
 .board-submit:disabled{opacity:.55;cursor:not-allowed}
 .board-warning{margin:8px 0 0;font-size:10px;line-height:1.55;color:#a7959f}
@@ -80,22 +83,33 @@ main{padding:36px 0 70px}
 .board-msg.error{display:block;background:#fff1f3;border:1px solid #f4c2cc;color:#c24763}
 .board-msg.success{display:block;background:#f4fbf7;border:1px solid #c9ebd7;color:#2f7d54}
 
-/* Admin-only Board History */
+/* Admin-only Board History & Edit Controls */
 .board-list-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .board-list-wrap[hidden]{display:none}
 .board-history-head{display:flex;align-items:center;justify-content:space-between;font:600 11px var(--mono);color:#a85e79;margin-bottom:8px}
 .board-history-count{font:10px var(--mono);color:#9b8e97;background:#fff8fa;border:1px solid var(--line);padding:2px 7px;border-radius:999px}
-.board-list{max-height:300px;overflow-y:auto;display:flex;flex-direction:column}
+.board-list{max-height:340px;overflow-y:auto;display:flex;flex-direction:column}
 .board-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
 .board-item:hover{background:#fff7fa}
+.board-item.editing{background:#fff9fb;cursor:default}
 .board-item-main{min-width:0;flex:1}
 .board-item-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
-.board-nick{font:600 10px var(--mono);color:#8d64b8;background:#f5f0fb;padding:2px 7px;border-radius:3px}
+.board-nick{font:600 10px var(--mono);color:#b53864;background:#ffe4ee;border:1px solid #f7c3d6;padding:2px 7px;border-radius:3px}
 .board-date{font:10px var(--mono);color:#c77d98}
 .board-item-title{font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board-item-url{font:10px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-.board-del-btn{border:1px solid #f2c4ce;background:#fff3f5;color:#c64b66;font:500 10px var(--sans);padding:4px 8px;border-radius:3px;cursor:pointer;flex-shrink:0}
+.board-item-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.board-edit-btn{border:1px solid #e7c6d4;background:#fff8fb;color:#a85e79;font:500 10px var(--sans);padding:4px 8px;border-radius:3px;cursor:pointer}
+.board-edit-btn:hover{background:#ffedf4}
+.board-del-btn{border:1px solid #f2c4ce;background:#fff3f5;color:#c64b66;font:500 10px var(--sans);padding:4px 8px;border-radius:3px;cursor:pointer}
 .board-del-btn:hover{background:#ffe3e8}
+.edit-panel{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.edit-panel-row{display:grid;grid-template-columns:138px 1fr;gap:7px}
+.edit-panel-actions{display:flex;justify-content:flex-end;gap:6px}
+.edit-save-btn{border:1px solid #e86f9a;background:#ffdce8;color:#b53864;font:600 10px var(--sans);padding:5px 11px;border-radius:3px;cursor:pointer}
+.edit-save-btn:hover{background:#ffcee0}
+.edit-cancel-btn{border:1px solid var(--line);background:#fff;color:#8d7d86;font:500 10px var(--sans);padding:5px 10px;border-radius:3px;cursor:pointer}
+.edit-err{font-size:10px;color:#c24763}
 
 /* Date detail page */
 .detail-backdrop{position:fixed;inset:0;background:#fffafb;display:none;align-items:stretch;justify-content:center;padding:0;overflow:hidden;z-index:99999;isolation:isolate}
@@ -107,7 +121,8 @@ body.detail-open > *:not(.detail-backdrop){display:none!important;visibility:hid
 .detail-close{border:0;background:none;font-size:25px;color:#9b8e97;cursor:pointer}
 .detail-body{padding:24px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fffafb}
 .detail-item{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:16px}
-.detail-item.community-card{border-left:3px solid #d5b8ec}
+.detail-item.community-card{border-left:3.5px solid #e86f9a;background:#fff9fb}
+.detail-item.community-card .detail-meta{color:#c44572}
 .detail-item h3{font-size:18px;margin:0 0 8px}
 .detail-meta{font:10px var(--mono);color:#c77d98;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .detail-description{font-size:12px;line-height:1.9;color:#786c74;white-space:pre-wrap;margin:0 0 15px}
@@ -140,7 +155,8 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
  .calendar-top{margin:10px 0 18px}.month-nav{font-size:24px;padding:4px 6px}
  .search-result{grid-template-columns:85px 1fr;gap:8px;padding:13px 5px}
  .search-row{gap:5px}#clearSearch{padding:0 10px}
- .board-input-row{grid-template-columns:1fr}
+ .board-input-row,.edit-panel-row{grid-template-columns:1fr}
+ .board-input,.board-input[type="date"],.board-submit{height:38px;min-height:38px;max-height:38px;font-size:12px}
 }
 </style>
 </head>
@@ -209,7 +225,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
    <div class="board-card">
     <div class="board-form-title">
      <span id="boardFormTitle">게시글 작성</span>
-     <span class="board-author-badge" id="myAuthorBadge">쿠냥러</span>
+     <span class="board-author-badge" id="myAuthorBadge">쿠냥러1</span>
     </div>
     <form class="board-inputs" id="boardForm" novalidate>
      <div class="board-input-row">
@@ -264,7 +280,7 @@ if (Array.isArray(window.ARCHIVE_FILES)) {
 </script>
 <script>
 const FIREBASE_DB_URL = "";
-const ADMIN_PASSWORD = "kunyangz1234";
+const ADMIN_PASSWORD = "rksk2818";
 
 const ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
 const STORAGE_POSTS_KEY = "kunyangz_community_posts_v1";
@@ -275,9 +291,10 @@ const SESSION_ADMIN_KEY = "kunyangz_admin_authed_v1";
 let COMMUNITY_POSTS = [];
 let IP_REGISTRY = {};
 let currentIpHash = "";
-let currentAuthorLabel = "쿠냥러";
 let isAdmin = sessionStorage.getItem(SESSION_ADMIN_KEY) === "1";
 let activeDetailKey = null;
+let editingBoardId = null;
+let editingDetailId = null;
 
 const i18n = {
  ko: {
@@ -293,6 +310,7 @@ const i18n = {
   boardSubtitle: '직캠이나 팬싸 후기 등 외부 링크를 올리면 달력 해당 날짜에도 함께 표시돼요.',
   boardFormTitle: '게시글 작성',
   boardHistoryTitle: '업로드 히스토리',
+  authorPrefix: '쿠냥러',
   postDateLabel: '날짜 선택',
   postTitlePlaceholder: '제목 또는 한줄 설명 (선택)',
   postUrlPlaceholder: '외부 링크를 입력하세요 (X, YouTube, Instagram, TikTok 등)',
@@ -305,6 +323,9 @@ const i18n = {
   errDuplicate: '이미 등록된 중복 링크입니다. 업로드할 수 없습니다.',
   errSave: '게시글 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
   okPosted: '등록되었습니다! 달력 해당 날짜에서 바로 재생할 수 있어요.',
+  editBtn: '수정',
+  saveBtn: '저장',
+  cancelBtn: '취소',
   deleteBtn: '삭제',
   deleteConfirm: '이 게시글을 삭제하시겠습니까?',
   adminPrompt: '관리자 비밀번호를 입력하세요:',
@@ -322,10 +343,11 @@ const i18n = {
   clear: 'Clear',
   empty: 'Enter a keyword to search.',
   none: 'No matching entries.',
-  boardHeading: 'Kunyangz Board',
+  boardHeading: 'Kunyanger Board',
   boardSubtitle: 'Share fancams or fansign links—uploaded posts also appear on that date in the calendar.',
   boardFormTitle: 'Write a Post',
   boardHistoryTitle: 'Upload History',
+  authorPrefix: 'Kunyanger',
   postDateLabel: 'Select date',
   postTitlePlaceholder: 'Title or short note (optional)',
   postUrlPlaceholder: 'Paste external link (X, YouTube, Instagram, TikTok, etc.)',
@@ -338,16 +360,19 @@ const i18n = {
   errDuplicate: 'This link has already been uploaded. Duplicate links are not allowed.',
   errSave: 'Failed to save the post. Please try again.',
   okPosted: 'Uploaded! Click the date on the calendar to watch it directly.',
+  editBtn: 'Edit',
+  saveBtn: 'Save',
+  cancelBtn: 'Cancel',
   deleteBtn: 'Delete',
   deleteConfirm: 'Delete this post?',
   adminPrompt: 'Enter admin password:',
   adminWrong: 'Incorrect password.',
   adminOffConfirm: 'Exit admin mode?',
-  fanCategory: 'Kunyangz Post',
+  fanCategory: 'Kunyanger Post',
   defaultPostTitle: 'Shared Link'
  },
  zh: {
-  months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12월'],
+  months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
   days: ['日','一','二','三','四','五','六'],
   search: '关键词搜索',
   sub: '搜索关键词即可按最新日期查看相关内容。',
@@ -355,10 +380,11 @@ const i18n = {
   clear: '清除',
   empty: '请输入关键词。',
   none: '没有找到相关内容。',
-  boardHeading: '쿠냥러 留言板',
+  boardHeading: '愿骨人留言板',
   boardSubtitle: '上传直拍或签售等外部链接后，也会同步显示在日历对应日期中。',
   boardFormTitle: '发布帖子',
   boardHistoryTitle: '上传历史记录',
+  authorPrefix: '愿骨人',
   postDateLabel: '选择日期',
   postTitlePlaceholder: '标题或简短说明（选填）',
   postUrlPlaceholder: '请输入外部链接（X、YouTube、Instagram、TikTok 等）',
@@ -371,12 +397,15 @@ const i18n = {
   errDuplicate: '该链接已存在，无法重复上传。',
   errSave: '保存失败，请稍后重试。',
   okPosted: '发布成功！点击日历对应日期即可直接播放。',
+  editBtn: '编辑',
+  saveBtn: '保存',
+  cancelBtn: '取消',
   deleteBtn: '删除',
   deleteConfirm: '确定要删除这条帖子吗？',
   adminPrompt: '请输入管理员密码：',
   adminWrong: '密码不正确。',
   adminOffConfirm: '要退出管理员模式吗？',
-  fanCategory: '쿠냥러 投稿',
+  fanCategory: '愿骨人投稿',
   defaultPostTitle: '分享链接'
  },
  ja: {
@@ -388,10 +417,11 @@ const i18n = {
   clear: 'クリア',
   empty: 'キーワードを入力してください。',
   none: '該当するコンテンツはありません。',
-  boardHeading: 'クニャンロ掲示板',
+  boardHeading: 'クニャン推し掲示板',
   boardSubtitle: 'チッケムやサイン会レポなどの外部リンクを投稿すると、カレンダーの該当日の詳細にも一緒に表示されます。',
   boardFormTitle: '投稿を作成',
   boardHistoryTitle: 'アップロード履歴',
+  authorPrefix: 'クニャン推し',
   postDateLabel: '日付を選択',
   postTitlePlaceholder: 'タイトルまたは一言メモ（任意）',
   postUrlPlaceholder: '外部リンクを入力（X, YouTube, Instagram, TikTok など）',
@@ -404,12 +434,15 @@ const i18n = {
   errDuplicate: 'すでに登録されている重複リンクのため、アップロードできません。',
   errSave: '投稿の保存中にエラーが発生しました。時間をおいて再度お試しください。',
   okPosted: '投稿しました！カレンダーの該当日付からすぐ再生できます。',
+  editBtn: '編集',
+  saveBtn: '保存',
+  cancelBtn: 'キャンセル',
   deleteBtn: '削除',
   deleteConfirm: 'この投稿を削除しますか？',
   adminPrompt: '管理者パスワードを入力してください：',
   adminWrong: 'パスワードが正しくありません。',
   adminOffConfirm: '管理者モードを解除しますか？',
-  fanCategory: 'クニャンロ投稿',
+  fanCategory: 'クニャン推し投稿',
   defaultPostTitle: '共有リンク'
  }
 };
@@ -421,6 +454,19 @@ const $ = id => document.getElementById(id);
 
 function parseDate(value){ const [y,m,d] = value.split('-').map(Number); return new Date(y,m-1,d); }
 function dateKey(y,m,d){ return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+
+function extractAuthorNumber(post){
+ if(post && typeof post.authorNum === 'number' && !Number.isNaN(post.authorNum)) return post.authorNum;
+ const raw = String((post && post.author) || '');
+ const m = raw.match(/(\d+)\s*$/);
+ return m ? Number(m[1]) : null;
+}
+
+function formatAuthorLabel(post, lang = language){
+ const prefix = (i18n[lang] && i18n[lang].authorPrefix) || '쿠냥러';
+ const num = extractAuthorNumber(post);
+ return num !== null ? `${prefix}${num}` : (post && post.author ? post.author : prefix);
+}
 
 function safeUrl(value){
  const raw = String(value ?? '').trim();
@@ -469,7 +515,7 @@ function normalizeUrlForDedup(rawValue){
  }
 }
 
-function isDuplicateUrl(rawUrl){
+function isDuplicateUrl(rawUrl, excludePostId = null){
  const targetNorm = normalizeUrlForDedup(rawUrl);
  if(!targetNorm) return false;
 
@@ -480,6 +526,7 @@ function isDuplicateUrl(rawUrl){
   }
  }
  for(const post of COMMUNITY_POSTS){
+  if(excludePostId && post.id === excludePostId) continue;
   if(post.url && normalizeUrlForDedup(post.url) === targetNorm) return true;
  }
  return false;
@@ -512,17 +559,17 @@ async function detectVisitorIpHash(){
  return await sha256Hex(fallbackId);
 }
 
-function getPreviewAuthorLabel(){
- if(currentIpHash && IP_REGISTRY[currentIpHash]) return `쿠냥러${IP_REGISTRY[currentIpHash]}`;
+function getPreviewAuthorNumber(){
+ if(currentIpHash && IP_REGISTRY[currentIpHash]) return Number(IP_REGISTRY[currentIpHash]);
  const nums = Object.values(IP_REGISTRY).map(Number).filter(n => !Number.isNaN(n));
- const nextNum = (nums.length ? Math.max(...nums) : 0) + 1;
- return `쿠냥러${nextNum}`;
+ return (nums.length ? Math.max(...nums) : 0) + 1;
 }
 
 function updateAuthorBadge(){
- currentAuthorLabel = getPreviewAuthorLabel();
+ const prefix = (i18n[language] && i18n[language].authorPrefix) || '쿠냥러';
+ const num = getPreviewAuthorNumber();
  const badge = $('myAuthorBadge');
- if(badge) badge.textContent = currentAuthorLabel;
+ if(badge) badge.textContent = `${prefix}${num}`;
 }
 
 function cleanDbBase(){
@@ -562,7 +609,7 @@ async function loadCommunityData(){
  updateAuthorBadge();
 }
 
-async function assignAuthorForCurrentIp(){
+async function assignAuthorNumberForCurrentIp(){
  if(!currentIpHash) currentIpHash = await detectVisitorIpHash();
  const db = cleanDbBase();
  if(db){
@@ -581,7 +628,7 @@ async function assignAuthorForCurrentIp(){
     });
    }
    updateAuthorBadge();
-   return `쿠냥러${IP_REGISTRY[currentIpHash]}`;
+   return Number(IP_REGISTRY[currentIpHash]);
   }catch(e){}
  }
 
@@ -592,7 +639,7 @@ async function assignAuthorForCurrentIp(){
   localStorage.setItem(STORAGE_IPMAP_KEY, JSON.stringify(IP_REGISTRY));
  }
  updateAuthorBadge();
- return `쿠냥러${IP_REGISTRY[currentIpHash]}`;
+ return Number(IP_REGISTRY[currentIpHash]);
 }
 
 async function saveNewCommunityPost(post){
@@ -615,6 +662,25 @@ async function saveNewCommunityPost(post){
  localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(COMMUNITY_POSTS));
 }
 
+async function updateCommunityPost(postId, updates){
+ const db = cleanDbBase();
+ if(db){
+  const res = await fetch(`${db}/posts/${encodeURIComponent(postId)}.json`, {
+   method: 'PATCH',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify(updates)
+  });
+  if(!res.ok) throw new Error('DB update failed');
+ }
+ const idx = COMMUNITY_POSTS.findIndex(p => p.id === postId);
+ if(idx !== -1){
+  COMMUNITY_POSTS[idx] = {...COMMUNITY_POSTS[idx], ...updates};
+ }
+ if(!db){
+  localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(COMMUNITY_POSTS));
+ }
+}
+
 async function deleteCommunityPost(postId){
  const db = cleanDbBase();
  if(db){
@@ -622,6 +688,8 @@ async function deleteCommunityPost(postId){
   if(!res.ok) throw new Error('DB delete failed');
  }
  COMMUNITY_POSTS = COMMUNITY_POSTS.filter(p => p.id !== postId);
+ if(editingBoardId === postId) editingBoardId = null;
+ if(editingDetailId === postId) editingDetailId = null;
  if(!db) localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(COMMUNITY_POSTS));
  renderBoardList();
  renderCalendar();
@@ -634,12 +702,17 @@ function itemsForDate(key){
  const official = ARCHIVE_ITEMS.filter(item => item.date === key);
  const fanPosts = COMMUNITY_POSTS
   .filter(post => post.date === key)
-  .map(post => ({
-   ...post,
-   isCommunity: true,
-   category: `${post.author} · ${t.fanCategory}`,
-   title: post.title || `[${post.author}] ${t.defaultPostTitle}`
-  }));
+  .map(post => {
+   const authorName = formatAuthorLabel(post);
+   return {
+    ...post,
+    isCommunity: true,
+    displayAuthor: authorName,
+    rawTitle: post.title || '',
+    category: `${authorName} · ${t.fanCategory}`,
+    title: post.title || `[${authorName}] ${t.defaultPostTitle}`
+   };
+  });
  return [...official, ...fanPosts];
 }
 
@@ -757,6 +830,104 @@ function renderEmbeddedMedia(container, resolved, title){
  }
 }
 
+function buildEditFormElement(post, onSaved, onCancel){
+ const t = i18n[language];
+ const panel = document.createElement('div');
+ panel.className = 'edit-panel';
+ panel.addEventListener('click', e => e.stopPropagation());
+
+ const row1 = document.createElement('div');
+ row1.className = 'edit-panel-row';
+
+ const dateInp = document.createElement('input');
+ dateInp.type = 'date';
+ dateInp.className = 'board-input';
+ dateInp.value = post.date || '';
+
+ const titleInp = document.createElement('input');
+ titleInp.type = 'text';
+ titleInp.className = 'board-input';
+ titleInp.maxLength = 80;
+ titleInp.placeholder = t.postTitlePlaceholder;
+ titleInp.value = post.rawTitle !== undefined ? post.rawTitle : (post.title || '');
+
+ row1.appendChild(dateInp);
+ row1.appendChild(titleInp);
+
+ const urlInp = document.createElement('input');
+ urlInp.type = 'url';
+ urlInp.className = 'board-input';
+ urlInp.placeholder = t.postUrlPlaceholder;
+ urlInp.value = post.url || '';
+
+ const errDiv = document.createElement('div');
+ errDiv.className = 'edit-err';
+
+ const btnRow = document.createElement('div');
+ btnRow.className = 'edit-panel-actions';
+
+ const cancelBtn = document.createElement('button');
+ cancelBtn.type = 'button';
+ cancelBtn.className = 'edit-cancel-btn';
+ cancelBtn.textContent = t.cancelBtn;
+ cancelBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  onCancel();
+ });
+
+ const saveBtn = document.createElement('button');
+ saveBtn.type = 'button';
+ saveBtn.className = 'edit-save-btn';
+ saveBtn.textContent = t.saveBtn;
+ saveBtn.addEventListener('click', async e => {
+  e.stopPropagation();
+  errDiv.textContent = '';
+
+  const newDate = (dateInp.value || '').trim();
+  const newTitle = (titleInp.value || '').trim();
+  const rawNewUrl = (urlInp.value || '').trim();
+
+  if(!newDate || !/^\d{4}-\d{2}-\d{2}$/.test(newDate)){
+   errDiv.textContent = t.errDate;
+   dateInp.focus();
+   return;
+  }
+  const validUrl = safeUrl(rawNewUrl);
+  if(!validUrl || isSelfUrl(validUrl)){
+   errDiv.textContent = t.errUrl;
+   urlInp.focus();
+   return;
+  }
+  if(isDuplicateUrl(validUrl, post.id)){
+   errDiv.textContent = t.errDuplicate;
+   urlInp.focus();
+   return;
+  }
+
+  saveBtn.disabled = true;
+  try{
+   await updateCommunityPost(post.id, {
+    date: newDate,
+    title: newTitle,
+    url: validUrl
+   });
+   onSaved(newDate);
+  }catch(err){
+   errDiv.textContent = t.errSave;
+   saveBtn.disabled = false;
+  }
+ });
+
+ btnRow.appendChild(cancelBtn);
+ btnRow.appendChild(saveBtn);
+
+ panel.appendChild(row1);
+ panel.appendChild(urlInp);
+ panel.appendChild(errDiv);
+ panel.appendChild(btnRow);
+ return panel;
+}
+
 function openDateDetail(key){
  activeDetailKey = key;
  const t = i18n[language];
@@ -780,7 +951,20 @@ function openDateDetail(key){
    if(metaText) metaSpan.textContent = metaText;
    else if(!item.isCommunity || !isAdmin) metaEl.remove();
 
+   // 관리자 모드일 때 커뮤니티 게시글 수정/삭제 버튼 표시
    if(item.isCommunity && isAdmin && item.id){
+    const adminBtns = document.createElement('div');
+    adminBtns.className = 'board-item-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'board-edit-btn';
+    editBtn.textContent = t.editBtn;
+    editBtn.addEventListener('click', () => {
+     editingDetailId = editingDetailId === item.id ? null : item.id;
+     openDateDetail(key);
+    });
+
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'board-del-btn';
@@ -788,7 +972,10 @@ function openDateDetail(key){
     delBtn.addEventListener('click', () => {
      if(confirm(t.deleteConfirm)) deleteCommunityPost(item.id);
     });
-    metaEl.appendChild(delBtn);
+
+    adminBtns.appendChild(editBtn);
+    adminBtns.appendChild(delBtn);
+    metaEl.appendChild(adminBtns);
    }
 
    const titleEl = card.querySelector('.detail-title');
@@ -796,6 +983,27 @@ function openDateDetail(key){
 
    const descEl = card.querySelector('.detail-description');
    if(item.description) descEl.textContent = item.description; else descEl.remove();
+
+   // 상세 모달 내 인라인 수정 폼
+   if(item.isCommunity && isAdmin && item.id && editingDetailId === item.id){
+    const editForm = buildEditFormElement(
+     item,
+     newDate => {
+      editingDetailId = null;
+      const d = parseDate(newDate);
+      current = new Date(d.getFullYear(), d.getMonth(), 1);
+      renderCalendar();
+      renderBoardList();
+      renderSearch();
+      openDateDetail(newDate);
+     },
+     () => {
+      editingDetailId = null;
+      openDateDetail(key);
+     }
+    );
+    card.insertBefore(editForm, card.querySelector('.detail-media'));
+   }
 
    const media = card.querySelector('.detail-media');
    const imageUrls = [].concat(item.image||[], item.images||[]).map(safeUrl).filter(u => u && !isSelfUrl(u));
@@ -849,6 +1057,7 @@ function openDateDetail(key){
 
 function closeDateDetail(){
  activeDetailKey = null;
+ editingDetailId = null;
  $('detailBackdrop').classList.remove('show');
  document.body.classList.remove('detail-open');
  document.body.style.overflow = '';
@@ -883,7 +1092,7 @@ function renderCalendar(){
   const items = itemsForDate(cell.dataset.date);
   cell.querySelectorAll('.event').forEach((el,i) => {
    const item = items[i];
-   el.textContent = item.isCommunity ? `[${item.author}] ${item.title}` : item.title;
+   el.textContent = item.isCommunity ? `[${item.displayAuthor}] ${item.title}` : item.title;
    el.style.cursor = 'pointer';
    el.title = '상세 콘텐츠 보기';
   });
@@ -898,13 +1107,16 @@ function renderSearch(forcedQuery){
 
  const allItems = [
   ...ARCHIVE_ITEMS,
-  ...COMMUNITY_POSTS.map(p => ({
-   date: p.date,
-   title: `[${p.author}] ${p.title || t.defaultPostTitle}`,
-   description: p.url,
-   category: t.fanCategory,
-   keywords: [p.author, p.url]
-  }))
+  ...COMMUNITY_POSTS.map(p => {
+   const authorName = formatAuthorLabel(p);
+   return {
+    date: p.date,
+    title: `[${authorName}] ${p.title || t.defaultPostTitle}`,
+    description: p.url,
+    category: t.fanCategory,
+    keywords: [authorName, p.author || '', p.url]
+   };
+  })
  ];
 
  const results = allItems.filter(item => {
@@ -931,7 +1143,7 @@ function renderSearch(forcedQuery){
  });
 }
 
-/* 관리자 전용 업로드 히스토리 렌더링 */
+/* 관리자 전용 업로드 히스토리 렌더링 (수정 + 삭제 지원) */
 function renderBoardList(){
  const wrap = $('boardListWrap');
  const listEl = $('boardList');
@@ -953,8 +1165,9 @@ function renderBoardList(){
 
  listEl.innerHTML = '';
  COMMUNITY_POSTS.forEach(post => {
+  const isEditing = editingBoardId === post.id;
   const row = document.createElement('div');
-  row.className = 'board-item';
+  row.className = 'board-item' + (isEditing ? ' editing' : '');
 
   const main = document.createElement('div');
   main.className = 'board-item-main';
@@ -964,7 +1177,7 @@ function renderBoardList(){
 
   const nick = document.createElement('span');
   nick.className = 'board-nick';
-  nick.textContent = post.author || '쿠냥러';
+  nick.textContent = formatAuthorLabel(post);
 
   const dateSpan = document.createElement('span');
   dateSpan.className = 'board-date';
@@ -972,6 +1185,30 @@ function renderBoardList(){
 
   top.appendChild(nick);
   top.appendChild(dateSpan);
+  main.appendChild(top);
+
+  if(isEditing){
+   const editForm = buildEditFormElement(
+    {...post, rawTitle: post.title || ''},
+    newDate => {
+     editingBoardId = null;
+     const d = parseDate(newDate);
+     current = new Date(d.getFullYear(), d.getMonth(), 1);
+     renderCalendar();
+     renderBoardList();
+     renderSearch();
+     if(activeDetailKey) openDateDetail(activeDetailKey);
+    },
+    () => {
+     editingBoardId = null;
+     renderBoardList();
+    }
+   );
+   main.appendChild(editForm);
+   row.appendChild(main);
+   listEl.appendChild(row);
+   return;
+  }
 
   const titleDiv = document.createElement('div');
   titleDiv.className = 'board-item-title';
@@ -981,7 +1218,6 @@ function renderBoardList(){
   urlDiv.className = 'board-item-url';
   urlDiv.textContent = post.url || '';
 
-  main.appendChild(top);
   main.appendChild(titleDiv);
   main.appendChild(urlDiv);
   row.appendChild(main);
@@ -996,6 +1232,19 @@ function renderBoardList(){
   });
 
   if(post.id){
+   const actions = document.createElement('div');
+   actions.className = 'board-item-actions';
+
+   const editBtn = document.createElement('button');
+   editBtn.type = 'button';
+   editBtn.className = 'board-edit-btn';
+   editBtn.textContent = t.editBtn;
+   editBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    editingBoardId = post.id;
+    renderBoardList();
+   });
+
    const delBtn = document.createElement('button');
    delBtn.type = 'button';
    delBtn.className = 'board-del-btn';
@@ -1004,7 +1253,10 @@ function renderBoardList(){
     e.stopPropagation();
     if(confirm(t.deleteConfirm)) deleteCommunityPost(post.id);
    });
-   row.appendChild(delBtn);
+
+   actions.appendChild(editBtn);
+   actions.appendChild(delBtn);
+   row.appendChild(actions);
   }
 
   listEl.appendChild(row);
@@ -1040,6 +1292,7 @@ function renderText(){
  $('postSubmit').textContent = t.postSubmit;
  $('boardWarning').textContent = t.boardWarning;
 
+ updateAuthorBadge();
  renderSearch();
  renderBoardList();
 }
@@ -1078,12 +1331,13 @@ $('boardForm').addEventListener('submit', async e => {
  submitBtn.textContent = t.postSubmitting;
 
  try{
-  const authorLabel = await assignAuthorForCurrentIp();
+  const authorNum = await assignAuthorNumberForCurrentIp();
   const newPost = {
    date: dateVal,
    title: titleVal,
    url: validUrl,
-   author: authorLabel,
+   authorNum: authorNum,
+   author: `쿠냥러${authorNum}`,
    createdAt: Date.now()
   };
   await saveNewCommunityPost(newPost);
@@ -1116,6 +1370,8 @@ $('adminToggle').addEventListener('click', () => {
  if(isAdmin){
   if(confirm(t.adminOffConfirm)){
    isAdmin = false;
+   editingBoardId = null;
+   editingDetailId = null;
    sessionStorage.removeItem(SESSION_ADMIN_KEY);
    syncAdminButton();
    renderBoardList();
