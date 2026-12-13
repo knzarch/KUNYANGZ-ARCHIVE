@@ -24,21 +24,33 @@
  --soft:#fff0f5;
  --sans:'Manrope','Noto Sans KR',sans-serif;
  --mono:'DM Mono',monospace;
- /* 추후 로고 폰트 변경 시 아래 변수만 수정하면 고양이 귀/꼬리는 그대로 유지됩니다 */
  --wc-logo-font:'RomanticGumi','Noto Sans KR',sans-serif;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
 .wrap{width:min(1100px,calc(100% - 48px));margin:auto}
 header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:rgba(255,250,251,.94)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:.09em;line-height:1;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline}
+.logo{font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:.09em;line-height:1;white-space:nowrap;color:var(--pink);text-decoration:none;display:inline-flex;align-items:baseline;cursor:pointer}
 .cat-g{position:relative;display:inline-block;letter-spacing:0;margin-right:.09em}
 .cat-ears{position:absolute;left:48.5%;bottom:.65em;transform:translateX(-50%);width:.74em;height:.37em;fill:currentColor;pointer-events:none;overflow:visible}
 .languages{display:flex;gap:clamp(9px,2vw,24px);align-items:center}
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
-main{padding:36px 0 70px}
-.calendar-top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:14px 0 20px}
+main{padding:28px 0 70px}
+
+/* 상단 좌측 메뉴바 + 중앙 연도/월 타이틀 배치 (동그라미 위치) */
+.top-stage-bar{position:relative;display:flex;align-items:center;justify-content:center;min-height:84px;margin:6px 0 22px}
+.archive-nav-left{position:absolute;left:0;top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;z-index:2}
+.archive-nav-btn{display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 13px;border:1px solid #eadde3;background:#fff;color:#9b7a8a;font:600 12px var(--sans);cursor:pointer;transition:.16s;border-radius:999px;box-shadow:0 2px 10px rgba(80,40,55,.02)}
+.archive-nav-btn:hover{background:var(--soft);border-color:#e7a9bf;color:#c26a8b}
+.archive-nav-btn.active{background:#fff0f5;border-color:#e59ab6;color:#b95079;box-shadow:0 3px 12px rgba(215,127,159,.14)}
+.nav-pill-badge{font:700 9px var(--mono);padding:2px 6px;border-radius:999px;letter-spacing:.04em}
+.nav-pill-badge.soon{background:#f7eef2;color:#a88d9a}
+.nav-pill-badge.live{background:#ffe0ec;color:#c63e70}
+.nav-pill-badge.admin-preview{background:#292329;color:#ffdce8}
+
+.calendar-top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0}
+.calendar-top[hidden]{display:none}
 .year-row{display:flex;align-items:center;justify-content:center;gap:9px}
 .year{font:11px var(--mono);letter-spacing:.18em;color:#d78ba6;margin:0;min-width:42px;text-align:center}
 .year-nav{border:0;background:transparent;color:#d78ba6;font:400 16px var(--sans);cursor:pointer;padding:2px 5px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
@@ -48,18 +60,8 @@ main{padding:36px 0 70px}
 .month-nav:hover{color:#a85373}
 .month{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:.04em;line-height:1;color:#c26a8b;min-width:130px;text-align:center}
 
-/* 달력 상단 좌측 확장형 메뉴바 */
-.archive-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 11px}
-.archive-nav-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.archive-nav-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid #eadde3;background:#fff;color:#9b7a8a;font:600 12px var(--sans);cursor:pointer;transition:.16s;border-radius:999px;box-shadow:0 2px 10px rgba(80,40,55,.02)}
-.archive-nav-btn:hover{background:var(--soft);border-color:#e7a9bf;color:#c26a8b}
-.archive-nav-btn.active{background:#fff0f5;border-color:#e59ab6;color:#b95079;box-shadow:0 3px 12px rgba(215,127,159,.14)}
-.nav-pill-badge{font:700 9px var(--mono);padding:2px 6px;border-radius:999px;letter-spacing:.04em}
-.nav-pill-badge.soon{background:#f7eef2;color:#a88d9a}
-.nav-pill-badge.live{background:#ffe0ec;color:#c63e70}
-.nav-pill-badge.admin-preview{background:#292329;color:#ffdce8}
-
 .calendar-shell{border:1px solid #eadde3;background:var(--paper);padding:12px;box-shadow:0 5px 24px rgba(80,40,55,.025)}
+.calendar-shell[hidden]{display:none}
 .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .weekday{text-align:center;padding:14px 4px 12px;font-size:12px;color:#9d8993;border-bottom:1px solid var(--line)}
 .weekday:first-child{color:#d98ca8}.weekday:last-child{color:#d98ca8}
@@ -75,9 +77,9 @@ main{padding:36px 0 70px}
 .event.community,.event.community:nth-child(2),.event.community:nth-child(3){background:#ffdce8;color:#b53864;border-left:2.5px solid #e86f9a;font-weight:600}
 
 /* =========================================================
-   쿠냥즈 월드컵 전용 뷰 & 커스텀 로고
+   쿠냥즈 월드컵 전용 뷰 & 로고 (낭만있구미체)
 ========================================================= */
-.worldcup-section{border:1px solid #eadde3;background:#fff;padding:28px 24px 34px;box-shadow:0 5px 24px rgba(80,40,55,.025)}
+.worldcup-section{border:1px solid #eadde3;background:#fff;padding:26px 24px 34px;box-shadow:0 5px 24px rgba(80,40,55,.025)}
 .worldcup-section[hidden]{display:none}
 .wc-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .wc-season-select-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -85,19 +87,14 @@ main{padding:36px 0 70px}
 .wc-back-btn{height:34px;border:1px solid #eadde3;background:#fff;color:#8d7d86;font:500 11px var(--sans);padding:0 13px;border-radius:999px;cursor:pointer}
 .wc-back-btn:hover{background:var(--soft);color:#b96685;border-color:#e7a9bf}
 
-/* 쿠냥즈 월드컵 로고 (폰트 변경 시에도 쿠 고양이귀 & 즈 고양이꼬리 유지) */
 .wc-logo-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 12px 24px;text-align:center}
 .wc-year-tag{font:700 12px var(--mono);letter-spacing:.22em;color:#d77f9f;background:#fff0f5;border:1px solid #f2cad8;padding:4px 14px;border-radius:999px;margin-bottom:14px}
-.wc-logo-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;font-family:var(--wc-logo-font);color:#d86d96;line-height:1.08;user-select:none;filter:drop-shadow(0 4px 12px rgba(216,109,150,.14))}
-.wc-logo-row-1{font-size:clamp(38px,6.5vw,56px);letter-spacing:.04em;display:inline-flex;align-items:baseline}
-.wc-logo-row-2{font-size:clamp(36px,6vw,52px);letter-spacing:.04em;margin-left:1.35em;margin-top:.06em;display:inline-flex;align-items:baseline}
-.wc-char-ku{position:relative;display:inline-block}
-.wc-ku-ears{position:absolute;left:50%;top:-0.32em;transform:translateX(-50%);width:.88em;height:.38em;fill:currentColor;pointer-events:none;overflow:visible}
-.wc-char-zeu{position:relative;display:inline-block}
-.wc-zeu-tail{position:absolute;right:-0.52em;bottom:.06em;width:.62em;height:.48em;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;pointer-events:none;overflow:visible}
+.wc-logo-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;font-family:var(--wc-logo-font);color:#d86d96;line-height:1.12;user-select:none}
+.wc-logo-row-1{font-size:clamp(38px,6.5vw,56px);letter-spacing:.04em}
+.wc-logo-row-2{font-size:clamp(36px,6vw,52px);letter-spacing:.04em;margin-left:1.35em;margin-top:.04em}
 
 /* Coming Soon 화면 */
-.wc-coming-soon{max-width:460px;margin:12px auto 10px;padding:34px 24px;background:#fffafb;border:1px dashed #e9bfd0;border-radius:16px;text-align:center}
+.wc-coming-soon{max-width:460px;margin:10px auto 10px;padding:34px 24px;background:#fffafb;border:1px dashed #e9bfd0;border-radius:16px;text-align:center}
 .wc-cs-title{font-family:var(--wc-logo-font);font-size:clamp(26px,4.5vw,34px);color:#c9678d;margin:0 0 10px;letter-spacing:.04em}
 .wc-cs-desc{font-size:12px;line-height:1.75;color:#8d7d86;margin:0}
 
@@ -323,10 +320,13 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
  .detail-embed-vertical{height:540px}
  .detail-embed-tiktok{height:580px}
  .wrap{width:calc(100% - 28px)}header{height:70px}.languages{gap:9px}.lang{font-size:10px}
- main{padding:25px 0 50px}.calendar-shell{padding:5px}.weekday{font-size:10px;padding:11px 1px}
+ main{padding:20px 0 50px}
+ .top-stage-bar{flex-direction:column;align-items:center;gap:12px;min-height:auto;margin:4px 0 16px}
+ .archive-nav-left{position:static;justify-content:center}
+ .calendar-shell{padding:5px}.weekday{font-size:10px;padding:11px 1px}
  .day{min-height:clamp(75px,18vw,105px);padding:6px 3px}.date-num{width:21px;height:21px;font-size:10px}
  .event-list{gap:3px;margin-top:4px}.event{font-size:8px;padding:3px 3px;line-height:1.3}
- .calendar-top{margin:10px 0 18px}.month-nav{font-size:24px;padding:4px 6px}
+ .month-nav{font-size:24px;padding:4px 6px}
  .search-result{grid-template-columns:85px 1fr;gap:8px;padding:13px 5px}
  .search-row{gap:5px}#clearSearch{padding:0 10px}
  .board-input-row,.edit-panel-row,.edit-panel-row-3{grid-template-columns:1fr}
@@ -338,7 +338,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
 <body>
 <header>
  <div class="wrap head">
-  <a class="logo" href="./">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 100 50" aria-hidden="true"><path d="M 10,44 Q 5,22 9,6 Q 26,12 39,32 Q 24,35 10,44 Z"/><path d="M 61,32 Q 74,12 91,6 Q 95,22 90,44 Q 76,35 61,32 Z"/></svg></span>Z</a>
+  <a class="logo" id="homeLogoBtn" href="#calendar">KUNYAN<span class="cat-g">G<svg class="cat-ears" viewBox="0 0 100 50" aria-hidden="true"><path d="M 10,44 Q 5,22 9,6 Q 26,12 39,32 Q 24,35 10,44 Z"/><path d="M 61,32 Q 74,12 91,6 Q 95,22 90,44 Q 76,35 61,32 Z"/></svg></span>Z</a>
   <div class="languages" aria-label="Select language">
    <button class="lang active" data-lang="ko">KOR</button>
    <button class="lang" data-lang="en">ENG</button>
@@ -348,34 +348,31 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
  </div>
 </header>
 <main class="wrap">
- <div class="calendar-top" id="calendarTopHeader">
-  <div class="year-row">
-   <button class="year-nav" id="prevYear" type="button" aria-label="Previous year">‹</button>
-   <div class="year" id="year"></div>
-   <button class="year-nav" id="nextYear" type="button" aria-label="Next year">›</button>
-  </div>
-  <div class="month-row">
-   <button class="month-nav" id="prev" type="button" aria-label="Previous month">‹</button>
-   <div class="month" id="month"></div>
-   <button class="month-nav" id="next" type="button" aria-label="Next month">›</button>
-  </div>
- </div>
-
- <!-- 달력 상단 좌측 확장형 메뉴바 (추후 메뉴 버튼 추가 가능) -->
- <nav class="archive-nav-bar" aria-label="Archive feature menu">
-  <div class="archive-nav-left" id="archiveNavMenu">
-   <button type="button" class="archive-nav-btn active" data-view="calendar" id="navCalendarBtn">
-    <span>📅 아카이브 달력</span>
-   </button>
+ <!-- 상단 좌측 메뉴바(동그라미 위치) + 중앙 연도/월 타이틀 -->
+ <div class="top-stage-bar">
+  <nav class="archive-nav-left" id="archiveNavMenu" aria-label="Archive feature menu">
    <button type="button" class="archive-nav-btn" data-view="worldcup" id="navWorldcupBtn">
-    <span>🏆 쿠냥즈 월드컵</span>
+    <span>쿠냥즈 월드컵</span>
     <span class="nav-pill-badge soon" id="wcMenuBadge">SOON</span>
    </button>
    <!-- 추후 새 메뉴 추가 시 여기에 <button class="archive-nav-btn" data-view="..."> 형태로 추가 -->
-  </div>
- </nav>
+  </nav>
 
- <!-- 뷰 1: 기존 아카이브 달력 -->
+  <div class="calendar-top" id="calendarTopHeader">
+   <div class="year-row">
+    <button class="year-nav" id="prevYear" type="button" aria-label="Previous year">‹</button>
+    <div class="year" id="year"></div>
+    <button class="year-nav" id="nextYear" type="button" aria-label="Next year">›</button>
+   </div>
+   <div class="month-row">
+    <button class="month-nav" id="prev" type="button" aria-label="Previous month">‹</button>
+    <div class="month" id="month"></div>
+    <button class="month-nav" id="next" type="button" aria-label="Next month">›</button>
+   </div>
+  </div>
+ </div>
+
+ <!-- 뷰 1: 기본 첫 화면 아카이브 달력 -->
  <section class="calendar-shell" id="calendarViewSection" aria-label="Monthly archive calendar">
   <div class="weekdays" id="weekdays"></div>
   <div class="days" id="days"></div>
@@ -393,18 +390,11 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
    <button type="button" class="wc-back-btn" id="wcBackToCalendarBtn">← 달력으로 돌아가기</button>
   </div>
 
-  <!-- 쿠냥즈 월드컵 시그니처 로고 (낭만있구미체 + 쿠 고양이귀 + 즈 고양이꼬리) -->
+  <!-- 쿠냥즈 월드컵 로고 (낭만있구미체) -->
   <div class="wc-logo-hero">
    <div class="wc-year-tag" id="wcHeroYearTag">2026 SEASON</div>
    <div class="wc-logo-lockup" aria-label="쿠냥즈 월드컵">
-    <div class="wc-logo-row-1">
-     <span class="wc-char-ku">쿠<svg class="wc-ku-ears" viewBox="0 0 100 46" aria-hidden="true">
-       <path d="M 8,42 Q 4,18 11,4 Q 27,11 38,31 Q 22,35 8,42 Z"/>
-       <path d="M 62,31 Q 73,11 89,4 Q 96,18 92,42 Q 78,35 62,31 Z"/>
-      </svg></span>냥<span class="wc-char-zeu">즈<svg class="wc-zeu-tail" viewBox="0 0 70 55" aria-hidden="true">
-       <path d="M 4,40 C 24,42 36,34 40,22 C 44,10 54,6 62,14"/>
-      </svg></span>
-    </div>
+    <div class="wc-logo-row-1">쿠냥즈</div>
     <div class="wc-logo-row-2">월드컵</div>
    </div>
   </div>
@@ -435,7 +425,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;color:#b09da7;font:9
     ※ 전체 공개를 ON으로 전환한 뒤에도, 아래 후보 카드별 <strong>[일반 공개 / 비공개]</strong> 버튼으로 노출할 게시물을 개별 제어할 수 있습니다.
    </p>
 
-   <!-- 빠른 테스트/미리보기 후보 등록 폼 -->
+   <!-- 빠른 후보 등록 폼 -->
    <form class="wc-add-cand-form" id="wcQuickCandForm">
     <input type="text" class="board-input" id="wcCandTitle" placeholder="후보 제목 (예: 251225 가요대전 엔딩)" required>
     <input type="url" class="board-input" id="wcCandUrl" placeholder="외부 링크 (YouTube, X 등)" required>
@@ -667,7 +657,7 @@ let uploadedStudioMedia = [];
 const selectedPostIds = new Set();
 
 /* =========================================================
-   쿠냥즈 월드컵 상태 (시즌별 공개 여부 & 후보별 공개 여부)
+   쿠냥즈 월드컵 상태 (기본 첫 화면은 항상 달력 'calendar')
 ========================================================= */
 let activeMainView = 'calendar'; // 'calendar' | 'worldcup'
 let WORLDCUP_DATA = {
@@ -675,7 +665,7 @@ let WORLDCUP_DATA = {
  seasons: {
   '2026': {
    year: '2026',
-   isPublic: false, // false면 일반 이용자에게 Coming Soon! 노출
+   isPublic: false,
    candidates: {}
   }
  }
@@ -1286,7 +1276,6 @@ function switchMainView(viewName){
  $('calendarViewSection').hidden = !isCalendar;
  $('worldcupViewSection').hidden = isCalendar;
 
- $('navCalendarBtn').classList.toggle('active', isCalendar);
  $('navWorldcupBtn').classList.toggle('active', !isCalendar);
 
  if(!isCalendar) renderWorldcupView();
@@ -1296,7 +1285,6 @@ function renderWorldcupView(){
  const season = getCurrentWorldcupSeason();
  const isPublic = Boolean(season.isPublic);
 
- // 상단 메뉴 배지 업데이트
  const menuBadge = $('wcMenuBadge');
  if(isPublic){
   menuBadge.className = 'nav-pill-badge live';
@@ -1306,7 +1294,6 @@ function renderWorldcupView(){
   menuBadge.textContent = 'SOON';
  }
 
- // 시즌 드롭다운 동기화
  const selectEl = $('wcSeasonSelect');
  const years = Object.keys(WORLDCUP_DATA.seasons || {}).sort((a,b) => b.localeCompare(a));
  selectEl.innerHTML = years.map(y => `<option value="${y}">${y} 쿠냥즈 월드컵</option>`).join('');
@@ -1315,7 +1302,6 @@ function renderWorldcupView(){
  $('wcHeroYearTag').textContent = `${season.year} SEASON`;
  $('wcAdminPreviewBadge').hidden = !isAdmin;
 
- // 관리자 패널 표시 여부
  const adminPanel = $('wcAdminPanel');
  adminPanel.hidden = !isAdmin;
  if(isAdmin){
@@ -1326,14 +1312,12 @@ function renderWorldcupView(){
    : '일반 이용자 공개: OFF (Coming Soon)';
  }
 
- // 일반 이용자에게 비공개일 때 Coming Soon 노출, 관리자는 미리보기 통과
  const showComingSoon = !isPublic && !isAdmin;
  $('wcComingSoonBox').hidden = !showComingSoon;
  $('wcContentArea').hidden = showComingSoon;
 
  if(showComingSoon) return;
 
- // 후보 카드 렌더링 (관리자는 전체 후보 + 공개/비공개 상태 표시, 일반 이용자는 isVisible !== false인 후보만 표시)
  const grid = $('wcCandidateGrid');
  const entries = Object.entries(season.candidates || {}).map(([id, val]) => ({id, ...val}));
  const visibleEntries = isAdmin ? entries : entries.filter(c => c.isVisible !== false);
@@ -2955,8 +2939,15 @@ function renderText(){
 }
 
 /* 쿠냥즈 월드컵 네비게이션 및 관리자 컨트롤 이벤트 */
-$('navCalendarBtn').addEventListener('click', () => switchMainView('calendar'));
-$('navWorldcupBtn').addEventListener('click', () => switchMainView('worldcup'));
+$('homeLogoBtn').addEventListener('click', e => {
+ e.preventDefault();
+ switchMainView('calendar');
+});
+
+$('navWorldcupBtn').addEventListener('click', () => {
+ switchMainView(activeMainView === 'worldcup' ? 'calendar' : 'worldcup');
+});
+
 $('wcBackToCalendarBtn').addEventListener('click', () => switchMainView('calendar'));
 
 $('wcSeasonSelect').addEventListener('change', e => {
@@ -3330,6 +3321,7 @@ document.querySelectorAll('.lang').forEach(btn => btn.addEventListener('click', 
  $('postDate').value = todayStr;
  $('admDate').value = todayStr;
 
+ switchMainView('calendar');
  renderCalendar();
  renderText();
  renderAdminArchiveStudio();
