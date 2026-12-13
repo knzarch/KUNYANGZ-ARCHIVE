@@ -14,5 +14,13 @@ window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
       "shorts"
     ],
     "url": "https://www.youtube.com/shorts/OSXgqSOVtQg"
+  },
+  {
+    "date": "2026-01-19",
+    "title": "⏾⋆.˚夢を守るHERO🪽登場 | ᶻ 𝗓 𐰁 꿈 지킴이 HERO 등장✨ | ‘WISHLIST’ Jacket Behind the Scenes",
+    "keywords": [
+      "behind"
+    ],
+    "url": "https://x.com/rikusakuarchive/status/2013227240138428740"
   }
 ]);
