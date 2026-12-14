@@ -17,7 +17,7 @@ window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   },
   {
     "date": "2026-01-19",
-    "title": "⏾⋆.˚夢を守るHERO🪽登場 | ᶻ 𝗓 𐰁 꿈 지킴이 HERO 등장✨ | ‘WISHLIST’ Jacket Behind the Scenes",
+    "title": "‘WISHLIST’ Jacket Behind the Scenes",
     "keywords": [
       "behind"
     ],

@@ -2,7 +2,7 @@
 window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   {
     "date": "2026-01-23",
-    "title": "위시네 웃음꽃이 피었습니다.ᐟ✿ 밤 산책과 편의점 털기🍘🍦 | ウィッシュの花が咲きました🌼 夜散歩とコンビニ爆買い🍥☆ | WISH's Wish in Hokkaido ❄️ EP.3",
+    "title": "WISH's Wish in Hokkaido ❄️ EP.3",
     "keywords": [
       "self-produced content"
     ],

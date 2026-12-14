@@ -22,7 +22,7 @@ window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   },
   {
     "date": "2026-01-14",
-    "title": "우리의 첫 MMA⊹ ࣪ ˖ 제일 먼저 떠오른 이름 🌱 | 初のMMA ♬⋆.˚ 最初に浮かぶ名前💚",
+    "title": "MMA 2025 Behind",
     "keywords": [
       "behind"
     ],

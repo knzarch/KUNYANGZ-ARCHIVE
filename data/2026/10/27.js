@@ -11,7 +11,7 @@ window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   },
   {
     "date": "2026-10-27",
-    "title": "시즈니 요맘모.ᐣ 아이스파이팅ꕀᕙ(˶•̀ ᗜ •́˶)ᕗ | シズニ ヨマモ? アイスパイティン💗 | ‘I SPY’ 음악방송 대기실 비하인드 #1",
+    "title": "‘I SPY’ 음악방송 대기실 비하인드 #1",
     "description": "벽쿵 壁ドン かべドン\nhttps://x.com/rikusakuarchive/status/2115053044916510857\n\n🥐: じゃあ俺がここのモデルになるか？ (그럼 내가 여기 모델이 되어볼까?)\n🐈‍⬛: なに、撮れってこと？ww (뭐야 찍어달라는 거야?)\nhttps://x.com/rikusakuarchive/status/2115093976462278904",
     "keywords": [
       "behind"

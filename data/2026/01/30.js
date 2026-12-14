@@ -11,7 +11,7 @@ window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   },
   {
     "date": "2026-01-30",
-    "title": "우리는 항상 6명이서🥰 돌아온 기상미션과 야외온천(´～｀)🫧 | 僕たちはいつも6人で💚 帰ってきたら起床ミッションと野外温泉 | WISH's Wish in Hokkaido ❄️ EP.4",
+    "title": "WISH's Wish in Hokkaido ❄️ EP.4",
     "description": "온천파 \nhttps://x.com/rikusakuarchive/status/2017355768383656359\n\n안아 hug\nhttps://x.com/rikusakuarchive/status/2017355869965504554\n\n잠이 안 올 땐 같이 자요\nhttps://x.com/rikusakuarchive/status/2017356090921406840",
     "url": "https://x.com/rikusakuarchive/status/2017354118130462720"
   },
