@@ -30,7 +30,7 @@ header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
 
-/* 헤더 구분선 바로 아래 단독 메뉴 바 (ADMIN 전용 프리뷰) */
+/* 헤더 구분선 바로 아래 단독 메뉴 바 (현재 ADMIN 전용 프리뷰) */
 .sub-nav-strip{border-bottom:1px solid var(--line);background:rgba(255,250,251,.85)}
 .sub-nav-strip[hidden]{display:none}
 .sub-nav-inner{display:flex;align-items:center;gap:10px;padding:10px 0;overflow-x:auto}
@@ -44,7 +44,7 @@ header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:
 
 main{padding:24px 0 70px}
 
-/* N년 전 쿠냥즈 캐러셀 섹션 */
+/* N년 전 쿠냥즈 캐러셀 섹션 (전체 공개) */
 .memories-box{border:1px solid #eadde3;background:#fff;padding:16px 18px 18px;margin-bottom:26px;box-shadow:0 5px 24px rgba(80,40,55,.02)}
 .memories-box[hidden]{display:none}
 .memories-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px}
@@ -467,11 +467,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
 </nav>
 
 <main class="wrap">
- <!-- N년 전 쿠냥즈 (게시물이 존재하는 연도만 표시, 없으면 숨김) -->
+ <!-- N년 전 쿠냥즈 (게시물이 존재하는 연도만 표시, 없으면 숨김 / 전체 공개) -->
  <section class="memories-box" id="memoriesSection" aria-label="Past years on this day" hidden>
   <div class="memories-head">
    <h2 class="memories-title" id="memoriesHeading">N년 전 쿠냥즈</h2>
-   <span class="memories-today-date" id="memoriesTodayDate">12.16</span>
+   <span class="memories-today-date" id="memoriesTodayDate">12.17</span>
   </div>
   <div class="memories-carousel-row">
    <button type="button" class="memories-arrow" id="memPrevBtn" aria-label="Previous">&#8249;</button>
@@ -840,7 +840,7 @@ let editingAdminArchiveId = null;
 let uploadedStudioMedia = [];
 const selectedPostIds = new Set();
 
-/* 신규 기능 프리뷰 게이트 (현재 ADMIN 전용, 일반 공개 시 return true 로 변경) */
+/* 신규 기능 프리뷰 게이트 (현재 쿠냥듀스만 ADMIN 전용, 일반 공개 시 return true 로 변경) */
 function isFeaturePreviewEnabled(){
  return isAdmin;
 }
@@ -1596,7 +1596,7 @@ async function fetchExternalLinkThumbnail(rawUrl){
 }
 
 /* =========================================================
-   N년 전 쿠냥즈 (게시물이 존재하는 연도만 표시, 없으면 미표시)
+   N년 전 쿠냥즈 (전체 공개 / 게시물이 존재하는 연도만 표시)
 ========================================================= */
 function buildPastYearsMemorySlides(){
  const today = new Date();
@@ -1632,24 +1632,6 @@ function updateMemoriesSlidePosition(){
  track.style.transform = `translateX(-${memorySlideIndex * stepPx}px)`;
 }
 
-function startMemoriesAutoSlide(){
- stopMemoriesAutoSlide();
- if(!isFeaturePreviewEnabled() || activeMainView !== 'calendar' || memorySlidesCount <= 3) return;
- memoryAutoTimer = setInterval(() => {
-  const maxIndex = Math.max(0, memorySlidesCount - 3);
-  memorySlideIndex = memorySlideIndex >= maxIndex ? 0 : memorySlideIndex + 1;
-  updateMemoriesSlidePosition();
- }, 3400);
-}
-
-function stopMemoriesAutoSlide(){
- if(memoryAutoTimer){
-  clearInterval(memoryAutoTimer);
-  memoryAutoTimer = null;
- }
-}
-
-function renderMemoriesSection(){
 function startMemoriesAutoSlide(){
  stopMemoriesAutoSlide();
  if(activeMainView !== 'calendar' || memorySlidesCount <= 3) return;
@@ -1743,31 +1725,8 @@ function renderMemoriesSection(){
  startMemoriesAutoSlide();
 }
 
-
-  const info = document.createElement('div');
-  info.className = 'memory-info';
-  const title = document.createElement('div');
-  title.className = 'memory-title';
-  title.textContent = s.title;
-  const sub = document.createElement('div');
-  sub.className = 'memory-sub';
-  sub.textContent = s.sub;
-
-  info.appendChild(title);
-  info.appendChild(sub);
-  card.appendChild(thumb);
-  card.appendChild(info);
-
-  card.addEventListener('click', () => openDateDetail(s.date));
-  track.appendChild(card);
- });
-
- updateMemoriesSlidePosition();
- startMemoriesAutoSlide();
-}
-
 /* =========================================================
-   쿠냥듀스 (Kunyangduce) 로직
+   쿠냥듀스 (Kunyangduce) 로직 (현재 ADMIN 전용)
 ========================================================= */
 async function persistWorldcupData(){
  const db = cleanDbBase();
