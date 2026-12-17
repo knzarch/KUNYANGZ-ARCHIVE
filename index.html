@@ -1650,9 +1650,27 @@ function stopMemoriesAutoSlide(){
 }
 
 function renderMemoriesSection(){
+function startMemoriesAutoSlide(){
+ stopMemoriesAutoSlide();
+ if(activeMainView !== 'calendar' || memorySlidesCount <= 3) return;
+ memoryAutoTimer = setInterval(() => {
+  const maxIndex = Math.max(0, memorySlidesCount - 3);
+  memorySlideIndex = memorySlideIndex >= maxIndex ? 0 : memorySlideIndex + 1;
+  updateMemoriesSlidePosition();
+ }, 3400);
+}
+
+function stopMemoriesAutoSlide(){
+ if(memoryAutoTimer){
+  clearInterval(memoryAutoTimer);
+  memoryAutoTimer = null;
+ }
+}
+
+function renderMemoriesSection(){
  const section = $('memoriesSection');
  const slides = buildPastYearsMemorySlides();
- const enabled = isFeaturePreviewEnabled() && activeMainView === 'calendar' && slides.length > 0;
+ const enabled = activeMainView === 'calendar' && slides.length > 0;
  section.hidden = !enabled;
  if(!enabled){
   stopMemoriesAutoSlide();
@@ -1702,6 +1720,29 @@ function renderMemoriesSection(){
     });
    }
   }
+
+  const info = document.createElement('div');
+  info.className = 'memory-info';
+  const title = document.createElement('div');
+  title.className = 'memory-title';
+  title.textContent = s.title;
+  const sub = document.createElement('div');
+  sub.className = 'memory-sub';
+  sub.textContent = s.sub;
+
+  info.appendChild(title);
+  info.appendChild(sub);
+  card.appendChild(thumb);
+  card.appendChild(info);
+
+  card.addEventListener('click', () => openDateDetail(s.date));
+  track.appendChild(card);
+ });
+
+ updateMemoriesSlidePosition();
+ startMemoriesAutoSlide();
+}
+
 
   const info = document.createElement('div');
   info.className = 'memory-info';
