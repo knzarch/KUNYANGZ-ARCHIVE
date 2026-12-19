@@ -23,18 +23,5 @@ window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
       "self-produced content"
     ],
     "url": "https://x.com/rikusakuarchive/status/2039300429574459471"
-  },
-  {
-    "date": "2026-04-01",
-    "title": "#爱丫爱丫",
-    "keywords": [
-      "릴스",
-      "틱톡",
-      "쇼츠",
-      "reels",
-      "tiktok",
-      "shorts"
-    ],
-    "url": "https://youtube.com/shorts/G4Vm6Cevu4s"
   }
 ]);
