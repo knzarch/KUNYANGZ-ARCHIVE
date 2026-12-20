@@ -2,7 +2,7 @@
 window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   {
     "date": "2024-04-27",
-    "title": "쿠야 weverse post",
+    "title": "사쿠야 weverse post",
     "keywords": [
       "weverse"
     ],
