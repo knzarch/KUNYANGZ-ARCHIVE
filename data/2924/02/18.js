@@ -1,7 +1,7 @@
 // 2924/02/18.js
 window.ARCHIVE_ITEMS = (window.ARCHIVE_ITEMS || []).concat([
   {
-    "date": "2924-02-18",
+    "date": "2024-02-18",
     "title": "📸",
     "keywords": [
       "투샷",
