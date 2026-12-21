@@ -74,6 +74,10 @@ main{padding:24px 0 70px}
 .month-row{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px)}
 .month-nav{border:0;background:transparent;color:#c97595;font:400 28px var(--sans);cursor:pointer;padding:4px 12px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-0.04em)}
 .month-nav:hover{color:#a85373}
+.today-jump-btn{margin-top:4px;border:1px solid #eadde3;background:#fff;color:#b96685;font:600 10px var(--mono);letter-spacing:.06em;padding:4px 11px;border-radius:999px;cursor:pointer;transition:.15s}
+.today-jump-btn:hover{background:var(--soft);border-color:#e7a9bf;color:#a85373}
+.detail-nav-btn{border:1px solid #eadde3;background:#fff;color:#a85e79;width:28px;height:28px;border-radius:50%;font:500 16px var(--sans);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}
+.detail-nav-btn:hover{background:var(--soft);border-color:#e7a9bf;color:#8d415d}
 .month{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:.04em;line-height:1;color:#c26a8b;min-width:130px;text-align:center}
 
 .calendar-shell{border:1px solid #eadde3;background:var(--paper);padding:12px;box-shadow:0 5px 24px rgba(80,40,55,.025)}
@@ -494,6 +498,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
    <div class="month" id="month">12월</div>
    <button class="month-nav" id="next" aria-label="Next month">&#8250;</button>
   </div>
+  <button type="button" class="today-jump-btn" id="todayJumpBtn">오늘</button>
  </div>
 
  <!-- 달력 그리드 -->
@@ -772,7 +777,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
  <section class="detail-page">
   <div class="detail-header">
    <div class="detail-header-left">
+    <button type="button" class="detail-nav-btn" id="detailPrevDayBtn" aria-label="Previous day" title="이전 날짜">&#8249;</button>
     <div class="detail-date" id="detailDate"></div>
+    <button type="button" class="detail-nav-btn" id="detailNextDayBtn" aria-label="Next day" title="다음 날짜">&#8250;</button>
     <button class="detail-add-btn" id="detailAddArchiveBtn" type="button" hidden>+ 이 날짜에 등록</button>
    </div>
    <button class="detail-close" id="detailClose" aria-label="Close">×</button>
@@ -882,16 +889,22 @@ let WORLDCUP_DATA = {
 };
 
 const KEYWORD_EMOJI_RULES = [
+ { emoji: '💽', keywords: ['앨범 발매', 'album drop'] },
+ { emoji: '📻', keywords: ['라디오', 'radio'] },
+ { emoji: '🎤', keywords: ['음방', '음악방송', '무대', 'stage', '콘서트', 'concert'] },
+ { emoji: '💬', keywords: ['리스닝파티', 'listening party'] },
+ { emoji: '📺', keywords: ['방송', '일본방송', 'broadcast'] },
  { emoji: '🎦', keywords: ['behind', 'self-produced content', 'third-party content'] },
  { emoji: '🕺🏻', keywords: ['릴스', '틱톡', '쇼츠', 'reels', 'tiktok', 'shorts'] },
  { emoji: '🤳', keywords: ['투샷', '셀카', 'selca', 'duo pic'] },
- { emoji: '📱', keywords: ['weverse live', 'weverse'] },
+ { emoji: '📱', keywords: ['weverse live', 'weverse', '위버스 라이브', '위버스', '라이브', 'live'] },
  { emoji: '🫧', keywords: ['lysn'] },
  { emoji: 'Ⓜ️', keywords: ['jp membership', 'membership'] },
- { emoji: '🈁', keywords: ['others'] }
+ { emoji: '🈁', keywords: ['others'] },
+ { emoji: '🎂', keywords: ['riku b-day', 'sakuya b-day', 'b-day', '생일'] }
 ];
 
-const KNOWN_PREFIX_EMOJIS = ['🎦', '🕺🏻', '🕺', '🤳', '📱', '🫧', 'Ⓜ️', 'Ⓜ', '🈁', '❤️', '❤', '🩷'];
+const KNOWN_PREFIX_EMOJIS = ['💽', '📻', '🎤', '💬', '📺', '🎦', '🕺🏻', '🕺', '🤳', '📱', '🫧', 'Ⓜ️', 'Ⓜ', '🈁', '🎂', '❤️', '❤', '🩷'];
 
 function findFirstKeywordMatchInText(text){
  const lower = String(text || '').toLowerCase();
@@ -991,6 +1004,7 @@ const i18n = {
   months: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
   days: ['일','월','화','수','목','금','토'],
   memoriesTitle: 'N년 전 쿠냥즈',
+  todayBtn: '오늘',
   wcMenuTitle: '쿠냥듀스',
   wcBackBtn: '← 달력으로 돌아가기',
   wcResultBtn: '결과 확인',
@@ -1065,6 +1079,7 @@ const i18n = {
   months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
   days: ['SUN','MON','TUE','WED','THU','FRI','SAT'],
   memoriesTitle: 'Time to Kunyangz',
+  todayBtn: 'TODAY',
   wcMenuTitle: 'Kunyangduce',
   wcBackBtn: '← Back to Calendar',
   wcResultBtn: 'View Results',
@@ -1139,6 +1154,7 @@ const i18n = {
   months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
   days: ['日','一','二','三','四','五','六'],
   memoriesTitle: '那年今日 · risa陆也',
+  todayBtn: '今天',
   wcMenuTitle: 'Kunyangduce',
   wcBackBtn: '← 返回日历',
   wcResultBtn: '查看结果',
@@ -1213,6 +1229,7 @@ const i18n = {
   months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
   days: ['日','月','火','水','木','金','土'],
   memoriesTitle: 'あの日のクニャンズ',
+  todayBtn: '今日',
   wcMenuTitle: 'Kunyangduce',
   wcBackBtn: '← カレンダーに戻る',
   wcResultBtn: '結果確認',
@@ -1684,6 +1701,7 @@ function renderMemoriesSection(){
    img.src = s.thumb;
    img.alt = s.title || String(s.year);
    img.loading = 'lazy';
+   img.onerror = () => { img.remove(); const txt = document.createElement('span'); txt.textContent = 'ARCHIVE'; thumb.appendChild(txt); };
    thumb.appendChild(img);
   }else{
    const txt = document.createElement('span');
@@ -2045,6 +2063,7 @@ function renderCandidateGridWithDrawer({
    img.src = thumbSrc;
    img.alt = cand.title || '';
    img.loading = 'lazy';
+   img.onerror = () => { img.remove(); const lbl = document.createElement('span'); lbl.textContent = '▶ VIDEO'; thumb.appendChild(lbl); };
    thumb.appendChild(img);
   }else{
    const lbl = document.createElement('span');
@@ -2948,6 +2967,28 @@ async function unblockUserIp(ipHash){
 
 function itemsForDate(key){
  const t = i18n[language];
+ const mmdd = String(key || '').slice(5);
+ const birthdayItems = [];
+ if(mmdd === '06-28'){
+  birthdayItems.push({
+   id: `bday_riku_${key}`,
+   date: key,
+   title: '🎂 RIKU B-DAY',
+   category: 'BIRTHDAY',
+   description: 'Happy Birthday RIKU! 🎂',
+   isBirthday: true
+  });
+ }else if(mmdd === '11-18'){
+  birthdayItems.push({
+   id: `bday_sakuya_${key}`,
+   date: key,
+   title: '🎂 SAKUYA B-DAY',
+   category: 'BIRTHDAY',
+   description: 'Happy Birthday SAKUYA! 🎂',
+   isBirthday: true
+  });
+ }
+
  const official = getAllOfficialArchiveItems().filter(item => item.date === key);
  const fanPosts = COMMUNITY_POSTS
   .filter(post => post.date === key)
@@ -2964,7 +3005,7 @@ function itemsForDate(key){
     title: post.title || `[${authorName}] ${t.defaultPostTitle}`
    };
   });
- return [...official, ...fanPosts];
+ return [...birthdayItems, ...official, ...fanPosts];
 }
 
 let twitterScriptPromise = null;
@@ -3439,9 +3480,9 @@ function openDateDetail(key){
    const metaEl = card.querySelector('.detail-meta');
    const metaSpan = card.querySelector('.detail-meta-text');
    if(metaText) metaSpan.textContent = metaText;
-   else if(!(isAdmin && item.id)) metaEl.remove();
+   else if(!(isAdmin && item.id && !item.isBirthday)) metaEl.remove();
 
-   if(!item.isCommunity && isAdmin && item.id){
+   if(!item.isCommunity && !item.isBirthday && isAdmin && item.id){
     const adminBtns = document.createElement('div');
     adminBtns.className = 'board-item-actions';
 
@@ -3512,7 +3553,7 @@ function openDateDetail(key){
    const descEl = card.querySelector('.detail-description');
    if(item.description) descEl.textContent = item.description; else descEl.remove();
 
-   if(!item.isCommunity && isAdmin && item.id && editingArchiveDetailId === item.id){
+   if(!item.isCommunity && !item.isBirthday && isAdmin && item.id && editingArchiveDetailId === item.id){
     const editForm = buildArchiveEditFormElement(
      item,
      newDate => {
@@ -3977,6 +4018,7 @@ function renderText(){
  $('keywordSearch').placeholder = t.placeholder;
  $('keywordSearch').setAttribute('aria-label', t.search);
  $('clearSearch').textContent = t.clear;
+ if($('todayJumpBtn')) $('todayJumpBtn').textContent = t.todayBtn;
 
  $('boardHeading').textContent = t.boardHeading;
  $('boardSubtitle').textContent = t.boardSubtitle;
@@ -4058,6 +4100,9 @@ $('wcCartSheetBackdrop').addEventListener('click', e => {
 /* 투표 제출 시 현재 차수 득표수 누적 저장 */
 $('wcVoteSubmitBtn').addEventListener('click', async () => {
  if(!wcCartIds.length) return;
+ const submitBtn = $('wcVoteSubmitBtn');
+ if(submitBtn.disabled) return;
+ submitBtn.disabled = true;
  const season = getCurrentWorldcupSeason();
  const rk = String(season.currentRound || '1');
  wcCartIds.forEach(cid => {
@@ -4496,6 +4541,22 @@ $('blockedAdminBtn').addEventListener('click', handleAdminAuthClick);
 
 $('prev').addEventListener('click', () => { current.setMonth(current.getMonth()-1); renderCalendar(); });
 $('next').addEventListener('click', () => { current.setMonth(current.getMonth()+1); renderCalendar(); });
+$('todayJumpBtn').addEventListener('click', () => {
+ const now = new Date();
+ current = new Date(now.getFullYear(), now.getMonth(), 1);
+ renderCalendar();
+});
+function shiftActiveDetailDay(delta){
+ if(!activeDetailKey) return;
+ const d = parseDate(activeDetailKey);
+ d.setDate(d.getDate() + delta);
+ const nextKey = dateKey(d.getFullYear(), d.getMonth(), d.getDate());
+ current = new Date(d.getFullYear(), d.getMonth(), 1);
+ renderCalendar();
+ openDateDetail(nextKey);
+}
+$('detailPrevDayBtn').addEventListener('click', () => shiftActiveDetailDay(-1));
+$('detailNextDayBtn').addEventListener('click', () => shiftActiveDetailDay(1));
 $('prevYear').addEventListener('click', () => { current.setFullYear(current.getFullYear()-1); renderCalendar(); });
 $('nextYear').addEventListener('click', () => { current.setFullYear(current.getFullYear()+1); renderCalendar(); });
 $('keywordSearch').addEventListener('input', () => renderSearch());
@@ -4508,6 +4569,12 @@ document.addEventListener('keydown', e => {
   else if($('wcResBackdrop').classList.contains('show')) closeRoundResultsModal();
   else if($('wcCartSheetBackdrop').classList.contains('show')) closeWcCartSheet();
   else closeDateDetail();
+ }else if(activeDetailKey && !$('wcLimitBackdrop').classList.contains('show') && !$('wcResBackdrop').classList.contains('show') && !$('wcCartSheetBackdrop').classList.contains('show')){
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if(!['INPUT','TEXTAREA','SELECT'].includes(tag)){
+   if(e.key === 'ArrowLeft') shiftActiveDetailDay(-1);
+   else if(e.key === 'ArrowRight') shiftActiveDetailDay(1);
+  }
  }
 });
 document.querySelectorAll('.lang').forEach(btn => btn.addEventListener('click', () => {
