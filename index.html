@@ -30,7 +30,7 @@ header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:
 .lang{border:0;background:none;padding:7px 0;color:#8d7d86;font:500 12px var(--mono);cursor:pointer;border-bottom:1px solid transparent}
 .lang.active,.lang:hover{color:#d77f9f;border-color:#e7a9bf}
 
-/* 헤더 구분선 바로 아래 단독 메뉴 바 (현재 ADMIN 전용 프리뷰) */
+/* 헤더 구분선 바로 아래 단독 메뉴 바 */
 .sub-nav-strip{border-bottom:1px solid var(--line);background:rgba(255,250,251,.85)}
 .sub-nav-strip[hidden]{display:none}
 .sub-nav-inner{display:flex;align-items:center;gap:10px;padding:10px 0;overflow-x:auto}
@@ -240,51 +240,6 @@ main{padding:24px 0 70px}
 .social:hover{background:var(--soft);border-color:#e8b4c7;color:#c66f90}
 .social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* Admin-only Official Archive Studio */
-.admin-archive-studio{margin-top:28px;background:#fff;border:1px solid #e9c5d3;padding:20px;box-shadow:0 6px 26px rgba(168,94,121,.05)}
-.admin-archive-studio[hidden]{display:none}
-.studio-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.studio-title-wrap{display:flex;align-items:center;gap:8px}
-.studio-badge{font:700 10px var(--mono);background:#fff0f5;color:#b96685;border:1px solid #e9b3c6;padding:3px 8px;border-radius:4px}
-.studio-title{font-size:15px;font-weight:700;color:var(--ink);margin:0}
-.studio-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.studio-tool-btn{border:1px solid #eadde3;background:#fffafb;color:#8d7d86;font:500 10px var(--mono);padding:5px 9px;border-radius:3px;cursor:pointer}
-.studio-tool-btn:hover{background:var(--soft);border-color:#e7a9bf;color:#b96685}
-
-.studio-form{display:flex;flex-direction:column;gap:9px}
-.studio-grid-3{display:grid;grid-template-columns:145px 1fr 160px;gap:8px}
-.studio-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.studio-media-bar{display:flex;gap:8px;align-items:center}
-.studio-file-label{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 13px;border:1px solid #e7c6d4;background:#fff5f9;color:#a85e79;font:600 11px var(--sans);cursor:pointer;white-space:nowrap;flex-shrink:0}
-.studio-file-label:hover{background:#ffebf3}
-.studio-textarea{width:100%;min-height:66px;border:1px solid var(--line);background:#fffafb;padding:9px 12px;font:12px var(--sans);line-height:1.6;color:var(--ink);outline:none;resize:vertical;border-radius:0}
-.studio-textarea:focus{border-color:#e7a9bf;background:#fff}
-.studio-thumbs{display:flex;flex-wrap:wrap;gap:8px}
-.studio-thumbs:empty{display:none}
-.studio-thumb{position:relative;width:68px;height:68px;border:1px solid #eadde3;background:#fff7fa;overflow:hidden;display:flex;align-items:center;justify-content:center;font:9px var(--mono);color:#a85e79}
-.studio-thumb img{width:100%;height:100%;object-fit:cover}
-.studio-thumb-del{position:absolute;top:2px;right:2px;width:18px;height:18px;border:0;background:rgba(41,35,41,.75);color:#fff;font-size:11px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:2px}
-.studio-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px}
-.studio-hint{font-size:10px;color:var(--muted)}
-.studio-btns{display:flex;gap:7px}
-.studio-cancel-btn{height:38px;border:1px solid var(--line);background:#fff;color:#8d7d86;padding:0 14px;font:500 11px var(--sans);cursor:pointer}
-.studio-submit-btn{height:38px;border:1px solid #e59ab6;background:#fff0f5;color:#a85e79;padding:0 18px;font:700 11px var(--sans);cursor:pointer}
-.studio-submit-btn:hover{background:#ffe2ed}
-.studio-submit-btn:disabled{opacity:.5;cursor:not-allowed}
-
-.studio-list-wrap{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.studio-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 11px var(--mono);color:#a85e79;margin-bottom:8px}
-.studio-list-filter{height:30px;width:210px;max-width:100%;border:1px solid var(--line);background:#fffafb;padding:0 10px;font:11px var(--sans);color:var(--ink);outline:none}
-.studio-list-filter:focus{border-color:#e7a9bf;background:#fff}
-.studio-list{max-height:260px;overflow-y:auto;display:flex;flex-direction:column}
-.studio-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer}
-.studio-item:hover{background:#fff8fb}
-.studio-item-info{min-width:0;flex:1}
-.studio-item-top{display:flex;align-items:center;gap:7px;font:10px var(--mono);color:#c77d98;margin-bottom:2px}
-.studio-item-badge{font:600 9px var(--mono);background:#f6eef2;color:#8d7180;padding:1px 5px;border-radius:3px}
-.studio-item-title{font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.studio-item-sub{font:10px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-
 /* Bottom 2-column area */
 .bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin:42px 0 0;padding-top:28px;border-top:1px solid var(--line);align-items:start}
 .section-heading,.search-heading{font-size:18px;font-weight:700;margin:0 0 7px}
@@ -422,7 +377,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
 
 @media (max-width:860px){
  .bottom-grid{grid-template-columns:1fr;gap:34px}
- .studio-grid-3,.studio-grid-2{grid-template-columns:1fr}
  .wc-add-cand-form,.wc-admin-cand-edit{grid-template-columns:1fr}
 }
 @media (max-width:650px){
@@ -460,7 +414,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
  </div>
 </header>
 
-<!-- 헤더 구분선 바로 아래 단독 메뉴 바 (현재 ADMIN 전용 프리뷰) -->
+<!-- 헤더 구분선 바로 아래 단독 메뉴 바 -->
 <nav class="sub-nav-strip" id="subNavStrip" aria-label="Archive menu" hidden>
  <div class="wrap sub-nav-inner">
   <button type="button" class="sub-nav-btn" id="navWorldcupBtn">
@@ -537,6 +491,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
      <button type="button" class="wc-switch-btn" id="wcTogglePublicBtn">공개 상태: OFF</button>
      <button type="button" class="wc-switch-btn" id="wcToggleFinalBtn">최종 종료: OFF</button>
      <button type="button" class="wc-switch-btn" id="wcAddSeasonBtn">+ 연도 추가</button>
+     <button type="button" class="wc-switch-btn" id="wcDeleteSeasonBtn" style="color:#c64b66;border-color:#f2c4ce;">연도 삭제</button>
     </div>
    </div>
 
@@ -550,6 +505,15 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
     <button type="button" class="wc-switch-btn" id="wcClearPeriodBtn">기간 초기화</button>
    </div>
 
+   <!-- 차수별 생존 인원(커트라인) 설정 -->
+   <div class="wc-period-admin-row">
+    <span>차수별 생존 커트라인(상위 N위까지 생존):</span>
+    <label>1차 <input type="number" class="wc-max-input" id="wcCutRound1" min="0" placeholder="전체"></label>
+    <label>2차 <input type="number" class="wc-max-input" id="wcCutRound2" min="0" placeholder="전체"></label>
+    <label>3차 <input type="number" class="wc-max-input" id="wcCutRound3" min="0" placeholder="전체"></label>
+    <button type="button" class="wc-switch-btn" id="wcSaveCutoffsBtn">커트라인 저장</button>
+   </div>
+
    <!-- 후보 추가 폼 -->
    <form class="wc-add-cand-form" id="wcQuickCandForm">
     <input type="text" class="board-input" id="wcCandTitle" placeholder="후보 이름 (원문 그대로 유지)" required>
@@ -561,7 +525,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
     <button type="submit" class="board-submit">후보 추가</button>
    </form>
 
-   <!-- 관리자 후보 목록 (수정 / 탈락차수 지정 / 공개전환 / 삭제) -->
+   <!-- 관리자 후보 목록 (수정 / 공개전환 / 삭제) -->
    <div class="wc-admin-cand-strip" id="wcAdminCandStrip"></div>
   </div>
 
@@ -603,65 +567,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
   <a class="social" href="https://www.youtube.com/@%EC%BF%A0%EB%83%A5%EC%A6%88%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2l5.2 2.8-5.2 2.8z" fill="currentColor" stroke="none"/></svg></a>
   <a class="social" href="https://www.rednote.com/user/profile/6b1bf4ad000000000100f24f?xsec_token=ABXEqaA9MsOmYF65_LtZQJFmGcuMKk9O3ecTXw2cDaIFA%3D&xsec_source=pc_user" target="_blank" rel="noopener noreferrer" aria-label="Rednote" title="Rednote"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 9.2h3.4M9.7 7.5v8.5M8 12.2h3.4M14 8.2v7.8M12.6 10.6h2.8M16.5 9.5v5.5"/></svg></a>
  </div>
-
- <!-- Admin-only Official Archive Studio -->
- <section class="admin-archive-studio" id="adminArchiveStudio" aria-label="Admin archive manager" hidden>
-  <div class="studio-header">
-   <div class="studio-title-wrap">
-    <span class="studio-badge">ADMIN STUDIO</span>
-    <h2 class="studio-title" id="studioFormHeading">아카이브 일정 등록</h2>
-   </div>
-   <div class="studio-tools">
-    <button type="button" class="studio-tool-btn" id="genHashBtn">비밀번호 해시 생성</button>
-    <button type="button" class="studio-tool-btn" id="exportArchiveJsBtn">전체 데이터 백업(JS 복사)</button>
-   </div>
-  </div>
-
-  <form class="studio-form" id="adminArchiveForm" novalidate>
-   <div class="studio-grid-3">
-    <input class="board-input" id="admDate" type="date" required aria-label="날짜">
-    <input class="board-input" id="admTitle" type="text" placeholder="제목 (예: 리쿠 사쿠야 투샷 포스트)" required aria-label="제목">
-    <input class="board-input" id="admCategory" type="text" placeholder="카테고리 (예: X, Weverse)" aria-label="카테고리">
-   </div>
-
-   <div class="studio-grid-2">
-    <input class="board-input" id="admKeywords" type="text" placeholder="키워드 (쉼표로 구분: 투샷, 셀카, Weverse Live...)" aria-label="키워드">
-    <input class="board-input" id="admUrl" type="url" placeholder="외부 링크 URL (YouTube, X, Instagram, TikTok 등)" aria-label="외부 링크">
-   </div>
-
-   <div class="studio-media-bar">
-    <input class="board-input" id="admMediaUrl" type="text" placeholder="이미지 또는 영상 URL (여러 개는 쉼표로 구분)" aria-label="미디어 URL">
-    <label class="studio-file-label">
-     + 이미지/영상 파일
-     <input id="admFileInput" type="file" accept="image/*,video/*" multiple hidden>
-    </label>
-   </div>
-
-   <div class="studio-thumbs" id="admMediaThumbs"></div>
-
-   <textarea class="studio-textarea" id="admDesc" placeholder="설명 또는 메모 (선택)" aria-label="설명"></textarea>
-
-   <div class="studio-actions">
-    <span class="studio-hint">※ 등록 즉시 달력 해당 날짜와 키워드 검색에 반영됩니다.</span>
-    <div class="studio-btns">
-     <button type="button" class="studio-cancel-btn" id="admCancelEditBtn" hidden>수정 취소</button>
-     <button type="submit" class="studio-submit-btn" id="admSubmitBtn">달력에 등록</button>
-    </div>
-   </div>
-   <div class="board-msg" id="admStudioMsg" role="status"></div>
-  </form>
-
-  <div class="studio-list-wrap" id="studioListWrap" hidden>
-   <div class="studio-list-head">
-    <div style="display:flex;align-items:center;gap:8px;">
-     <span>전체 아카이브 게시물 관리</span>
-     <span class="board-history-count" id="studioListCount">0</span>
-    </div>
-    <input type="search" class="studio-list-filter" id="studioListFilter" placeholder="제목·날짜·키워드 필터..." aria-label="아카이브 목록 필터">
-   </div>
-   <div class="studio-list" id="studioList"></div>
-  </div>
- </section>
 
  <div class="bottom-grid">
   <!-- Bottom Left: Keyword Search -->
@@ -780,7 +685,6 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
     <button type="button" class="detail-nav-btn" id="detailPrevDayBtn" aria-label="Previous day" title="이전 날짜">&#8249;</button>
     <div class="detail-date" id="detailDate"></div>
     <button type="button" class="detail-nav-btn" id="detailNextDayBtn" aria-label="Next day" title="다음 날짜">&#8250;</button>
-    <button class="detail-add-btn" id="detailAddArchiveBtn" type="button" hidden>+ 이 날짜에 등록</button>
    </div>
    <button class="detail-close" id="detailClose" aria-label="Close">×</button>
   </div>
@@ -819,7 +723,7 @@ if (Array.isArray(window.ARCHIVE_FILES)) {
 <script>
 const FIREBASE_DB_URL = "https://knerboard-default-rtdb.firebaseio.com";
 const ADMIN_SALT = "kunyangz_archive_v1:";
-const ADMIN_PASSWORD_HASH = "";
+const ADMIN_PASSWORD_HASH = "dbf1182dd489a52b3daec3c828eed691726f058939f2cc485c70ce5674b47e4f";
 
 const RAW_STATIC_ARCHIVE_ITEMS = Array.isArray(window.ARCHIVE_ITEMS) ? window.ARCHIVE_ITEMS : [];
 const STORAGE_ADMIN_ARCHIVE_KEY = "kunyangz_admin_archive_v1";
@@ -843,16 +747,15 @@ let activeDetailKey = null;
 let editingBoardId = null;
 let editingDetailId = null;
 let editingArchiveDetailId = null;
-let editingAdminArchiveId = null;
-let uploadedStudioMedia = [];
 const selectedPostIds = new Set();
 
-/* 신규 기능 프리뷰 게이트 (현재 쿠냥듀스만 ADMIN 전용, 일반 공개 시 return true 로 변경) */
+/* 공개 상태(ON/OFF)와 관리자 권한 연동 */
 function isFeaturePreviewEnabled(){
- return isAdmin;
+ const season = getCurrentWorldcupSeason();
+ return isAdmin || Boolean(season.isPublic);
 }
 
-/* 외부 링크 썸네일 캐시 (N년 전 쿠냥즈 / 쿠냥듀스 공용) */
+/* 외부 링크 썸네일 캐시 */
 let OG_THUMB_CACHE = {};
 const OG_THUMB_INFLIGHT = new Map();
 try{
@@ -883,6 +786,7 @@ let WORLDCUP_DATA = {
    maxVotes: 3,
    voteStart: '',
    voteEnd: '',
+   roundCutoffs: { '1': 0, '2': 0, '3': 0 },
    candidates: {}
   }
  }
@@ -1547,7 +1451,7 @@ async function loadCommunityData(){
 }
 
 /* =========================================================
-   외부 링크 썸네일 / 대표사진 자동 추출 (YouTube + OG 메타데이터)
+   외부 링크 썸네일 / 대표사진 자동 추출
 ========================================================= */
 function extractYoutubeThumb(url){
  try{
@@ -1613,7 +1517,7 @@ async function fetchExternalLinkThumbnail(rawUrl){
 }
 
 /* =========================================================
-   N년 전 쿠냥즈 (전체 공개 / 게시물이 존재하는 연도만 표시)
+   N년 전 쿠냥즈
 ========================================================= */
 function buildPastYearsMemorySlides(){
  const today = new Date();
@@ -1744,7 +1648,7 @@ function renderMemoriesSection(){
 }
 
 /* =========================================================
-   쿠냥듀스 (Kunyangduce) 로직 (현재 ADMIN 전용)
+   쿠냥듀스 (Kunyangduce) 로직
 ========================================================= */
 async function persistWorldcupData(){
  const db = cleanDbBase();
@@ -1772,12 +1676,14 @@ function getCurrentWorldcupSeason(){
    maxVotes: 3,
    voteStart: '',
    voteEnd: '',
+   roundCutoffs: { '1': 0, '2': 0, '3': 0 },
    candidates: {}
   };
  }
  const s = WORLDCUP_DATA.seasons[key];
  if(!s.maxVotes) s.maxVotes = 3;
  if(!s.currentRound) s.currentRound = '1';
+ if(!s.roundCutoffs) s.roundCutoffs = { '1': 0, '2': 0, '3': 0 };
  if(!s.candidates) s.candidates = {};
  return s;
 }
@@ -1815,6 +1721,37 @@ function getCandidateTotalVotes(cand){
   return Object.values(cand.roundVotes).reduce((sum, v) => sum + (Number(v) || 0), 0);
  }
  return Number((cand && cand.votes) || 0);
+}
+
+/* 커트라인 기반 자동 탈락 차수 계산 (반환값: 0=생존, 1/2/3=해당 차수 탈락) */
+function computeAutoEliminationMap(season){
+ const cutoffs = season.roundCutoffs || {};
+ const allEntries = Object.entries(season.candidates || {}).map(([id, val]) => ({id, ...val}));
+ const elimMap = {};
+ let aliveIds = new Set(allEntries.map(c => c.id));
+
+ ['1', '2', '3'].forEach(rk => {
+  const cut = Number(cutoffs[rk] || 0);
+  if(cut <= 0) return;
+
+  const aliveEntries = allEntries
+   .filter(c => aliveIds.has(c.id))
+   .sort((a,b) => {
+    const va = getCandidateRoundVotes(a, rk);
+    const vb = getCandidateRoundVotes(b, rk);
+    if(vb !== va) return vb - va;
+    return (a.createdAt || 0) - (b.createdAt || 0);
+   });
+
+  aliveEntries.forEach((cand, idx) => {
+   if(idx >= cut){
+    elimMap[cand.id] = Number(rk);
+    aliveIds.delete(cand.id);
+   }
+  });
+ });
+
+ return elimMap;
 }
 
 function updateWcCartDockUI(){
@@ -1927,7 +1864,7 @@ function toggleCandidateInCart(candId){
  renderWorldcupView();
 }
 
-/* 차수별 결과 확인 모달 (1차 / 2차 / 3차) */
+/* 차수별 결과 확인 모달 (커트라인 자동 탈락 판정 + 관리자만 득표수 표시) */
 function openRoundResultsModal(roundKey = null){
  const season = getCurrentWorldcupSeason();
  if(roundKey) wcResultModalRound = String(roundKey);
@@ -1942,6 +1879,7 @@ function openRoundResultsModal(roundKey = null){
  const body = $('wcResBody');
  const allEntries = Object.entries(season.candidates || {}).map(([id, val]) => ({id, ...val}));
  const visibleEntries = isAdmin ? allEntries : allEntries.filter(c => c.isVisible !== false);
+ const elimMap = computeAutoEliminationMap(season);
 
  const roundNum = Number(wcResultModalRound);
  const sorted = visibleEntries.slice().sort((a,b) => {
@@ -1956,7 +1894,7 @@ function openRoundResultsModal(roundKey = null){
  }else{
   body.innerHTML = '';
   sorted.forEach((cand, idx) => {
-   const elimRound = cand.eliminatedRound ? Number(cand.eliminatedRound) : 0;
+   const elimRound = elimMap[cand.id] || 0;
    const isOutInOrBeforeThisRound = elimRound > 0 && elimRound <= roundNum;
 
    const row = document.createElement('div');
@@ -2213,6 +2151,8 @@ function renderWorldcupView(){
  const isFinalized = Boolean(season.isFinalized);
  const maxVotes = Number(season.maxVotes) || 3;
  const period = getVotingPeriodState(season);
+ const elimMap = computeAutoEliminationMap(season);
+ const curRoundNum = Number(season.currentRound || '1');
 
  const menuBadge = $('wcMenuBadge');
  if(isFinalized){
@@ -2226,7 +2166,7 @@ function renderWorldcupView(){
   menuBadge.textContent = 'SOON';
  }
 
- /* 결과 확인 버튼: 투표 기간이 끝났거나 최종 종료되었거나 Admin일 때 표시 */
+ /* 결과 확인 버튼: 관리자(항상) / 일반 방문자(투표 기간 종료 또는 최종 종료 시) */
  $('wcOpenResultsBtn').hidden = !(isAdmin || period.status === 'ended' || isFinalized);
 
  const selectEl = $('wcSeasonSelect');
@@ -2252,6 +2192,11 @@ function renderWorldcupView(){
   $('wcVoteStartInput').value = season.voteStart || '';
   $('wcVoteEndInput').value = season.voteEnd || '';
 
+  const cutoffs = season.roundCutoffs || {};
+  $('wcCutRound1').value = cutoffs['1'] || '';
+  $('wcCutRound2').value = cutoffs['2'] || '';
+  $('wcCutRound3').value = cutoffs['3'] || '';
+
   const pubBtn = $('wcTogglePublicBtn');
   pubBtn.classList.toggle('is-on', isPublic);
   pubBtn.textContent = isPublic ? '공개 상태: ON' : '공개 상태: OFF';
@@ -2268,7 +2213,8 @@ function renderWorldcupView(){
 
    const info = document.createElement('div');
    info.style.cssText = 'min-width:0;flex:1;';
-   const elimTag = cand.eliminatedRound ? ` [${cand.eliminatedRound}차 탈락]` : '';
+   const elimRound = elimMap[cid] || 0;
+   const elimTag = elimRound ? ` [${elimRound}차 탈락]` : '';
    const visTag = cand.isVisible === false ? '[비공개] ' : '';
    info.innerHTML = `<strong>${visTag}${cand.title}</strong> <span style="font:10px var(--mono);color:#b95079;">(${getCandidateTotalVotes(cand)}표${elimTag})</span>`;
 
@@ -2280,23 +2226,6 @@ function renderWorldcupView(){
    editBtn.textContent = wcEditingCandidateId === cid ? '닫기' : '수정';
    editBtn.addEventListener('click', () => {
     wcEditingCandidateId = wcEditingCandidateId === cid ? null : cid;
-    renderWorldcupView();
-   });
-
-   const elimSelect = document.createElement('select');
-   elimSelect.className = 'wc-year-select';
-   elimSelect.style.height = '24px';
-   elimSelect.style.fontSize = '10px';
-   elimSelect.innerHTML = `
-    <option value="">생존</option>
-    <option value="1">1차 탈락</option>
-    <option value="2">2차 탈락</option>
-    <option value="3">3차 탈락</option>
-   `;
-   elimSelect.value = cand.eliminatedRound || '';
-   elimSelect.addEventListener('change', async () => {
-    season.candidates[cid].eliminatedRound = elimSelect.value;
-    await persistWorldcupData();
     renderWorldcupView();
    });
 
@@ -2325,7 +2254,6 @@ function renderWorldcupView(){
    });
 
    btns.appendChild(editBtn);
-   btns.appendChild(elimSelect);
    btns.appendChild(visBtn);
    btns.appendChild(delBtn);
 
@@ -2375,7 +2303,7 @@ function renderWorldcupView(){
 
     const cancelBtn = document.createElement('button');
     cancelBtn.type = 'button';
-    cancelBtn.className = 'studio-cancel-btn';
+    cancelBtn.className = 'edit-cancel-btn';
     cancelBtn.textContent = '취소';
     cancelBtn.addEventListener('click', () => {
      wcEditingCandidateId = null;
@@ -2397,7 +2325,7 @@ function renderWorldcupView(){
  const allEntries = Object.entries(season.candidates || {}).map(([id, val]) => ({id, ...val}));
  const visibleEntries = isAdmin ? allEntries : allEntries.filter(c => c.isVisible !== false);
 
- /* 1) 쿠냥듀스 최종 종료 시: 최종 결과 화면만 표시 (1~9위 컬러, 10위~ 흑백, 클릭 시 영상 시청) */
+ /* 1) 쿠냥듀스 최종 종료 시: 최종 결과 화면만 표시 (1~9위 컬러, 10위~ 흑백) */
  if(isFinalized){
   $('wcStartStage').hidden = true;
   $('wcVoteStage').hidden = true;
@@ -2463,7 +2391,11 @@ function renderWorldcupView(){
  $('wcVoteGuideLeft').textContent = t.wcVoteGuide;
  $('wcVoteLimitBadge').textContent = `MAX ${maxVotes}`;
 
- const activeCandidates = visibleEntries.filter(c => !c.eliminatedRound);
+ /* 커트라인에 의해 이전 차수에서 탈락한 후보는 자동 제외 */
+ const activeCandidates = visibleEntries.filter(c => {
+  const elimRound = elimMap[c.id] || 0;
+  return elimRound === 0 || elimRound >= curRoundNum;
+ });
 
  renderCandidateGridWithDrawer({
   gridEl: $('wcGrid3'),
@@ -2571,9 +2503,7 @@ async function deleteAdminArchiveItem(itemId){
   if(!db) localStorage.setItem(STORAGE_ADMIN_ARCHIVE_KEY, JSON.stringify(ADMIN_ARCHIVE_ITEMS));
  }
 
- if(editingAdminArchiveId === itemId) resetAdminArchiveForm();
  if(editingArchiveDetailId === itemId) editingArchiveDetailId = null;
- renderAdminArchiveStudio();
  renderMemoriesSection();
  renderCalendar();
  renderSearch();
@@ -2617,201 +2547,6 @@ function readSmallVideoAsDataUrl(file){
   reader.onerror = reject;
   reader.onload = () => resolve(reader.result);
   reader.readAsDataURL(file);
- });
-}
-
-function renderStudioMediaThumbs(){
- const box = $('admMediaThumbs');
- box.innerHTML = '';
- uploadedStudioMedia.forEach((item, idx) => {
-  const chip = document.createElement('div');
-  chip.className = 'studio-thumb';
-  if(item.kind === 'image'){
-   const img = document.createElement('img');
-   img.src = item.src;
-   img.alt = item.name || '첨부 이미지';
-   chip.appendChild(img);
-  }else{
-   chip.textContent = 'VIDEO';
-  }
-  const del = document.createElement('button');
-  del.type = 'button';
-  del.className = 'studio-thumb-del';
-  del.textContent = '×';
-  del.title = '첨부 제거';
-  del.addEventListener('click', () => {
-   uploadedStudioMedia.splice(idx, 1);
-   renderStudioMediaThumbs();
-  });
-  chip.appendChild(del);
-  box.appendChild(chip);
- });
-}
-
-function showStudioMsg(type, text){
- const box = $('admStudioMsg');
- box.className = 'board-msg ' + type;
- box.textContent = text;
-}
-function clearStudioMsg(){
- const box = $('admStudioMsg');
- box.className = 'board-msg';
- box.textContent = '';
-}
-
-function resetAdminArchiveForm(){
- editingAdminArchiveId = null;
- $('studioFormHeading').textContent = '아카이브 일정 등록';
- $('admSubmitBtn').textContent = '달력에 등록';
- $('admCancelEditBtn').hidden = true;
- $('admTitle').value = '';
- $('admCategory').value = '';
- $('admUrl').value = '';
- $('admKeywords').value = '';
- $('admMediaUrl').value = '';
- $('admDesc').value = '';
- uploadedStudioMedia = [];
- renderStudioMediaThumbs();
- clearStudioMsg();
-}
-
-function startEditAdminArchiveItem(item){
- if(!item || !item.id) return;
- editingAdminArchiveId = item.id;
- $('studioFormHeading').textContent = '아카이브 일정 수정';
- $('admSubmitBtn').textContent = '수정 저장';
- $('admCancelEditBtn').hidden = false;
-
- $('admDate').value = item.date || '';
- $('admTitle').value = item.title || '';
- $('admCategory').value = item.category || '';
- $('admUrl').value = item.url || '';
- $('admKeywords').value = Array.isArray(item.keywords) ? item.keywords.join(', ') : '';
- $('admDesc').value = item.description || '';
-
- const imgs = [].concat(item.image || [], item.images || []).filter(Boolean);
- const vids = item.video ? [item.video] : [];
- const allMedia = [...imgs, ...vids];
-
- uploadedStudioMedia = [];
- const urlMedia = [];
- allMedia.forEach(src => {
-  if(String(src).startsWith('data:image/')){
-   uploadedStudioMedia.push({kind: 'image', src, name: '첨부 이미지'});
-  }else if(String(src).startsWith('data:video/')){
-   uploadedStudioMedia.push({kind: 'video', src, name: '첨부 영상'});
-  }else{
-   urlMedia.push(src);
-  }
- });
- $('admMediaUrl').value = urlMedia.join(', ');
- renderStudioMediaThumbs();
- clearStudioMsg();
-
- if(activeDetailKey) closeDateDetail();
- $('adminArchiveStudio').scrollIntoView({behavior: 'smooth', block: 'start'});
-}
-
-function renderAdminArchiveStudio(){
- const studio = $('adminArchiveStudio');
- if(!isAdmin){
-  studio.hidden = true;
-  return;
- }
- studio.hidden = false;
-
- const listWrap = $('studioListWrap');
- const listEl = $('studioList');
- const allOfficial = getAllOfficialArchiveItems().sort((a,b) => (b.date || '').localeCompare(a.date || ''));
- $('studioListCount').textContent = `${allOfficial.length}`;
-
- if(!allOfficial.length){
-  listWrap.hidden = true;
-  listEl.innerHTML = '';
-  return;
- }
-
- const filterQ = ($('studioListFilter').value || '').trim().toLowerCase();
- const filtered = filterQ
-  ? allOfficial.filter(it => [it.date, it.title, it.category, ...(it.keywords || []), it.description].join(' ').toLowerCase().includes(filterQ))
-  : allOfficial;
-
- listWrap.hidden = false;
- listEl.innerHTML = '';
-
- if(!filtered.length){
-  listEl.innerHTML = '<div class="search-empty">일치하는 게시물이 없습니다.</div>';
-  return;
- }
-
- filtered.forEach(item => {
-  const row = document.createElement('div');
-  row.className = 'studio-item';
-
-  const info = document.createElement('div');
-  info.className = 'studio-item-info';
-
-  const top = document.createElement('div');
-  top.className = 'studio-item-top';
-  const metaLabel = [item.date ? item.date.replaceAll('-', '.') : '', item.category || ''].filter(Boolean).join(' · ');
-  top.textContent = metaLabel;
-
-  const badge = document.createElement('span');
-  badge.className = 'studio-item-badge';
-  badge.textContent = item.isStaticSource ? 'JS' : 'ADMIN';
-  top.appendChild(badge);
-
-  const title = document.createElement('div');
-  title.className = 'studio-item-title';
-  title.textContent = formatTitleWithEmoji(item.title || '', item);
-
-  const sub = document.createElement('div');
-  sub.className = 'studio-item-sub';
-  const kwText = Array.isArray(item.keywords) && item.keywords.length ? `#${item.keywords.join(' #')}` : '';
-  sub.textContent = [kwText, item.url || ''].filter(Boolean).join(' · ');
-
-  info.appendChild(top);
-  info.appendChild(title);
-  if(sub.textContent) info.appendChild(sub);
-  row.appendChild(info);
-
-  row.addEventListener('click', () => {
-   if(item.date){
-    switchMainView('calendar');
-    const d = parseDate(item.date);
-    current = new Date(d.getFullYear(), d.getMonth(), 1);
-    renderCalendar();
-    openDateDetail(item.date);
-   }
-  });
-
-  const actions = document.createElement('div');
-  actions.className = 'board-item-actions';
-
-  const editBtn = document.createElement('button');
-  editBtn.type = 'button';
-  editBtn.className = 'board-edit-btn';
-  editBtn.textContent = '수정';
-  editBtn.addEventListener('click', e => {
-   e.stopPropagation();
-   startEditAdminArchiveItem(item);
-  });
-
-  const delBtn = document.createElement('button');
-  delBtn.type = 'button';
-  delBtn.className = 'board-del-btn';
-  delBtn.textContent = '삭제';
-  delBtn.addEventListener('click', e => {
-   e.stopPropagation();
-   if(confirm(`"${item.title}" 항목을 삭제하시겠습니까?`)){
-    deleteAdminArchiveItem(item.id);
-   }
-  });
-
-  actions.appendChild(editBtn);
-  actions.appendChild(delBtn);
-  row.appendChild(actions);
-  listEl.appendChild(row);
  });
 }
 
@@ -3268,88 +3003,17 @@ function buildArchiveEditFormElement(item, onSaved, onCancel){
  row2.appendChild(kwInp);
  row2.appendChild(urlInp);
 
- const imgs = [].concat(item.image || [], item.images || []).filter(Boolean);
- const vids = item.video ? [item.video] : [];
- const localDataMedia = [];
- const urlMediaList = [];
- [...imgs, ...vids].forEach(src => {
-  if(String(src).startsWith('data:image/')) localDataMedia.push({kind: 'image', src});
-  else if(String(src).startsWith('data:video/')) localDataMedia.push({kind: 'video', src});
-  else urlMediaList.push(src);
- });
-
- const mediaBar = document.createElement('div');
- mediaBar.className = 'studio-media-bar';
-
  const mediaInp = document.createElement('input');
  mediaInp.type = 'text';
  mediaInp.className = 'board-input';
  mediaInp.placeholder = '이미지 또는 영상 URL (쉼표 구분)';
- mediaInp.value = urlMediaList.join(', ');
+ const imgs = [].concat(item.image || [], item.images || []).filter(Boolean);
+ const vids = item.video ? [item.video] : [];
+ mediaInp.value = [...imgs, ...vids].join(', ');
 
- const fileLabel = document.createElement('label');
- fileLabel.className = 'studio-file-label';
- fileLabel.textContent = '+ 파일';
- const fileInp = document.createElement('input');
- fileInp.type = 'file';
- fileInp.accept = 'image/*,video/*';
- fileInp.multiple = true;
- fileInp.hidden = true;
- fileLabel.appendChild(fileInp);
-
- mediaBar.appendChild(mediaInp);
- mediaBar.appendChild(fileLabel);
-
- const thumbsBox = document.createElement('div');
- thumbsBox.className = 'studio-thumbs';
-
- function refreshInlineThumbs(){
-  thumbsBox.innerHTML = '';
-  localDataMedia.forEach((m, idx) => {
-   const chip = document.createElement('div');
-   chip.className = 'studio-thumb';
-   if(m.kind === 'image'){
-    const img = document.createElement('img');
-    img.src = m.src;
-    chip.appendChild(img);
-   }else{
-    chip.textContent = 'VIDEO';
-   }
-   const del = document.createElement('button');
-   del.type = 'button';
-   del.className = 'studio-thumb-del';
-   del.textContent = '×';
-   del.addEventListener('click', () => {
-    localDataMedia.splice(idx, 1);
-    refreshInlineThumbs();
-   });
-   chip.appendChild(del);
-   thumbsBox.appendChild(chip);
-  });
- }
- refreshInlineThumbs();
-
- fileInp.addEventListener('change', async e => {
-  const files = Array.from(e.target.files || []);
-  for(const f of files){
-   try{
-    if(f.type.startsWith('image/')){
-     const src = await compressImageToDataUrl(f);
-     localDataMedia.push({kind: 'image', src});
-    }else if(f.type.startsWith('video/')){
-     const src = await readSmallVideoAsDataUrl(f);
-     localDataMedia.push({kind: 'video', src});
-    }
-   }catch(err){
-    errDiv.textContent = err.message || '파일 처리 오류';
-   }
-  }
-  e.target.value = '';
-  refreshInlineThumbs();
- });
-
- const descInp = document.createElement('textarea');
- descInp.className = 'studio-textarea';
+ const descInp = document.createElement('input');
+ descInp.type = 'text';
+ descInp.className = 'board-input';
  descInp.placeholder = '설명 또는 메모 (선택)';
  descInp.value = item.description || '';
 
@@ -3407,17 +3071,11 @@ function buildArchiveEditFormElement(item, onSaved, onCancel){
 
   const finalImages = [];
   let finalVideo = '';
-
   rawMedia.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).forEach(entry => {
    const u = safeUrl(entry);
    if(!u || isSelfUrl(u)) return;
    if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(u) && !finalVideo) finalVideo = u;
    else finalImages.push(u);
-  });
-
-  localDataMedia.forEach(m => {
-   if(m.kind === 'image') finalImages.push(m.src);
-   else if(m.kind === 'video' && !finalVideo) finalVideo = m.src;
   });
 
   const keywords = rawKw ? rawKw.split(',').map(k => k.trim()).filter(Boolean) : [];
@@ -3447,8 +3105,7 @@ function buildArchiveEditFormElement(item, onSaved, onCancel){
 
  panel.appendChild(row1);
  panel.appendChild(row2);
- panel.appendChild(mediaBar);
- panel.appendChild(thumbsBox);
+ panel.appendChild(mediaInp);
  panel.appendChild(descInp);
  panel.appendChild(errDiv);
  panel.appendChild(btnRow);
@@ -3460,9 +3117,6 @@ function openDateDetail(key){
  const t = i18n[language];
  const [yy,mm,dd] = key.split('-');
  $('detailDate').textContent = `${yy}.${mm}.${dd}`;
-
- const addBtn = $('detailAddArchiveBtn');
- addBtn.hidden = !isAdmin;
 
  const items = itemsForDate(key);
  if(!items.length){
@@ -3562,7 +3216,6 @@ function openDateDetail(key){
       current = new Date(d.getFullYear(), d.getMonth(), 1);
       renderCalendar();
       renderMemoriesSection();
-      renderAdminArchiveStudio();
       renderSearch();
       openDateDetail(newDate);
      },
@@ -3627,7 +3280,8 @@ function openDateDetail(key){
     actions.remove();
    }
 
-   if(!media.children.length && !actions.parentNode){
+   /* 생일 자동 표시 카드는 해당 멘트 제외 */
+   if(!media.children.length && !actions.parentNode && !item.isBirthday){
     const p = document.createElement('p');
     p.className = 'detail-description';
     p.textContent = '등록된 이미지나 영상, 외부 링크가 없습니다.';
@@ -4038,7 +3692,7 @@ function renderText(){
 }
 
 /* =========================================================
-   이벤트 바인딩 (N년 전 쿠냥즈 / 쿠냥듀스 / 아카이브 / 게시판)
+   이벤트 바인딩
 ========================================================= */
 $('memPrevBtn').addEventListener('click', () => {
  memorySlideIndex -= 1;
@@ -4145,6 +3799,7 @@ $('wcRoundSelect').addEventListener('change', async e => {
  if(!isAdmin) return;
  const season = getCurrentWorldcupSeason();
  season.currentRound = e.target.value;
+ wcCartIds = [];
  await persistWorldcupData();
  renderWorldcupView();
 });
@@ -4185,6 +3840,18 @@ $('wcClearPeriodBtn').addEventListener('click', async () => {
  renderWorldcupView();
 });
 
+$('wcSaveCutoffsBtn').addEventListener('click', async () => {
+ if(!isAdmin) return;
+ const season = getCurrentWorldcupSeason();
+ season.roundCutoffs = {
+  '1': Math.max(0, Number($('wcCutRound1').value) || 0),
+  '2': Math.max(0, Number($('wcCutRound2').value) || 0),
+  '3': Math.max(0, Number($('wcCutRound3').value) || 0)
+ };
+ await persistWorldcupData();
+ renderWorldcupView();
+});
+
 $('wcAddSeasonBtn').addEventListener('click', async () => {
  if(!isAdmin) return;
  const newYear = prompt('추가할 시즌 연도를 입력하세요 (예: 2027):');
@@ -4199,12 +3866,40 @@ $('wcAddSeasonBtn').addEventListener('click', async () => {
    maxVotes: 3,
    voteStart: '',
    voteEnd: '',
+   roundCutoffs: { '1': 0, '2': 0, '3': 0 },
    candidates: {}
   };
  }
  WORLDCUP_DATA.activeSeason = y;
  wcStarted = false;
  wcCartIds = [];
+ await persistWorldcupData();
+ renderWorldcupView();
+});
+
+$('wcDeleteSeasonBtn').addEventListener('click', async () => {
+ if(!isAdmin) return;
+ const season = getCurrentWorldcupSeason();
+ const year = String(season.year || WORLDCUP_DATA.activeSeason);
+ const years = Object.keys(WORLDCUP_DATA.seasons || {}).sort();
+
+ if(years.length <= 1){
+  alert('최소 1개의 연도는 남아있어야 합니다.');
+  return;
+ }
+
+ const ok = confirm(`정말로 ${year}년 쿠냥듀스 시즌을 삭제하시겠습니까?\n(등록된 후보와 투표 기록이 모두 일괄 삭제됩니다.)`);
+ if(!ok) return;
+
+ delete WORLDCUP_DATA.seasons[year];
+ const nextYears = Object.keys(WORLDCUP_DATA.seasons).sort();
+ WORLDCUP_DATA.activeSeason = nextYears[nextYears.length - 1];
+ wcStarted = false;
+ wcExpandedCandidateId = null;
+ wcFinalExpandedCandidateId = null;
+ wcEditingCandidateId = null;
+ wcCartIds = [];
+
  await persistWorldcupData();
  renderWorldcupView();
 });
@@ -4225,7 +3920,6 @@ $('wcQuickCandForm').addEventListener('submit', async e => {
   url,
   thumb: resolveImmediateThumbnail(url),
   isVisible,
-  eliminatedRound: '',
   votes: 0,
   roundVotes: {'1': 0, '2': 0, '3': 0},
   createdAt: Date.now()
@@ -4235,145 +3929,6 @@ $('wcQuickCandForm').addEventListener('submit', async e => {
  $('wcCandUrl').value = '';
  await persistWorldcupData();
  renderWorldcupView();
-});
-
-/* 관리자 아카이브 파일 첨부 및 등록 폼 이벤트 */
-$('admFileInput').addEventListener('change', async e => {
- clearStudioMsg();
- const files = Array.from(e.target.files || []);
- if(!files.length) return;
- for(const file of files){
-  try{
-   if(file.type.startsWith('image/')){
-    const dataUrl = await compressImageToDataUrl(file);
-    uploadedStudioMedia.push({kind: 'image', src: dataUrl, name: file.name});
-   }else if(file.type.startsWith('video/')){
-    const dataUrl = await readSmallVideoAsDataUrl(file);
-    uploadedStudioMedia.push({kind: 'video', src: dataUrl, name: file.name});
-   }
-  }catch(err){
-   showStudioMsg('error', err.message || '파일 처리 중 오류가 발생했습니다.');
-  }
- }
- e.target.value = '';
- renderStudioMediaThumbs();
-});
-
-$('admCancelEditBtn').addEventListener('click', () => resetAdminArchiveForm());
-$('studioListFilter').addEventListener('input', () => renderAdminArchiveStudio());
-
-$('detailAddArchiveBtn').addEventListener('click', () => {
- const targetDate = activeDetailKey;
- closeDateDetail();
- resetAdminArchiveForm();
- if(targetDate) $('admDate').value = targetDate;
- $('adminArchiveStudio').scrollIntoView({behavior: 'smooth', block: 'start'});
- $('admTitle').focus();
-});
-
-$('genHashBtn').addEventListener('click', async () => {
- const pw = prompt('새로 사용할 관리자 비밀번호를 입력하세요:');
- if(pw === null || !pw.trim()) return;
- await generateAdminHashLine(pw.trim());
-});
-
-$('exportArchiveJsBtn').addEventListener('click', async () => {
- const cleanList = getAllOfficialArchiveItems().map(({id, isAdminCustom, isStaticSource, createdAt, updatedAt, deleted, ...rest}) => rest);
- const code = `window.ARCHIVE_ITEMS = ${JSON.stringify(cleanList, null, 2)};\n`;
- try{
-  await navigator.clipboard.writeText(code);
-  showStudioMsg('success', '전체 아카이브 데이터가 JS 코드로 클립보드에 복사되었습니다.');
- }catch(e){
-  prompt('아래 코드를 복사해 보관하세요:', code);
- }
-});
-
-$('adminArchiveForm').addEventListener('submit', async e => {
- e.preventDefault();
- clearStudioMsg();
-
- const dateVal = ($('admDate').value || '').trim();
- const titleVal = ($('admTitle').value || '').trim();
- const categoryVal = ($('admCategory').value || '').trim();
- const rawUrlVal = ($('admUrl').value || '').trim();
- const keywordsRaw = ($('admKeywords').value || '').trim();
- const mediaUrlRaw = ($('admMediaUrl').value || '').trim();
- const descVal = ($('admDesc').value || '').trim();
-
- if(!dateVal || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)){
-  showStudioMsg('error', '날짜를 선택해 주세요.');
-  $('admDate').focus();
-  return;
- }
- if(!titleVal){
-  showStudioMsg('error', '제목을 입력해 주세요.');
-  $('admTitle').focus();
-  return;
- }
-
- let validUrl = '';
- if(rawUrlVal){
-  validUrl = safeUrl(rawUrlVal);
-  if(!validUrl || isSelfUrl(validUrl)){
-   showStudioMsg('error', '올바른 외부 링크(http:// 또는 https://)를 입력해 주세요.');
-   $('admUrl').focus();
-   return;
-  }
- }
-
- const images = [];
- let video = '';
-
- mediaUrlRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).forEach(entry => {
-  const u = safeUrl(entry);
-  if(!u || isSelfUrl(u)) return;
-  if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(u) && !video) video = u;
-  else images.push(u);
- });
-
- uploadedStudioMedia.forEach(m => {
-  if(m.kind === 'image') images.push(m.src);
-  else if(m.kind === 'video' && !video) video = m.src;
- });
-
- const keywords = keywordsRaw
-  ? keywordsRaw.split(',').map(k => k.trim()).filter(Boolean)
-  : [];
-
- const payload = {
-  date: dateVal,
-  title: titleVal,
-  category: categoryVal,
-  url: validUrl,
-  images: images,
-  video: video,
-  keywords: keywords,
-  description: descVal,
-  createdAt: Date.now()
- };
-
- const submitBtn = $('admSubmitBtn');
- submitBtn.disabled = true;
-
- try{
-  const wasEdit = Boolean(editingAdminArchiveId);
-  await saveAdminArchiveItem(payload, editingAdminArchiveId);
-  resetAdminArchiveForm();
-  $('admDate').value = dateVal;
-  showStudioMsg('success', wasEdit ? '수정되었습니다!' : '달력에 등록되었습니다!');
-
-  switchMainView('calendar');
-  const d = parseDate(dateVal);
-  current = new Date(d.getFullYear(), d.getMonth(), 1);
-  renderCalendar();
-  renderMemoriesSection();
-  renderAdminArchiveStudio();
-  renderSearch();
- }catch(err){
-  showStudioMsg('error', '저장 중 오류가 발생했습니다. 이미지 용량이 너무 큰 경우 줄여서 다시 시도해 주세요.');
- }finally{
-  submitBtn.disabled = false;
- }
 });
 
 /* 일괄 선택 & 일괄 삭제 이벤트 */
@@ -4490,7 +4045,6 @@ function applyAdminStateUI(){
   switchMainView('calendar');
  }
  renderMemoriesSection();
- renderAdminArchiveStudio();
  renderBoardList();
  renderWorldcupView();
  if(activeDetailKey) openDateDetail(activeDetailKey);
@@ -4505,7 +4059,6 @@ async function handleAdminAuthClick(){
    editingDetailId = null;
    editingArchiveDetailId = null;
    wcEditingCandidateId = null;
-   resetAdminArchiveForm();
    selectedPostIds.clear();
    sessionStorage.removeItem(SESSION_ADMIN_KEY);
    applyAdminStateUI();
@@ -4590,19 +4143,16 @@ document.querySelectorAll('.lang').forEach(btn => btn.addEventListener('click', 
  syncAdminButton();
  const todayStr = dateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
  $('postDate').value = todayStr;
- $('admDate').value = todayStr;
 
  switchMainView('calendar');
  renderCalendar();
  renderText();
- renderAdminArchiveStudio();
  renderMemoriesSection();
  renderWorldcupView();
 
  currentIpHash = await detectVisitorIpHash();
  await loadCommunityData();
  renderCalendar();
- renderAdminArchiveStudio();
  renderBoardList();
  renderSearch();
  renderMemoriesSection();
