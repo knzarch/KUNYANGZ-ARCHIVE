@@ -119,7 +119,7 @@ main{padding:24px 0 70px}
 .wc-start-sub{font-size:12px;color:var(--muted);margin:0 0 22px;line-height:1.6}
 .wc-start-btn{min-width:210px;height:48px;padding:0 34px;border:1.5px solid #e289ab;background:linear-gradient(180deg,#fff6fa 0%,#ffe6f0 100%);color:#bd4e79;font:800 16px var(--mono);letter-spacing:.18em;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(216,109,150,.16);transition:.18s}
 .wc-start-btn:hover:not(:disabled){background:#ffd7e7;transform:translateY(-1px);box-shadow:0 8px 22px rgba(216,109,150,.24)}
-.wc-start-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.wc-start-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;letter-spacing:.12em}
 
 /* 투표 3열 그리드 + 행 아래 더보기 패널 */
 .wc-vote-stage{margin-top:8px}
@@ -419,7 +419,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
  <div class="wrap sub-nav-inner">
   <button type="button" class="sub-nav-btn" id="navWorldcupBtn">
    <span id="navWorldcupLabel">쿠냥듀스</span>
-   <span class="nav-pill-badge soon" id="wcMenuBadge">SOON</span>
+   <span class="nav-pill-badge soon" id="wcMenuBadge">COMING SOON</span>
   </button>
  </div>
 </nav>
@@ -489,6 +489,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
       </select>
      </label>
      <button type="button" class="wc-switch-btn" id="wcTogglePublicBtn">공개 상태: OFF</button>
+     <button type="button" class="wc-switch-btn" id="wcToggleOpenBtn">투표 오픈: OFF</button>
      <button type="button" class="wc-switch-btn" id="wcToggleFinalBtn">최종 종료: OFF</button>
      <button type="button" class="wc-switch-btn" id="wcAddSeasonBtn">+ 연도 추가</button>
      <button type="button" class="wc-switch-btn" id="wcDeleteSeasonBtn" style="color:#c64b66;border-color:#f2c4ce;">연도 삭제</button>
@@ -535,7 +536,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
    <div class="wc-period-banner" id="wcPeriodBanner" hidden></div>
   </div>
 
-  <!-- START 화면 (최종 종료 시 숨김) -->
+  <!-- START / COMING SOON 화면 (최종 종료 시 숨김) -->
   <div class="wc-start-stage" id="wcStartStage">
    <p class="wc-start-sub" id="wcStartSubText">최고의 쿠냥즈 모먼트를 직접 감상하고 투표해 보세요!</p>
    <button type="button" class="wc-start-btn" id="wcStartBtn">START</button>
@@ -781,6 +782,7 @@ let WORLDCUP_DATA = {
   '2026': {
    year: '2026',
    isPublic: false,
+   isVotingOpen: false,
    isFinalized: false,
    currentRound: '1',
    maxVotes: 3,
@@ -915,7 +917,7 @@ const i18n = {
   wcResultModalTitle: '차수별 결과 및 탈락 후보 순위',
   wcStartSub: '최고의 쿠냥즈 모먼트를 직접 감상하고 투표해 보세요!',
   wcPeriodClosedSub: '투표 기간이 종료되었습니다. 상단 [결과 확인]에서 순위를 확인해 주세요.',
-  wcPeriodUpcomingSub: '아직 투표 기간이 시작되지 않았습니다.',
+  wcPeriodUpcomingSub: 'COMING SOON · 아직 투표가 시작되지 않았습니다.',
   wcVoteGuide: '후보를 선택하면 영상 재생과 담기 버튼이 펼쳐집니다.',
   wcAddBtn: '담기',
   wcAddedBtn: '담김 ✓',
@@ -990,7 +992,7 @@ const i18n = {
   wcResultModalTitle: 'Round Results & Eliminated Rankings',
   wcStartSub: 'Watch your favorite Kunyangz moments and cast your votes!',
   wcPeriodClosedSub: 'The voting period has ended. Check rankings in [View Results].',
-  wcPeriodUpcomingSub: 'The voting period has not started yet.',
+  wcPeriodUpcomingSub: 'COMING SOON · Voting has not started yet.',
   wcVoteGuide: 'Tap a candidate to watch the clip and add it to your picks.',
   wcAddBtn: 'Add',
   wcAddedBtn: 'Added ✓',
@@ -1065,7 +1067,7 @@ const i18n = {
   wcResultModalTitle: '各轮结果与淘汰候选排名',
   wcStartSub: '观看你最喜欢的 risa陆也 瞬间并投票吧！',
   wcPeriodClosedSub: '投票时间已结束，请在上方 [查看结果] 中查看排名。',
-  wcPeriodUpcomingSub: '投票时间尚未开始。',
+  wcPeriodUpcomingSub: 'COMING SOON · 投票尚未开始。',
   wcVoteGuide: '点击候选可展开播放视频并加入已选列表。',
   wcAddBtn: '加入',
   wcAddedBtn: '已加入 ✓',
@@ -1140,7 +1142,7 @@ const i18n = {
   wcResultModalTitle: 'ラウンド別結果・脱落候補ランキング',
   wcStartSub: 'お気に入りのクニャンズの瞬間を見て投票しよう！',
   wcPeriodClosedSub: '投票期間が終了しました。上部の［結果確認］から順位をご覧ください。',
-  wcPeriodUpcomingSub: 'まだ投票期間が始まっていません。',
+  wcPeriodUpcomingSub: 'COMING SOON · まだ投票が始まっていません。',
   wcVoteGuide: '候補をタップすると動画再生と追加ボタンが開きます。',
   wcAddBtn: '追加',
   wcAddedBtn: '追加済 ✓',
@@ -1671,6 +1673,7 @@ function getCurrentWorldcupSeason(){
   WORLDCUP_DATA.seasons[key] = {
    year: key,
    isPublic: false,
+   isVotingOpen: false,
    isFinalized: false,
    currentRound: '1',
    maxVotes: 3,
@@ -1762,6 +1765,7 @@ function updateWcCartDockUI(){
  const showDock = isFeaturePreviewEnabled()
   && activeMainView === 'worldcup'
   && !season.isFinalized
+  && Boolean(season.isVotingOpen)
   && period.status === 'open'
   && wcStarted;
 
@@ -2148,6 +2152,7 @@ function renderWorldcupView(){
 
  const season = getCurrentWorldcupSeason();
  const isPublic = Boolean(season.isPublic);
+ const isVotingOpen = Boolean(season.isVotingOpen);
  const isFinalized = Boolean(season.isFinalized);
  const maxVotes = Number(season.maxVotes) || 3;
  const period = getVotingPeriodState(season);
@@ -2158,12 +2163,12 @@ function renderWorldcupView(){
  if(isFinalized){
   menuBadge.className = 'nav-pill-badge final';
   menuBadge.textContent = 'FINAL';
- }else if(isPublic){
+ }else if(isPublic && isVotingOpen && period.status === 'open'){
   menuBadge.className = 'nav-pill-badge live';
   menuBadge.textContent = `${season.currentRound || '1'}차`;
  }else{
   menuBadge.className = 'nav-pill-badge soon';
-  menuBadge.textContent = 'SOON';
+  menuBadge.textContent = 'COMING SOON';
  }
 
  /* 결과 확인 버튼: 관리자(항상) / 일반 방문자(투표 기간 종료 또는 최종 종료 시) */
@@ -2200,6 +2205,10 @@ function renderWorldcupView(){
   const pubBtn = $('wcTogglePublicBtn');
   pubBtn.classList.toggle('is-on', isPublic);
   pubBtn.textContent = isPublic ? '공개 상태: ON' : '공개 상태: OFF';
+
+  const openBtn = $('wcToggleOpenBtn');
+  openBtn.classList.toggle('is-on', isVotingOpen);
+  openBtn.textContent = isVotingOpen ? '투표 오픈: ON' : '투표 오픈: OFF';
 
   const finBtn = $('wcToggleFinalBtn');
   finBtn.classList.toggle('is-on', isFinalized);
@@ -2357,7 +2366,7 @@ function renderWorldcupView(){
   return;
  }
 
- /* 2) 진행 중 / 기간 종료 상태 */
+ /* 2) 진행 중 / COMING SOON / 기간 종료 상태 */
  $('wcFinalStage').hidden = true;
 
  if(period.status === 'ended'){
@@ -2365,21 +2374,24 @@ function renderWorldcupView(){
   $('wcStartStage').hidden = false;
   $('wcVoteStage').hidden = true;
   $('wcStartSubText').textContent = t.wcPeriodClosedSub;
+  $('wcStartBtn').textContent = 'ENDED';
   $('wcStartBtn').disabled = true;
   updateWcCartDockUI();
   return;
  }
 
- if(period.status === 'upcoming'){
+ if(!isVotingOpen || period.status === 'upcoming'){
   wcStarted = false;
   $('wcStartStage').hidden = false;
   $('wcVoteStage').hidden = true;
   $('wcStartSubText').textContent = t.wcPeriodUpcomingSub;
+  $('wcStartBtn').textContent = 'COMING SOON';
   $('wcStartBtn').disabled = true;
   updateWcCartDockUI();
   return;
  }
 
+ $('wcStartBtn').textContent = 'START';
  $('wcStartBtn').disabled = false;
  $('wcStartSubText').textContent = t.wcStartSub;
  $('wcStartStage').hidden = wcStarted;
@@ -3812,6 +3824,15 @@ $('wcTogglePublicBtn').addEventListener('click', async () => {
  renderWorldcupView();
 });
 
+$('wcToggleOpenBtn').addEventListener('click', async () => {
+ if(!isAdmin) return;
+ const season = getCurrentWorldcupSeason();
+ season.isVotingOpen = !season.isVotingOpen;
+ wcStarted = false;
+ await persistWorldcupData();
+ renderWorldcupView();
+});
+
 $('wcToggleFinalBtn').addEventListener('click', async () => {
  if(!isAdmin) return;
  const season = getCurrentWorldcupSeason();
@@ -3861,6 +3882,7 @@ $('wcAddSeasonBtn').addEventListener('click', async () => {
   WORLDCUP_DATA.seasons[y] = {
    year: y,
    isPublic: false,
+   isVotingOpen: false,
    isFinalized: false,
    currentRound: '1',
    maxVotes: 3,
