@@ -927,7 +927,7 @@ const i18n = {
   wcCartEmpty: '아직 담은 후보가 없습니다.',
   wcVoteSubmit: '투표',
   wcVoteDone: n => `${n}개 후보에 투표가 완료되었습니다!`,
-  wcAlreadyVoted: '이미 이번 차수에 투표하셨습니다.',
+  wcAlreadyVoted: '오늘은 이미 투표하셨습니다. 내일 다시 참여해 주세요!',
   wcLimitPopup: n => `투표는 ${n}개 까지 가능합니다`,
   wcPopupOk: '확인',
   wcFinalBannerTitle: '쿠냥듀스 최종 순위 결과 (1위 ~ 꼴등)',
@@ -1003,7 +1003,7 @@ const i18n = {
   wcCartEmpty: 'No candidates selected yet.',
   wcVoteSubmit: 'Vote',
   wcVoteDone: n => `Your vote for ${n} candidate(s) has been submitted!`,
-  wcAlreadyVoted: 'You have already voted in this round.',
+  wcAlreadyVoted: 'You have already voted today. Please come back tomorrow!',
   wcLimitPopup: n => `You can vote for up to ${n} candidates.`,
   wcPopupOk: 'OK',
   wcFinalBannerTitle: 'Kunyangduce Final Rankings (1st ~ Last)',
@@ -1079,7 +1079,7 @@ const i18n = {
   wcCartEmpty: '暂未添加任何候选。',
   wcVoteSubmit: '投票',
   wcVoteDone: n => `已完成对 ${n} 个候选的投票！`,
-  wcAlreadyVoted: '您在本轮已经投过票了。',
+  wcAlreadyVoted: '您今天已经投过票了，请明天再来参与！',
   wcLimitPopup: n => `最多只能投票 ${n} 个`,
   wcPopupOk: '确认',
   wcFinalBannerTitle: 'Kunyangduce 最终排名结果 (第1名 ~ 最后一名)',
@@ -1155,7 +1155,7 @@ const i18n = {
   wcCartEmpty: 'まだ追加された候補はありません。',
   wcVoteSubmit: '投票',
   wcVoteDone: n => `${n}件の候補に投票しました！`,
-  wcAlreadyVoted: 'このラウンドではすでに投票済みです。',
+  wcAlreadyVoted: '本日はすでに投票済みです。明日またご参加ください！',
   wcLimitPopup: n => `投票は${n}個まで可能です`,
   wcPopupOk: '確認',
   wcFinalBannerTitle: 'Kunyangduce 最終順位結果 (1位〜最下位)',
@@ -1220,6 +1220,27 @@ const $ = id => document.getElementById(id);
 
 function parseDate(value){ const [y,m,d] = value.split('-').map(Number); return new Date(y,m-1,d); }
 function dateKey(y,m,d){ return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+
+function getKstTodayKey(){
+ const now = new Date();
+ const kstMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000);
+ const kst = new Date(kstMs);
+ return `${kst.getFullYear()}-${String(kst.getMonth()+1).padStart(2,'0')}-${String(kst.getDate()).padStart(2,'0')}`;
+}
+
+function hasVotedTodayInRound(season, roundKey, ipHash){
+ if(!ipHash || !season || !season.votedIps || !season.votedIps[roundKey]) return false;
+ const record = season.votedIps[roundKey][ipHash];
+ if(!record) return false;
+ const todayKey = getKstTodayKey();
+ if(typeof record === 'string') return record === todayKey;
+ if(typeof record === 'number'){
+  const d = new Date(record + (new Date(record).getTimezoneOffset() * 60000) + (9 * 3600000));
+  const recKey = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return recKey === todayKey;
+ }
+ return false;
+}
 
 function extractAuthorNumber(post){
  if(post && typeof post.authorNum === 'number' && !Number.isNaN(post.authorNum)) return post.authorNum;
@@ -3771,7 +3792,7 @@ $('wcCartSheetBackdrop').addEventListener('click', e => {
  if(e.target === $('wcCartSheetBackdrop')) closeWcCartSheet();
 });
 
-/* 투표 제출 시 IP 중복 체크 + 현재 차수 득표수 누적 저장 */
+/* 투표 제출 시 IP 중복 체크 (1일 1투표, KST 자정 기준 초기화) */
 $('wcVoteSubmitBtn').addEventListener('click', async () => {
  if(!wcCartIds.length) return;
  const submitBtn = $('wcVoteSubmitBtn');
@@ -3789,8 +3810,8 @@ $('wcVoteSubmitBtn').addEventListener('click', async () => {
   if(!season.votedIps) season.votedIps = {};
   if(!season.votedIps[rk]) season.votedIps[rk] = {};
 
-  if(season.votedIps[rk][currentIpHash]){
-   alert(t.wcAlreadyVoted || '이미 이번 차수에 투표하셨습니다.');
+  if(hasVotedTodayInRound(season, rk, currentIpHash)){
+   alert(t.wcAlreadyVoted || '오늘은 이미 투표하셨습니다. 내일 다시 참여해 주세요!');
    closeWcCartSheet();
    wcCartIds = [];
    wcStarted = false;
@@ -3807,7 +3828,7 @@ $('wcVoteSubmitBtn').addEventListener('click', async () => {
    }
   });
 
-  season.votedIps[rk][currentIpHash] = Date.now();
+  season.votedIps[rk][currentIpHash] = getKstTodayKey();
   await persistWorldcupData();
 
   alert(t.wcVoteDone(wcCartIds.length));
