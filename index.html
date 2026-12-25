@@ -162,7 +162,7 @@ main{padding:24px 0 70px}
 .wc-final-banner-title{font-size:15px;font-weight:800;color:#b95079;margin:0 0 4px}
 .wc-final-banner-sub{font-size:11px;color:var(--muted);margin:0}
 
-/* 차수별 결과 확인 모달 (1차 / 2차 / 3차) */
+/* 차수별 결과 확인 모달 (1차 / 2차 / Final) */
 .wc-res-backdrop{position:fixed;inset:0;background:rgba(41,35,41,.48);z-index:9600;display:none;align-items:center;justify-content:center;padding:18px}
 .wc-res-backdrop.show{display:flex}
 .wc-res-modal{width:min(680px,100%);max-height:86vh;background:#fffafb;border:1px solid #eadde3;border-radius:14px;padding:20px;display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(41,35,41,.2)}
@@ -485,7 +485,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
       <select class="wc-year-select" id="wcRoundSelect">
        <option value="1">1차</option>
        <option value="2">2차</option>
-       <option value="3">3차</option>
+       <option value="3">Final</option>
       </select>
      </label>
      <button type="button" class="wc-switch-btn" id="wcTogglePublicBtn">공개 상태: OFF</button>
@@ -511,7 +511,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
     <span>차수별 생존 커트라인(상위 N위까지 생존):</span>
     <label>1차 <input type="number" class="wc-max-input" id="wcCutRound1" min="0" placeholder="전체"></label>
     <label>2차 <input type="number" class="wc-max-input" id="wcCutRound2" min="0" placeholder="전체"></label>
-    <label>3차 <input type="number" class="wc-max-input" id="wcCutRound3" min="0" placeholder="전체"></label>
+    <label>Final <input type="number" class="wc-max-input" id="wcCutRound3" min="0" placeholder="전체"></label>
     <button type="button" class="wc-switch-btn" id="wcSaveCutoffsBtn">커트라인 저장</button>
    </div>
 
@@ -655,7 +655,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
  </div>
 </div>
 
-<!-- 1차 / 2차 / 3차 결과 및 탈락 후보 순위 확인 창 -->
+<!-- 1차 / 2차 / Final 결과 및 탈락 후보 순위 확인 창 -->
 <div class="wc-res-backdrop" id="wcResBackdrop">
  <div class="wc-res-modal" role="dialog" aria-modal="true" aria-labelledby="wcResModalTitle">
   <div class="wc-res-head">
@@ -665,7 +665,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font:10px var(--mono
   <div class="wc-round-tabs" id="wcRoundTabs">
    <button type="button" class="wc-round-tab active" data-round="1">1차</button>
    <button type="button" class="wc-round-tab" data-round="2">2차</button>
-   <button type="button" class="wc-round-tab" data-round="3">3차</button>
+   <button type="button" class="wc-round-tab" data-round="3">Final</button>
   </div>
   <div class="wc-res-body" id="wcResBody"></div>
  </div>
@@ -789,7 +789,8 @@ let WORLDCUP_DATA = {
    voteStart: '',
    voteEnd: '',
    roundCutoffs: { '1': 0, '2': 0, '3': 0 },
-   candidates: {}
+   candidates: {},
+   votedIps: {}
   }
  }
 };
@@ -926,12 +927,13 @@ const i18n = {
   wcCartEmpty: '아직 담은 후보가 없습니다.',
   wcVoteSubmit: '투표',
   wcVoteDone: n => `${n}개 후보에 투표가 완료되었습니다!`,
+  wcAlreadyVoted: '이미 이번 차수에 투표하셨습니다.',
   wcLimitPopup: n => `투표는 ${n}개 까지 가능합니다`,
   wcPopupOk: '확인',
   wcFinalBannerTitle: '쿠냥듀스 최종 순위 결과 (1위 ~ 꼴등)',
   wcFinalBannerSub: '1위~9위는 컬러, 10위 이하는 흑백으로 표시되며 카드를 클릭하면 영상을 시청할 수 있습니다.',
   wcStatusAlive: '생존',
-  wcStatusOut: r => `${r}차 탈락`,
+  wcStatusOut: r => Number(r) === 3 ? 'Final 탈락' : `${r}차 탈락`,
   search: '키워드 검색',
   sub: '키워드를 검색하면 관련 콘텐츠와 날짜를 최신순으로 보여줘요.',
   placeholder: '검색어를 입력하세요...',
@@ -1001,12 +1003,13 @@ const i18n = {
   wcCartEmpty: 'No candidates selected yet.',
   wcVoteSubmit: 'Vote',
   wcVoteDone: n => `Your vote for ${n} candidate(s) has been submitted!`,
+  wcAlreadyVoted: 'You have already voted in this round.',
   wcLimitPopup: n => `You can vote for up to ${n} candidates.`,
   wcPopupOk: 'OK',
   wcFinalBannerTitle: 'Kunyangduce Final Rankings (1st ~ Last)',
   wcFinalBannerSub: 'Top 9 are shown in color and 10th & below in B&W. Click any card to watch.',
   wcStatusAlive: 'ALIVE',
-  wcStatusOut: r => `Round ${r} OUT`,
+  wcStatusOut: r => Number(r) === 3 ? 'Final OUT' : `Round ${r} OUT`,
   search: 'Keyword search',
   sub: 'Search for a keyword to see matching content, newest first.',
   placeholder: 'Enter a keyword...',
@@ -1076,12 +1079,13 @@ const i18n = {
   wcCartEmpty: '暂未添加任何候选。',
   wcVoteSubmit: '投票',
   wcVoteDone: n => `已完成对 ${n} 个候选的投票！`,
+  wcAlreadyVoted: '您在本轮已经投过票了。',
   wcLimitPopup: n => `最多只能投票 ${n} 个`,
   wcPopupOk: '确认',
   wcFinalBannerTitle: 'Kunyangduce 最终排名结果 (第1名 ~ 最后一名)',
   wcFinalBannerSub: '前9名为彩色，第10名及以下为黑白显示，点击卡片即可观看视频。',
   wcStatusAlive: '晋级',
-  wcStatusOut: r => `第${r}轮淘汰`,
+  wcStatusOut: r => Number(r) === 3 ? 'Final 淘汰' : `第${r}轮淘汰`,
   search: '关键词搜索',
   sub: '搜索关键词即可按最新日期查看相关内容。',
   placeholder: '请输入关键词...',
@@ -1151,12 +1155,13 @@ const i18n = {
   wcCartEmpty: 'まだ追加された候補はありません。',
   wcVoteSubmit: '投票',
   wcVoteDone: n => `${n}件の候補に投票しました！`,
+  wcAlreadyVoted: 'このラウンドではすでに投票済みです。',
   wcLimitPopup: n => `投票は${n}個まで可能です`,
   wcPopupOk: '確認',
   wcFinalBannerTitle: 'Kunyangduce 最終順位結果 (1位〜最下位)',
   wcFinalBannerSub: '1位〜9位はカラー、10位以下はモノクロで表示され、カードをクリックすると動画を視聴できます。',
   wcStatusAlive: '生存',
-  wcStatusOut: r => `${r}次脱落`,
+  wcStatusOut: r => Number(r) === 3 ? 'Final 脱落' : `${r}次脱落`,
   search: 'キーワード検索',
   sub: 'キーワードに一致するコンテンツを新しい日付順に表示します。',
   placeholder: 'キーワードを入力...',
@@ -1680,7 +1685,8 @@ function getCurrentWorldcupSeason(){
    voteStart: '',
    voteEnd: '',
    roundCutoffs: { '1': 0, '2': 0, '3': 0 },
-   candidates: {}
+   candidates: {},
+   votedIps: {}
   };
  }
  const s = WORLDCUP_DATA.seasons[key];
@@ -1688,6 +1694,7 @@ function getCurrentWorldcupSeason(){
  if(!s.currentRound) s.currentRound = '1';
  if(!s.roundCutoffs) s.roundCutoffs = { '1': 0, '2': 0, '3': 0 };
  if(!s.candidates) s.candidates = {};
+ if(!s.votedIps) s.votedIps = {};
  return s;
 }
 
@@ -2158,6 +2165,7 @@ function renderWorldcupView(){
  const period = getVotingPeriodState(season);
  const elimMap = computeAutoEliminationMap(season);
  const curRoundNum = Number(season.currentRound || '1');
+ const roundLabel = String(season.currentRound || '1') === '3' ? 'Final' : `${season.currentRound || '1'}차`;
 
  const menuBadge = $('wcMenuBadge');
  if(isFinalized){
@@ -2165,7 +2173,7 @@ function renderWorldcupView(){
   menuBadge.textContent = 'FINAL';
  }else if(isPublic && isVotingOpen && period.status === 'open'){
   menuBadge.className = 'nav-pill-badge live';
-  menuBadge.textContent = `${season.currentRound || '1'}차`;
+  menuBadge.textContent = roundLabel;
  }else{
   menuBadge.className = 'nav-pill-badge soon';
   menuBadge.textContent = 'COMING SOON';
@@ -2183,7 +2191,7 @@ function renderWorldcupView(){
  const periodBanner = $('wcPeriodBanner');
  if(periodText){
   periodBanner.hidden = false;
-  periodBanner.textContent = `${season.currentRound || '1'}차 투표 기간 · ${periodText}`;
+  periodBanner.textContent = `${roundLabel} 투표 기간 · ${periodText}`;
  }else{
   periodBanner.hidden = true;
  }
@@ -2223,7 +2231,7 @@ function renderWorldcupView(){
    const info = document.createElement('div');
    info.style.cssText = 'min-width:0;flex:1;';
    const elimRound = elimMap[cid] || 0;
-   const elimTag = elimRound ? ` [${elimRound}차 탈락]` : '';
+   const elimTag = elimRound ? ` [${elimRound === 3 ? 'Final' : elimRound + '차'} 탈락]` : '';
    const visTag = cand.isVisible === false ? '[비공개] ' : '';
    info.innerHTML = `<strong>${visTag}${cand.title}</strong> <span style="font:10px var(--mono);color:#b95079;">(${getCandidateTotalVotes(cand)}표${elimTag})</span>`;
 
@@ -3763,31 +3771,54 @@ $('wcCartSheetBackdrop').addEventListener('click', e => {
  if(e.target === $('wcCartSheetBackdrop')) closeWcCartSheet();
 });
 
-/* 투표 제출 시 현재 차수 득표수 누적 저장 */
+/* 투표 제출 시 IP 중복 체크 + 현재 차수 득표수 누적 저장 */
 $('wcVoteSubmitBtn').addEventListener('click', async () => {
  if(!wcCartIds.length) return;
  const submitBtn = $('wcVoteSubmitBtn');
  if(submitBtn.disabled) return;
  submitBtn.disabled = true;
- const season = getCurrentWorldcupSeason();
- const rk = String(season.currentRound || '1');
- wcCartIds.forEach(cid => {
-  const cand = season.candidates && season.candidates[cid];
-  if(cand){
-   if(!cand.roundVotes) cand.roundVotes = {};
-   cand.roundVotes[rk] = (Number(cand.roundVotes[rk]) || 0) + 1;
-   cand.votes = getCandidateTotalVotes(cand);
-  }
- });
- await persistWorldcupData();
 
- const t = i18n[language];
- alert(t.wcVoteDone(wcCartIds.length));
- closeWcCartSheet();
- wcCartIds = [];
- wcExpandedCandidateId = null;
- wcStarted = false;
- renderWorldcupView();
+ try{
+  if(!currentIpHash) currentIpHash = await detectVisitorIpHash();
+  await loadCommunityData();
+
+  const season = getCurrentWorldcupSeason();
+  const rk = String(season.currentRound || '1');
+  const t = i18n[language];
+
+  if(!season.votedIps) season.votedIps = {};
+  if(!season.votedIps[rk]) season.votedIps[rk] = {};
+
+  if(season.votedIps[rk][currentIpHash]){
+   alert(t.wcAlreadyVoted || '이미 이번 차수에 투표하셨습니다.');
+   closeWcCartSheet();
+   wcCartIds = [];
+   wcStarted = false;
+   renderWorldcupView();
+   return;
+  }
+
+  wcCartIds.forEach(cid => {
+   const cand = season.candidates && season.candidates[cid];
+   if(cand){
+    if(!cand.roundVotes) cand.roundVotes = {};
+    cand.roundVotes[rk] = (Number(cand.roundVotes[rk]) || 0) + 1;
+    cand.votes = getCandidateTotalVotes(cand);
+   }
+  });
+
+  season.votedIps[rk][currentIpHash] = Date.now();
+  await persistWorldcupData();
+
+  alert(t.wcVoteDone(wcCartIds.length));
+  closeWcCartSheet();
+  wcCartIds = [];
+  wcExpandedCandidateId = null;
+  wcStarted = false;
+  renderWorldcupView();
+ }finally{
+  submitBtn.disabled = false;
+ }
 });
 
 $('wcLimitOkBtn').addEventListener('click', () => {
@@ -3889,7 +3920,8 @@ $('wcAddSeasonBtn').addEventListener('click', async () => {
    voteStart: '',
    voteEnd: '',
    roundCutoffs: { '1': 0, '2': 0, '3': 0 },
-   candidates: {}
+   candidates: {},
+   votedIps: {}
   };
  }
  WORLDCUP_DATA.activeSeason = y;
@@ -4160,6 +4192,19 @@ document.querySelectorAll('.lang').forEach(btn => btn.addEventListener('click', 
  renderText();
  if(activeDetailKey) openDateDetail(activeDetailKey);
 }));
+
+/* F12, 개발자 도구 단축키 및 우클릭 방지 */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+ if(
+  e.key === 'F12' ||
+  (e.ctrlKey && e.shiftKey && ['I','i','J','j','C','c'].includes(e.key)) ||
+  (e.ctrlKey && ['U','u'].includes(e.key)) ||
+  (e.metaKey && e.altKey && ['I','i','J','j','C','c'].includes(e.key))
+ ){
+  e.preventDefault();
+ }
+});
 
 (async function init(){
  syncAdminButton();
